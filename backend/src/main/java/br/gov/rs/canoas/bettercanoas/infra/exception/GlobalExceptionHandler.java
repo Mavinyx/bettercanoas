@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -37,6 +38,16 @@ public class GlobalExceptionHandler {
                 ex.getMessage() != null ? ex.getMessage() : "Não foi possível validar a imagem no momento. Tente novamente em instantes."
         );
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(erro);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiErrorDTO> handleMaxUploadSizeExceeded(MaxUploadSizeExceededException ex) {
+        ApiErrorDTO erro = new ApiErrorDTO(
+                HttpStatus.CONTENT_TOO_LARGE.value(),
+                "Arquivo muito grande",
+                "A imagem enviada excede o tamanho máximo permitido (15 MB)."
+        );
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(erro);
     }
 
     @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})

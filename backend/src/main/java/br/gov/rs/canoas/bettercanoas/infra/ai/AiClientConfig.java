@@ -9,10 +9,12 @@ import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
 import org.springframework.ai.model.tool.DefaultToolCallingManager;
 import org.springframework.ai.model.tool.ToolCallingManager;
-import org.springframework.ai.retry.RetryUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.core.annotation.Order;
+import org.springframework.core.retry.RetryPolicy;
 import org.springframework.core.retry.RetryTemplate;
 import org.springframework.util.StringUtils;
 
@@ -43,28 +45,61 @@ public class AiClientConfig {
         return Client.builder()
                 .apiKey(key)
                 .httpOptions(HttpOptions.builder()
-                        .timeout(60_000)
+                        .timeout(30_000)
                         .retryOptions(HttpRetryOptions.builder().attempts(1).build())
                         .build())
                 .build();
     }
 
     @Bean
+    @Primary
     public GoogleGenAiChatModel aiChatModel(
             Client aiProviderClient,
-            @Value("${ai.provider.model:gemini-3.5-flash}") String defaultModel
+            @Value("${ai.provider.model:gemini-3.5-flash-lite}") String defaultModel
     ) {
         LOGGER.info("=== [BETTERCANOAS AI] Configurando o modelo de IA ===");
         LOGGER.info("=== Modelo Primário Alvo: " + defaultModel);
+        return buildChatModel(aiProviderClient, defaultModel);
+    }
 
+    @Bean
+    public ChatClient.Builder chatClientBuilder(GoogleGenAiChatModel chatModel) {
+        return ChatClient.builder(chatModel);
+    }
+
+    @Bean
+    @Order(0)
+    public AiProvider primaryAiProvider(
+            GoogleGenAiChatModel primaryChatModel,
+            @Value("${ai.provider.name:default}") String providerName,
+            @Value("${ai.provider.model:gemini-3.5-flash-lite}") String primaryModel
+    ) {
+        return new SpringAiProvider(ChatClient.builder(primaryChatModel), providerName + "-primary(" + primaryModel + ")");
+    }
+
+    @Bean
+    @Order(1)
+    public AiProvider fallbackAiProvider(
+            Client aiProviderClient,
+            @Value("${ai.provider.name:default}") String providerName,
+            @Value("${ai.provider.model:gemini-3.5-flash-lite}") String primaryModel,
+            @Value("${ai.provider.fallback-model:gemini-flash-lite-latest}") String fallbackModel
+    ) {
+        String resolvedFallback = resolveDistinctFallbackModel(primaryModel, fallbackModel);
+        LOGGER.info("=== [BETTERCANOAS AI] Configurando modelo de fallback de IA: " + resolvedFallback + " ===");
+        GoogleGenAiChatModel fallbackChatModel = buildChatModel(aiProviderClient, resolvedFallback);
+        return new SpringAiProvider(ChatClient.builder(fallbackChatModel), providerName + "-fallback(" + resolvedFallback + ")");
+    }
+
+    private GoogleGenAiChatModel buildChatModel(Client aiProviderClient, String modelName) {
         GoogleGenAiChatOptions options = GoogleGenAiChatOptions.builder()
-                .model(defaultModel)
+                .model(modelName)
                 .temperature(0.0)
                 .build();
 
         ToolCallingManager toolCallingManager = DefaultToolCallingManager.builder().build();
         ObservationRegistry observationRegistry = ObservationRegistry.NOOP;
-        RetryTemplate retryTemplate = RetryUtils.DEFAULT_RETRY_TEMPLATE;
+        RetryTemplate retryTemplate = new RetryTemplate(RetryPolicy.withMaxRetries(0));
 
         return new GoogleGenAiChatModel(
                 aiProviderClient,
@@ -75,8 +110,13 @@ public class AiClientConfig {
         );
     }
 
-    @Bean
-    public ChatClient.Builder chatClientBuilder(GoogleGenAiChatModel chatModel) {
-        return ChatClient.builder(chatModel);
+    private String resolveDistinctFallbackModel(String primaryModel, String configuredFallback) {
+        if (StringUtils.hasText(configuredFallback)
+                && !configuredFallback.trim().equalsIgnoreCase(primaryModel.trim())) {
+            return configuredFallback.trim();
+        }
+        return "gemini-flash-lite-latest".equalsIgnoreCase(primaryModel.trim())
+                ? "gemini-3.5-flash-lite"
+                : "gemini-flash-lite-latest";
     }
 }
