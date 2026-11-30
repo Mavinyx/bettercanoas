@@ -21,11 +21,11 @@ http:
       - name: imagem
         type: file
         value:
-          - C:\Users\caueg\Downloads\lixo.jpg
+          - lixo.jpg
         contentType: image/jpeg
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0cmFzaGJ1c3RlcnMiLCJzdWIiOiJ0ZXN0ZSIsImV4cCI6MTc5NDc1NTI5Nn0.Y8Kcl36URbdXdGyMPGKZLWqjth6c_jjViEI0hCmZyNo
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJiZXR0ZXJjYW5vYXMiLCJzdWIiOiJ0ZXN0ZSIsImV4cCI6MTc5NjA1NTU1M30.G57IxGQpHnCJcLl8kweURjrMCq3_wtaBbxekOfMbWoo
 
 settings:
   encodeUrl: true
