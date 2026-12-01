@@ -1,6 +1,6 @@
 .guias-page {
     width: 100%;
-    min-height: calc(100vh - 84px);
+    min-height: calc(100vh - 168px);
     padding: 1.5rem clamp(1rem, 3vw, 2.5rem);
 }
 
@@ -40,6 +40,12 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 1rem;
     margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+    .guias-page {
+        min-height: 0;
+    }
 }
 
 @media (max-width: 640px) {

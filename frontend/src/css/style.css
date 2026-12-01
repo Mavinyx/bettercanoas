@@ -20,6 +20,18 @@ body {
   min-height: 100%;
 }
 
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
 /* Header unificado em 3 zonas: Lixeiras à esquerda | Título no centro | Usuário/Login à direita */
 .site-header {
   position: sticky;
@@ -359,5 +371,67 @@ body {
   .site-nav__link:hover .lixeira-svg__tampa,
   .site-nav__link:focus-visible .lixeira-svg__tampa {
     transform: none;
+  }
+}
+
+/* Footer unificado seguindo o formato do header: frase à esquerda | logo e título à direita */
+.site-footer {
+  width: 100%;
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 -2px 12px rgb(25 37 36 / 16%);
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1480px;
+  min-height: 68px;
+  margin: 0 auto;
+  padding: 0.45rem clamp(1rem, 2.5vw, 2.25rem);
+}
+
+.site-footer__tagline {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.site-footer__brand {
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+}
+
+.site-footer__brand img {
+  width: 36px;
+  height: 36px;
+}
+
+.site-footer__brand:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+  border-radius: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .site-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 64px;
+    gap: 0.5rem;
+    padding: 0.65rem clamp(1rem, 2.5vw, 2.25rem);
+  }
+
+  .site-footer__brand {
+    order: 0;
+  }
+
+  .site-footer__brand img {
+    width: 32px;
+    height: 32px;
   }
 }

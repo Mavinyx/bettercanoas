@@ -46,7 +46,7 @@ function Home(){
                     />
                 </section>
 
-                <div className="w-full max-w-4xl mx-auto px-4 my-6">
+                <div className="w-full max-w-4xl mx-auto px-4 my-2">
                     <h2 className="text-2xl font-bold mb-3 text-custom-primary">Pontos de Coleta Encontrados</h2>
                     
                     {list.length === 0 ? (

@@ -14,5 +14,7 @@ html, body, #root {
 
 html {
   margin: 0;
-  background: var(--tertiary);
+  background-image:url('../assets/bg-1.jpg');
+  background-size: cover;
+  background-position: center;
 }

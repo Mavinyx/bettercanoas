@@ -1,7 +1,7 @@
 .mapa{
-    height: 68vh;
-    min-height: 480px;
-    max-height: 760px;
+    height: clamp(360px, calc(100vh - 220px), 720px);
+    min-height: 360px;
+    max-height: 720px;
     width: 100%;
     overflow: hidden;
     border: 1px solid #c5cec7;

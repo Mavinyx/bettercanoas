@@ -20,9 +20,9 @@
 }
 
 .bosses-map-container {
-  height: 66vh;
-  min-height: 460px;
-  max-height: 760px;
+  height: clamp(360px, calc(100vh - 290px), 720px);
+  min-height: 360px;
+  max-height: 720px;
   width: 100%;
   border-radius: 0.75rem;
   border: 1px solid #c5cec7;

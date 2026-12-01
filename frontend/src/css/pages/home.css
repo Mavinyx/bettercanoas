@@ -6,13 +6,13 @@
     align-items:stretch;
     gap: 2rem;
     width: 100%;
-    min-height: calc(100vh - 84px);
-    padding: 2rem clamp(1.25rem, 3vw, 3rem);
+    min-height: calc(100vh - 168px);
+    padding: 1.25rem clamp(1.25rem, 3vw, 3rem);
 }
 #busca-container{
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.25rem;
     flex: 1 1 50%;
     min-width: 0;
 }
