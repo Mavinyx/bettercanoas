@@ -6,12 +6,12 @@ interface ICardMaterial {
 
 function CardMaterial({ material }: ICardMaterial) {
     return (
-        <div className="card h-full w-full border border-base-300 bg-base-100 shadow-sm transition hover:shadow-md">
+        <div className="card ui-card h-full w-full text-custom-quinary">
             <div className="card-body gap-3 p-4">
-                <div className="flex items-center gap-2 text-xs uppercase">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase text-custom-quinary">
                     <span
                         aria-hidden="true"
-                        className="inline-block h-4 w-4 rounded-sm border border-base-300"
+                        className="inline-block h-4 w-4 rounded-sm border border-custom-quaternary"
                         style={{ backgroundColor: material.corHex }}
                     />
                     <span>{material.corLixeira}</span>

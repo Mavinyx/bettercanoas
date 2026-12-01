@@ -271,7 +271,7 @@ export default function ReportForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-[#c5cec7] bg-white p-5 sm:p-6 shadow-sm space-y-5"
+      className="ui-panel rounded-xl p-5 sm:p-6 space-y-5"
     >
       <div>
         <h2 className="text-xl font-bold text-custom-primary flex items-center gap-2">
@@ -346,8 +346,8 @@ export default function ReportForm({
             onClick={() => fileInputRef.current?.click()}
             className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
               isDragging
-                ? "border-custom-primary bg-custom-secondary/60"
-                : "border-gray-300 hover:border-custom-primary bg-gray-50/70"
+                ? "border-custom-primary bg-custom-secondary/70"
+                : "border-[#89b09a] bg-[#eef6f1] hover:border-custom-primary hover:bg-[#e4f2e9]"
             }`}
           >
             <i className="fa-solid fa-cloud-arrow-up text-3xl text-custom-primary mb-2"></i>
@@ -459,7 +459,7 @@ export default function ReportForm({
                 }
               }}
               placeholder="Digite rua, número e bairro (ou use o GPS / clique no mapa)"
-              className="input input-bordered join-item w-full text-sm"
+              className="input input-bordered join-item w-full border-[#d49e72] bg-[#faecdc] text-sm text-custom-quinary placeholder:text-[#6e452d] transition-colors focus:border-[#9e5438] focus:bg-[#fdf7f0]"
               disabled={isSubmitting}
             />
             <button

@@ -12,12 +12,20 @@ interface ICardPontoColetaProps {
 
 function CardPontoColeta({ ponto }: ICardPontoColetaProps) {
   return (
-    <div className="card  m-2 h-[50%]">
-      <div className="card-body ">
-        <img src={imagens[ponto.urlImg]} alt={`Foto de ${ponto.nome}`} className="w-full shadow-xs h-48 rounded-sm object-cover" />
-        <h2 className="card-title text-[#b85e50]">{ponto.nome}</h2>
-        <p>{ponto.endereco}</p>
-        <p>{ponto.horarioFuncionamento}</p>
+    <div className="card ui-card h-full">
+      <div className="card-body gap-2 p-4">
+        <img
+          src={imagens[ponto.urlImg]}
+          alt={`Foto de ${ponto.nome}`}
+          className="h-44 w-full rounded-sm border border-[#c5cec7] object-cover shadow-xs"
+        />
+        <h2 className="card-title text-lg font-bold text-custom-primary">
+          {ponto.nome}
+        </h2>
+        <p className="text-sm text-custom-quinary">{ponto.endereco}</p>
+        <p className="text-xs font-medium text-custom-quinary">
+          {ponto.horarioFuncionamento}
+        </p>
       </div>
     </div>
   );

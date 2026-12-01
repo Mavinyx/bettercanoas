@@ -1,5 +1,6 @@
 .coleta-page {
     display: flex;
+    gap: 1.5rem;
     width: 100%;
     min-height: calc(100vh - 168px);
     align-items: stretch;

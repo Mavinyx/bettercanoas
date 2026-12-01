@@ -280,7 +280,7 @@ export default function DenunciasPage() {
   return (
     <main id="denuncias-page">
       {/* Cabeçalho do Jogador e Abas Unificadas */}
-      <section className="rounded-xl bg-white border border-[#c5cec7] p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <section className="ui-panel rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-full bg-custom-primary text-white flex items-center justify-center text-xl shrink-0">
             <i className="fa-solid fa-user-shield"></i>
@@ -369,7 +369,7 @@ export default function DenunciasPage() {
               />
             </>
           ) : (
-            <section className="rounded-xl border border-[#c5cec7] bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <section className="ui-panel rounded-xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h2 className="text-xl font-bold text-custom-primary flex items-center gap-2">

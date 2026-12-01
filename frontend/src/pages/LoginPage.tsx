@@ -54,7 +54,7 @@ export default function LoginPage(){
   }
 
   return (
-    <div className="max-w-md mx-auto my-10 p-6 card bg-base-100 shadow-lg border border-custom-quaternary">
+    <div className="ui-panel max-w-md mx-auto my-10 p-6 card text-custom-quinary">
       <h1 className="text-2xl font-bold mb-4 text-custom-primary">Entrar</h1>
 
       {validationError && (
@@ -72,11 +72,11 @@ export default function LoginPage(){
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label className="label">
-            <span className="label-text font-medium">Login</span>
+            <span className="label-text font-semibold text-custom-primary">Login</span>
           </label>
           <input
             type="text"
-            className="input input-bordered w-full"
+            className="input input-bordered w-full bg-[#e4f2e9] border-[#89b09a] text-custom-quinary transition-colors focus:bg-[#f4faf6] focus:border-custom-primary"
             value={loginInput}
             onChange={(e) => setLoginInput(e.target.value)}
             disabled={isSubmitting}
@@ -85,11 +85,11 @@ export default function LoginPage(){
 
         <div>
           <label className="label">
-            <span className="label-text font-medium">Senha</span>
+            <span className="label-text font-semibold text-[#8a4b2d]">Senha</span>
           </label>
           <input
             type="password"
-            className="input input-bordered w-full"
+            className="input input-bordered w-full bg-[#faecdc] border-[#d49e72] text-custom-quinary transition-colors focus:bg-[#fdf7f0] focus:border-[#9e5438]"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={isSubmitting}
@@ -98,16 +98,16 @@ export default function LoginPage(){
 
         <button
           type="submit"
-          className="btn btn-custom-primary w-full mt-2"
+          className="btn btn-primary w-full mt-2 text-white"
           disabled={isSubmitting}
         >
           {isSubmitting ? "Entrando..." : "Entrar"}
         </button>
       </form>
 
-      <p className="text-sm mt-4 text-center">
+      <p className="text-sm mt-4 text-center text-custom-quinary">
         Ainda não tem conta?{" "}
-        <Link to="/cadastro" className="link link-primary font-semibold">
+        <Link to="/cadastro" className="font-semibold text-custom-primary underline hover:text-custom-quinary">
           Criar conta
         </Link>
       </p>

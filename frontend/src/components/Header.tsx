@@ -165,7 +165,7 @@ export default function Header() {
           onClick={() => setMenuOpen(false)}
         >
           <img src={logo} alt="Logo Better Canoas" />
-          <span>Better Canoas</span>
+          
         </Link>
 
         {/* Direita: Usuário (foto/avatar + nome + sair) ou Login */}

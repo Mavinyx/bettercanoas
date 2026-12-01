@@ -22,22 +22,22 @@ export default function ColetaDomiciliar(){
     console.log(turnosSelecionados);
     return (
         <main className="coleta-page">
-            <section className="coleta-info rounded-box border border-custom-secondary bg-base-100/80 p-6 shadow-lg">
+            <section className="coleta-info ui-panel rounded-box p-6">
                 <div className="flex flex-col gap-2 items-center text-center text-custom-primary">
-                    <i className="fa-solid fa-truck text-3xl font-bold"></i>
+                    <i className="fa-solid fa-truck text-3xl font-bold" aria-hidden="true"></i>
                     <h2 className="text-3xl font-bold">Coleta {tipoColeta === "seletiva" ? "Seletiva" : "Orgânica"}</h2>  
-                    <p>Consulte os horários oficiais do recolhimento domiciliar e seletivo no seu bairro!</p> 
+                    <p className="text-sm text-custom-quinary">Consulte os horários oficiais do recolhimento domiciliar e seletivo no seu bairro!</p> 
                 </div>
 
                 
-                <label htmlFor="tipo-coleta">Tipo de coleta</label>
+                <label htmlFor="tipo-coleta" className="text-sm font-semibold text-[#8f3f31]">Tipo de coleta</label>
                 <select
                     id="tipo-coleta"
                     value={tipoColeta}
                     onChange={(event) => setTipoColeta(
                         event.target.value === "organica" ? "organica" : "seletiva"
                     )}
-                    className="select border-custom-secondary bg-base-100"
+                    className="select border-[#d98472] bg-[#f9dcd4] font-medium text-[#4a1f18] shadow-xs transition-colors hover:bg-[#f4cec4] focus:border-[#b85e50] focus:bg-[#fdf0ec] focus:outline-[#b85e50]"
                 >
                     <option value="seletiva">Coleta seletiva</option>
                     <option value="organica">Lixo orgânico</option>
@@ -50,11 +50,11 @@ export default function ColetaDomiciliar(){
                         value={busca}
                         onChange={(event) => setBusca(event.target.value)}
                         onFocus={() => setSugestoes(true)}
-                        className="input input-bordered w-full bg-base-100 border-custom-secondary focus:outline-none focus:border-custom-primary"
+                        className="input input-bordered w-full border-[#d49e72] bg-[#faecdc] text-custom-quinary placeholder:text-[#6e452d] transition-colors focus:border-[#9e5438] focus:bg-[#fdf7f0] focus:outline-none"
                     />
 
                     {sugestoes && busca.trim() !== "" && (
-                        <ul className="absolute left-0 top-full z-20 mt-2 max-h-56 w-full overflow-y-auto rounded-box border border-custom-secondary bg-base-100 p-1 shadow-xl">
+                        <ul className="absolute left-0 top-full z-20 mt-2 max-h-56 w-full overflow-y-auto rounded-box border border-[#c5cec7] bg-white p-1 shadow-xl">
                             {bairrosFiltrados.length > 0 ? bairrosFiltrados.map((bairro) => (
                                 <li key={bairro.id}>
                                     <button
@@ -63,31 +63,31 @@ export default function ColetaDomiciliar(){
                                             setBusca(bairro.nome)
                                             setSugestoes(false)
                                         }}
-                                        className="w-full rounded-md px-3 py-2 text-left text-sm text-custom-primary transition-colors hover:bg-custom-secondary/70 "
+                                        className="w-full rounded-md px-3 py-2 text-left text-sm text-custom-quinary transition-colors hover:bg-custom-secondary/70"
                                     >
-                                        <i className="fa-solid fa-location-dot mr-2 text-custom-primary/70"></i>
+                                        <i className="fa-solid fa-location-dot mr-2 text-custom-primary"></i>
                                         {bairro.nome}
                                     </button>
                                 </li>
                             )) : (
-                                <li className="px-3 py-2 text-sm text-custom-primary/70">Nenhum bairro encontrado</li>
+                                <li className="px-3 py-2 text-sm text-custom-quinary">Nenhum bairro encontrado</li>
                             )}
                         </ul>
                     )}
                 </div>
-                <div className="mt-12 flex flex-col gap-4">
-                    <p className="inline-flex items-center gap-2 rounded-full bg-amber-200 px-3 py-2 font-semibold text-amber-950">
-                        <i className="fa-solid fa-sun"></i>Turno Diurno
-                        <span className="ml-auto rounded-full bg-amber-500 px-2 py-1 text-amber-950/70">07:00 às 15:20</span>
+                <div className="mt-8 flex flex-col gap-3">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-3 py-2 font-semibold text-amber-950">
+                        <i className="fa-solid fa-sun" aria-hidden="true"></i>Turno Diurno
+                        <span className="ml-auto rounded-full bg-amber-300 px-2.5 py-0.5 text-sm font-bold text-amber-950">07:00 às 15:20</span>
                     </p>
-                    <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-blue-800/70 px-3 py-2 font-semibold text-white">
-                        <i className="fa-solid fa-moon"></i>Turno Noturno
-                        <span className="ml-auto rounded-full bg-blue-950 px-2 py-1 text-blue-100/70">16:00 às 00:20</span>
+                    <p className="inline-flex items-center gap-2 rounded-full border border-[#172c48] bg-[#1e3a5f] px-3 py-2 font-semibold text-white">
+                        <i className="fa-solid fa-moon" aria-hidden="true"></i>Turno Noturno
+                        <span className="ml-auto rounded-full bg-[#0f223a] px-2.5 py-0.5 text-sm font-bold text-white">16:00 às 00:20</span>
                     </p>
                 </div>
             </section>
             <div className="coleta-bairros-grid rounded-box p-2">
-            {bairrosFiltrados.length >0 ? (bairrosFiltrados.map((bairro)=>(
+            {bairrosFiltrados.length > 0 ? (bairrosFiltrados.map((bairro)=>(
                 <CardColetaDom 
                 key={bairro.id} 
                 bairro={bairro} 
@@ -95,19 +95,19 @@ export default function ColetaDomiciliar(){
                 onSelecionar={setBairro}
                 />
             ))
-            ):(<p>nenhum encontrado</p>)}
+            ):(<p className="col-span-full self-start rounded-box border border-[#c5cec7] bg-white px-4 py-3 font-medium text-custom-quinary shadow-sm">Nenhum bairro encontrado.</p>)}
             </div>
             <dialog open={Boolean(bairroSelecionado)} className="modal">
-                <div className="modal-box relative border border-custom-secondary bg-base-100 shadow-xl">
+                <div className="modal-box relative border border-[#c5cec7] bg-white text-custom-quinary shadow-xl">
                     <button
                         type="button"
                         onClick={() => setBairro(null)}
-                        className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+                        className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 text-custom-quinary"
                         aria-label="Fechar diálogo"
                     >
                         x
                     </button>
-                    <h2 className="mb-4 text-2xzl font-bold text-custom-primary">
+                    <h2 className="mb-4 text-2xl font-bold text-custom-primary">
                         Turnos de coleta: {bairroSelecionado?.nome}
                     </h2>
                     <div className="space-y-3">
@@ -125,7 +125,7 @@ export default function ColetaDomiciliar(){
                                 </div>
                             ))
                         ) : (
-                            <p className="text-custom-primary/70">Não há turnos cadastrados para este tipo de coleta.</p>
+                            <p className="text-custom-quinary">Não há turnos cadastrados para este tipo de coleta.</p>
                         )}
                     </div>
                 </div>

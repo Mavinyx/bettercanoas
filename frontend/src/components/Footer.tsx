@@ -15,7 +15,6 @@ export default function Footer() {
           aria-label="Better Canoas — ir para a página inicial"
         >
           <img src={logo} alt="" />
-          <span>Better Canoas</span>
         </Link>
       </div>
     </footer>

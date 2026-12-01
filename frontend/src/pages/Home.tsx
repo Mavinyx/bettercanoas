@@ -30,9 +30,9 @@ function Home(){
     return(
         <div id="home-container">
             <div id="busca-container">
-                <section className="w-full h-auto rounded-lg border border-[#e08a7b] bg-[#f5b0a3]/50 p-6 shadow-md">
-                    <h2 className="mb-4 text-[1.7rem] font-semibold text-[#8f493e]">
-                       <i className="fa-solid fa-magnifying-glass"></i> Encontre um local
+                <section className="ui-panel w-full h-auto rounded-xl p-6">
+                    <h2 className="mb-4 border-b-2 border-custom-secondary pb-2 text-[1.7rem] font-semibold text-custom-primary">
+                       <i className="fa-solid fa-magnifying-glass mr-2" aria-hidden="true"></i>Encontre um local
                     </h2>
                     <BarraBusca 
                     bairroSelecionado={bairroSelecionado}
@@ -46,13 +46,17 @@ function Home(){
                     />
                 </section>
 
-                <div className="w-full max-w-4xl mx-auto px-4 my-2">
-                    <h2 className="text-2xl font-bold mb-3 text-custom-primary">Pontos de Coleta Encontrados</h2>
+                <div className="w-full">
+                    <h2 className="mb-3 px-4 py-1.5 text-2xl font-bold text-custom-primary">
+                        Pontos de Coleta Encontrados
+                    </h2>
                     
                     {list.length === 0 ? (
-                    <p className="text-gray-500 italic">Nenhum ponto encontrado para os filtros selecionados.</p>
+                    <p className="ui-card rounded-xl px-4 py-3 text-custom-quinary italic">
+                        Nenhum ponto encontrado para os filtros selecionados.
+                    </p>
                     ) : (
-                    <div className="flex w-full overflow-x-auto snap-x snap-mandatory gap-4 pb-4 scrollbar scrollbar-thumb-custom-quaternary">
+                    <div className="flex w-full overflow-x-auto snap-x snap-mandatory gap-4 pb-2 scrollbar scrollbar-thumb-custom-quaternary">
                         {list.map((ponto) => (
                         <div key={ponto.id} className="snap-center shrink-0 w-80">
                             <CardPontoColeta ponto={ponto} />
