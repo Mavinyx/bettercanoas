@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -23,6 +24,7 @@ public class AuthenticationController {
 
     private final AuthenticationManager authenticationManager;
     private final UserRepository repository;
+    private final PapelRepository papelRepository;
     private final TokenService tokenService;
     private final PasswordEncoder passwordEncoder;
 
@@ -43,12 +45,14 @@ public class AuthenticationController {
         }
 
         String encryptedPassword = passwordEncoder.encode(data.password());
+        Papel papelPlayer = papelRepository.findByNome(Role.PLAYER.getAuthority())
+                .orElseThrow(() -> new IllegalStateException("Papel padrão ROLE_PLAYER não encontrado"));
 
         User newUser = new User(
                 data.login(),
                 encryptedPassword,
                 data.nome(),
-                Role.PLAYER.getId()
+                Set.of(papelPlayer)
         );
         this.repository.save(newUser);
 

@@ -11,7 +11,8 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Table(name = "usuario")
 @Entity(name = "Usuario")
@@ -25,36 +26,50 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true, length = 100)
     private String login;
 
+    @Column(nullable = false, length = 255)
     private String senha;
 
+    @Column(nullable = false)
     private Integer xp = 0;
 
+    @Column(length = 100)
     private String nome;
 
-    @Column(name = "papel_id")
-    private Long papelId;
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "papel_usuario",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "papel_id")
+    )
+    private Set<Papel> papeis = new LinkedHashSet<>();
 
-    public User(String login, String senha, String nome, Long papelId) {
+    public User(String login, String senha, String nome, Set<Papel> papeis) {
         this.login = login;
         this.senha = senha;
         this.nome = nome;
-        this.papelId = papelId;
+        this.papeis = papeis != null ? new LinkedHashSet<>(papeis) : new LinkedHashSet<>();
     }
 
     @Override
     public @NonNull Collection<? extends GrantedAuthority> getAuthorities() {
-        Role role = Role.fromId(this.papelId);
-
-        if (role == Role.ADMIN) {
-            return List.of(
-                    new SimpleGrantedAuthority(Role.ADMIN.getAuthority()),
-                    new SimpleGrantedAuthority(Role.PLAYER.getAuthority())
-            );
+        Set<String> authorities = new LinkedHashSet<>();
+        if (papeis != null) {
+            for (Papel papel : papeis) {
+                authorities.add(papel.getNome());
+            }
         }
-
-        return List.of(new SimpleGrantedAuthority(Role.PLAYER.getAuthority()));
+        if (authorities.contains(Role.ADMIN.getAuthority())) {
+            authorities.add(Role.PLAYER.getAuthority());
+        }
+        if (authorities.isEmpty()) {
+            authorities.add(Role.PLAYER.getAuthority());
+        }
+        return authorities.stream()
+                .map(SimpleGrantedAuthority::new)
+                .toList();
     }
 
     @Override
