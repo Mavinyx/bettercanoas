@@ -1,5 +1,6 @@
 package br.gov.rs.canoas.bettercanoas.infra.security;
 
+import br.gov.rs.canoas.bettercanoas.domain.user.Papel;
 import br.gov.rs.canoas.bettercanoas.domain.user.Role;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
 import br.gov.rs.canoas.bettercanoas.domain.user.UserRepository;
@@ -13,6 +14,8 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.util.ReflectionTestUtils;
+
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -35,7 +38,7 @@ class TokenServiceTest {
 
     @Test
     void shouldCreateHttpOnlyAuthCookieAndClearCookie() {
-        User user = new User("morador", "hash", "Morador Canoas", Role.PLAYER.getId());
+        User user = new User("morador", "hash", "Morador Canoas", Set.of(new Papel(Role.PLAYER.getAuthority())));
         String jwt = tokenService.generateToken(user);
 
         ResponseCookie cookie = tokenService.createAuthCookie(jwt, false);
@@ -58,7 +61,7 @@ class TokenServiceTest {
 
     @Test
     void securityFilterShouldAuthenticateFromHttpOnlyCookie() throws Exception {
-        User user = new User("morador", "hash", "Morador Canoas", Role.PLAYER.getId());
+        User user = new User("morador", "hash", "Morador Canoas", Set.of(new Papel(Role.PLAYER.getAuthority())));
         String jwt = tokenService.generateToken(user);
 
         UserRepository userRepository = mock(UserRepository.class);
