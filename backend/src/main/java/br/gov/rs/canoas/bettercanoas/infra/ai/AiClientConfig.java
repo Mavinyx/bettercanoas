@@ -74,7 +74,7 @@ public class AiClientConfig {
             @Value("${ai.provider.name:default}") String providerName,
             @Value("${ai.provider.model:gemini-3.5-flash-lite}") String primaryModel
     ) {
-        return new SpringAiProvider(ChatClient.builder(primaryChatModel), providerName + "-primary(" + primaryModel + ")");
+        return new SpringAiProvider(ChatClient.builder(primaryChatModel).build(), providerName + "-primary(" + primaryModel + ")");
     }
 
     @Bean
@@ -88,7 +88,7 @@ public class AiClientConfig {
         String resolvedFallback = resolveDistinctFallbackModel(primaryModel, fallbackModel);
         LOGGER.info("=== [BETTERCANOAS AI] Configurando modelo de fallback de IA: " + resolvedFallback + " ===");
         GoogleGenAiChatModel fallbackChatModel = buildChatModel(aiProviderClient, resolvedFallback);
-        return new SpringAiProvider(ChatClient.builder(fallbackChatModel), providerName + "-fallback(" + resolvedFallback + ")");
+        return new SpringAiProvider(ChatClient.builder(fallbackChatModel).build(), providerName + "-fallback(" + resolvedFallback + ")");
     }
 
     private GoogleGenAiChatModel buildChatModel(Client aiProviderClient, String modelName) {
