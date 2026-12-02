@@ -14,7 +14,7 @@ export async function apiFetch<T>(
     path: string,
     options: RequestInit ={}
 ): Promise<T>{
-    const token = localStorage.getItem("acess_token");
+    const token = localStorage.getItem("access_token");
     const isFormData = options.body instanceof FormData;
     const headers = new Headers(options.headers);
 
@@ -32,7 +32,20 @@ export async function apiFetch<T>(
 
     if (!response.ok) {
     const errorText = await response.text();
-    throw new ApiError(errorText || `Erro HTTP ${response.status}`, response.status);
+    let errorMessage = errorText;
+    if (errorText) {
+        try {
+            const parsed = JSON.parse(errorText) as {
+                mensagem?: string;
+                message?: string;
+                error?: string;
+            };
+            errorMessage = parsed.mensagem || parsed.message || parsed.error || errorText;
+        } catch {
+            errorMessage = errorText;
+        }
+    }
+    throw new ApiError(errorMessage || `Erro HTTP ${response.status}`, response.status);
      }
 
     if (response.status === 204) {

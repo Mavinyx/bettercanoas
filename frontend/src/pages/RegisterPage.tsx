@@ -70,20 +70,20 @@ export default function RegisterPage(){
         <h1 className="text-2xl font-bold mb-4 text-custom-primary">Cadastro</h1>
 
         {validationError && (
-            <div role="alert" className="alert alert-warning mb-4 text-sm">
-            <span>{validationError}</span>
+            <div role="alert" className="alert alert-warning mb-4 text-sm max-w-full overflow-hidden">
+            <span className="break-words">{validationError}</span>
             </div>
         )}
 
         {conflictError && (
-            <div role="alert" className="alert alert-error mb-4 text-sm">
-            <span>{conflictError}</span>
+            <div role="alert" className="alert alert-error mb-4 text-sm max-w-full overflow-hidden">
+            <span className="break-words">{conflictError}</span>
             </div>
         )}
 
         {successMessage && (
-            <div role="status" className="alert alert-success mb-4 text-sm">
-            <span>{successMessage}</span>
+            <div role="status" className="alert alert-success mb-4 text-sm max-w-full overflow-hidden">
+            <span className="break-words">{successMessage}</span>
             </div>
         )}
 

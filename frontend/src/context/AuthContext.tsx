@@ -40,7 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }){
             const currentUser = await authService.getCurrentUser();
             setUser(currentUser);
         } catch (error) {
-            if (error instanceof ApiError && error.status === 401) {
+            if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
                 clearSession();
             }
             throw error;
@@ -67,7 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }){
             }
         } catch (error) {
             if (active) {
-            if (error instanceof ApiError && error.status === 401) {
+            if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
                 clearSession();
             } else {
                 setUser(null);
