@@ -5,10 +5,29 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/api/v1/combat/10
+  url: "{{baseUrl}}/api/v1/combat/{{inimigoId}}"
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0cmFzaGJ1c3RlcnMiLCJzdWIiOiJ0ZXN0ZSIsImV4cCI6MTc5NDg0MDA1NX0.Q6PWTh4-_1_pQBLJSTdF4Ltn7QdWLpk1vdfxZzHMK4s
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("deve retornar dados do inimigo", function () {
+          const body = res.getBody();
+          expect(body).to.have.property("id");
+          expect(String(body.id)).to.equal(String(bru.getVar("inimigoId")));
+          expect(body).to.have.property("nome");
+          expect(body).to.have.property("statusInimigo");
+          expect(body).to.have.property("hpAtual");
+          expect(body).to.have.property("hpMaximo");
+          expect(body).to.have.property("bairro");
+        });
 
 settings:
   encodeUrl: true

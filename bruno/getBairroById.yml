@@ -1,14 +1,32 @@
 info:
   name: getBairroById
   type: http
-  seq: 9
+  seq: 5
 
 http:
   method: GET
-  url: http://localhost:8080/api/v1/bairros/9
+  url: "{{baseUrl}}/api/v1/bairros/{{bairroId}}"
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0cmFzaGJ1c3RlcnMiLCJzdWIiOiJ0ZXN0ZSIsImV4cCI6MTc5NDg0MDA1NX0.Q6PWTh4-_1_pQBLJSTdF4Ltn7QdWLpk1vdfxZzHMK4s
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("deve retornar o bairro solicitado", function () {
+          const body = res.getBody();
+          expect(body).to.have.property("id");
+          expect(String(body.id)).to.equal(String(bru.getVar("bairroId")));
+          expect(body).to.have.property("codigoIbge");
+          expect(body).to.have.property("nome");
+          expect(body).to.have.property("regiao");
+          expect(body).to.have.property("inimigo");
+        });
 
 settings:
   encodeUrl: true

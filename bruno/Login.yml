@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: http://localhost:8080/api/v1/auth/login
+  url: "{{baseUrl}}/api/v1/auth/login"
   body:
     type: json
     data: |-
@@ -14,6 +14,31 @@ http:
         "password": "SenhaForte123"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |
+        const body = res.getBody();
+        if (res.getStatus() === 200 && body && body.token) {
+          bru.setVar("token", body.token);
+          try {
+            bru.setEnvVar("token", body.token);
+          } catch (_) {}
+        }
+
+    - type: tests
+      code: |
+        test("login deve retornar status 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("resposta deve conter token JWT válido e salvá-lo", function () {
+          const body = res.getBody();
+          expect(body).to.have.property("token");
+          expect(body.token).to.be.a("string").and.not.be.empty;
+          expect(bru.getVar("token")).to.equal(body.token);
+        });
 
 settings:
   encodeUrl: true

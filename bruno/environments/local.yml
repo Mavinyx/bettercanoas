@@ -1,0 +1,22 @@
+name: local
+variables:
+  - name: baseUrl
+    value: http://localhost:8080
+    type: text
+    enabled: true
+    secret: false
+  - name: token
+    value: ""
+    type: text
+    enabled: true
+    secret: true
+  - name: bairroId
+    value: "9"
+    type: text
+    enabled: true
+    secret: false
+  - name: inimigoId
+    value: "10"
+    type: text
+    enabled: true
+    secret: false
