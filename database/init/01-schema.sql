@@ -74,6 +74,7 @@ CREATE TABLE IF NOT EXISTS material
   nome        VARCHAR(100) NOT NULL,
   origem      VARCHAR(100) NOT NULL,
   composicao  VARCHAR(100) NOT NULL,
+  url_imagem  VARCHAR(150),
   orientacao  TEXT         NOT NULL,
   cor_lixeira VARCHAR(50)  NOT NULL,
   cor_hex     CHAR(7)      NOT NULL,

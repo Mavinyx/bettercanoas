@@ -33,6 +33,9 @@ public class Material {
     @Column(nullable = false, length = 100)
     private String composicao;
 
+    @Column(name = "url_imagem", length = 150)
+    private String urlImagem;
+
     @Column(nullable = false, columnDefinition = "TEXT")
     private String orientacao;
 
