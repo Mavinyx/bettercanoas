@@ -163,6 +163,25 @@ body {
   white-space: nowrap;
 }
 
+.site-user-xp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 9999px;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.site-user-xp i {
+  color: #d97706;
+  font-size: 0.7rem;
+}
+
 .site-logout-btn {
   display: inline-flex;
   align-items: center;

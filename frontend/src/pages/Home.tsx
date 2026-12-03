@@ -4,6 +4,7 @@ import PontosColeta from '../data/pontos-coleta.json'
 import type {PontoColeta} from '../types/index.ts'
 import { useState } from 'react'
 import CardPontoColeta from '../components/CardPontoColeta.tsx'
+import PontoColetaModal from '../components/PontoColetaModal.tsx'
 import Map from '../components/Map.tsx'
 
 import '../css/pages/home.css'
@@ -14,6 +15,7 @@ function Home(){
     }));
     const [bairroSelecionado, setBairroSelecionado] = useState('');
     const [materialSelecionado, setMaterialSelecionado] = useState('');
+    const [pontoSelecionado, setPontoSelecionado] = useState<PontoColeta | null>(null);
     const list = pontosColeta.filter((ponto) =>
         (!bairroSelecionado || ponto.bairrosProximos.includes(bairroSelecionado)) &&
         (!materialSelecionado || ponto.materiaisAceitos.includes(materialSelecionado))
@@ -59,7 +61,10 @@ function Home(){
                     <div className="flex w-full overflow-x-auto snap-x snap-mandatory gap-4 pb-2 scrollbar scrollbar-thumb-custom-quaternary">
                         {list.map((ponto) => (
                         <div key={ponto.id} className="snap-center shrink-0 w-80">
-                            <CardPontoColeta ponto={ponto} />
+                            <CardPontoColeta
+                              ponto={ponto}
+                              onSaibaMais={setPontoSelecionado}
+                            />
                         </div>
                         ))}
                     </div>
@@ -67,6 +72,10 @@ function Home(){
                 </div>
             </div>
             <Map pontosColeta={list} />
+            <PontoColetaModal
+              ponto={pontoSelecionado}
+              onClose={() => setPontoSelecionado(null)}
+            />
          </div>
     )
 }

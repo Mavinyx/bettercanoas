@@ -78,6 +78,7 @@ export default function Header() {
 
   const displayName = user?.nome?.trim() || user?.login || "Usuário";
   const initials = getInitials(user?.nome, user?.login);
+  const userXp = user?.xp ?? 0;
 
   return (
     <header ref={headerRef} id="cabeçalho" className="site-header">
@@ -130,6 +131,10 @@ export default function Header() {
                       {initials}
                     </span>
                     <span className="site-user-name">{displayName}</span>
+                    <span className="site-user-xp" aria-label={`${userXp} pontos de experiência`}>
+                      <i className="fa-solid fa-star" aria-hidden="true" />
+                      <span>{userXp} XP</span>
+                    </span>
                   </Link>
                   <button
                     type="button"
@@ -176,12 +181,16 @@ export default function Header() {
                 <Link
                   to="/denuncia"
                   className="site-user-pill"
-                  title={`${displayName} — ir para Denúncias`}
+                  title={`${displayName} (${userXp} XP) — ir para Denúncias`}
                 >
                   <span className="site-user-avatar" aria-hidden="true">
                     {initials}
                   </span>
                   <span className="site-user-name">{displayName}</span>
+                  <span className="site-user-xp" aria-label={`${userXp} pontos de experiência`}>
+                    <i className="fa-solid fa-star" aria-hidden="true" />
+                    <span>{userXp} XP</span>
+                  </span>
                 </Link>
                 <button
                   type="button"

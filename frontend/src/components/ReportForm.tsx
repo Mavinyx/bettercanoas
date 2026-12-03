@@ -274,10 +274,10 @@ export default function ReportForm({
       className="ui-panel rounded-xl p-5 sm:p-6 space-y-5"
     >
       <div>
-        <h2 className="text-xl font-bold text-custom-primary flex items-center gap-2">
+        <h1 className="text-xl font-bold text-custom-primary flex items-center gap-2">
           <i className="fa-solid fa-bullhorn"></i>
           Registrar Denúncia de Descarte
-        </h2>
+        </h1>
         <p className="text-sm text-gray-600 mt-1">
           Envie uma foto do foco de lixo em Canoas para causar dano ao Boss do bairro e ganhar XP.
         </p>

@@ -22,7 +22,7 @@ import {
 type AbaDenuncia = "nova" | "historico";
 
 export default function DenunciasPage() {
-  const { user, refreshUser } = useAuth();
+  const { refreshUser } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const abaAtiva: AbaDenuncia =
@@ -279,56 +279,6 @@ export default function DenunciasPage() {
 
   return (
     <main id="denuncias-page">
-      {/* Cabeçalho do Jogador e Abas Unificadas */}
-      <section className="ui-panel rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-full bg-custom-primary text-white flex items-center justify-center text-xl shrink-0">
-            <i className="fa-solid fa-user-shield"></i>
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-xl font-bold text-custom-primary">
-                Central de Denúncias &amp; Combate
-              </h1>
-              <span className="badge bg-amber-100 text-amber-900 border-amber-300 font-bold text-xs">
-                <i className="fa-solid fa-star text-amber-500 mr-1"></i>
-                {user?.xp ?? 0} XP
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-gray-600">
-              Olá, <strong>{user?.nome ?? user?.login}</strong>! Ajude a eliminar os focos de descarte irregular nos bairros de Canoas.
-            </p>
-          </div>
-        </div>
-
-        <div role="tablist" className="tabs tabs-boxed bg-base-200 p-1">
-          <button
-            type="button"
-            role="tab"
-            onClick={() => switchAba("nova")}
-            className={`tab text-xs sm:text-sm font-semibold gap-1.5 ${
-              abaAtiva === "nova" ? "tab-active !bg-custom-primary !text-white" : ""
-            }`}
-          >
-            <i className="fa-solid fa-camera"></i>
-            Nova Denúncia
-          </button>
-          <button
-            type="button"
-            role="tab"
-            onClick={() => switchAba("historico")}
-            className={`tab text-xs sm:text-sm font-semibold gap-1.5 ${
-              abaAtiva === "historico"
-                ? "tab-active !bg-custom-primary !text-white"
-                : ""
-            }`}
-          >
-            <i className="fa-solid fa-clock-rotate-left"></i>
-            Minhas Denúncias
-          </button>
-        </div>
-      </section>
-
       {bossLoadError && (
         <div role="alert" className="alert alert-error text-sm py-3 text-white">
           <i className="fa-solid fa-circle-xmark"></i>
@@ -343,9 +293,38 @@ export default function DenunciasPage() {
         </div>
       )}
 
-      {/* Grid Principal: Formulário / Histórico à esquerda + Mapa de Bosses à direita */}
+      {/* Grid Principal: Abas + Formulário / Histórico à esquerda + Mapa de Bosses à direita */}
       <div className="denuncias-grid">
         <div className="denuncias-left-col">
+          <div role="tablist" className="tabs tabs-boxed bg-base-200 p-1 w-fit">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={abaAtiva === "nova"}
+              onClick={() => switchAba("nova")}
+              className={`tab text-xs sm:text-sm font-semibold gap-1.5 ${
+                abaAtiva === "nova" ? "tab-active !bg-custom-primary !text-white" : ""
+              }`}
+            >
+              <i className="fa-solid fa-camera"></i>
+              Nova Denúncia
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={abaAtiva === "historico"}
+              onClick={() => switchAba("historico")}
+              className={`tab text-xs sm:text-sm font-semibold gap-1.5 ${
+                abaAtiva === "historico"
+                  ? "tab-active !bg-custom-primary !text-white"
+                  : ""
+              }`}
+            >
+              <i className="fa-solid fa-clock-rotate-left"></i>
+              Minhas Denúncias
+            </button>
+          </div>
+
           {abaAtiva === "nova" ? (
             <>
               {lastCombatResult && (
@@ -372,10 +351,10 @@ export default function DenunciasPage() {
             <section className="ui-panel rounded-xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-xl font-bold text-custom-primary flex items-center gap-2">
+                  <h1 className="text-xl font-bold text-custom-primary flex items-center gap-2">
                     <i className="fa-solid fa-clock-rotate-left"></i>
                     Histórico de Denúncias
-                  </h2>
+                  </h1>
                   <p className="text-xs text-gray-600 mt-0.5">
                     Registros enviados pela sua conta e avaliados pela IA
                   </p>
