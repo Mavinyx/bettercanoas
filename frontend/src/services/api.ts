@@ -46,8 +46,15 @@ export async function apiFetch<T>(
             record.justificativaIa.trim()
           ) {
             errorMessage = record.justificativaIa;
+          } else if (
+            typeof record.message === "string" &&
+            record.message.trim()
+          ) {
+            errorMessage = record.message;
           } else if (typeof record.erro === "string" && record.erro.trim()) {
             errorMessage = record.erro;
+          } else if (typeof record.error === "string" && record.error.trim()) {
+            errorMessage = record.error;
           }
         }
       } catch {
@@ -58,14 +65,14 @@ export async function apiFetch<T>(
     throw new ApiError(errorMessage, response.status, parsedData);
   }
 
-    if (response.status === 204) {
+  if (response.status === 204) {
     return undefined as T;
-    }
+  }
 
-    const contentType = response.headers.get("content-type");
-    if (contentType && contentType.includes("application/json")) {
-        return response.json() as Promise<T>;
-    }
+  const contentType = response.headers.get("content-type");
+  if (contentType && contentType.includes("application/json")) {
+    return response.json() as Promise<T>;
+  }
 
-    return (await response.text()) as unknown as T;
+  return (await response.text()) as unknown as T;
 }

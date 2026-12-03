@@ -38,11 +38,11 @@ export default function LoginPage(){
             navigate(destino, { replace: true });
         } catch (err) {
             setPassword("");
-                if (
-                    err instanceof ApiError &&
-                    (err.status === 401 || err.status === 403 || err.status === 400)
-                ) {
-                    setCredentialsError("Login ou senha inválidos.");
+            if (
+                err instanceof ApiError &&
+                (err.status === 401 || err.status === 403 || err.status === 400)
+            ) {
+                setCredentialsError("Login ou senha inválidos.");
             } else {
                 setCredentialsError(
                     err instanceof Error ? err.message : "Erro ao autenticar."
@@ -58,14 +58,14 @@ export default function LoginPage(){
       <h1 className="text-2xl font-bold mb-4 text-custom-primary">Entrar</h1>
 
       {validationError && (
-        <div role="alert" className="alert alert-warning mb-4 text-sm">
-          <span>{validationError}</span>
+        <div role="alert" className="alert alert-warning mb-4 text-sm max-w-full overflow-hidden">
+          <span className="break-words">{validationError}</span>
         </div>
       )}
 
       {credentialsError && (
-        <div role="alert" className="alert alert-error mb-4 text-sm">
-          <span>{credentialsError}</span>
+        <div role="alert" className="alert alert-error mb-4 text-sm max-w-full overflow-hidden">
+          <span className="break-words">{credentialsError}</span>
         </div>
       )}
 

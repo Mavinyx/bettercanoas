@@ -95,7 +95,7 @@
     }
   },
   {
-    "id": "nossa-senhora-das-graças",
+    "id": "nossa-senhora-das-gracas",
     "nome": "Nossa Senhora das Graças",
     "regiao": "Quadrante Sudeste",
     "diasSeletiva": ["Qui", "Sáb"],
@@ -257,32 +257,6 @@
       "Qua": ["Noturno"],
       "Qui": ["Noturno"],
       "Sex": ["Noturno"],
-      "Sáb": ["Noturno"]
-    }
-  },
-  {
-    "id": "bela-vista",
-    "nome": "Bela Vista",
-    "regiao": "Bela Vista",
-    "diasSeletiva": [],
-    "turnoSeletiva": {},
-    "diasOrganica": ["Ter", "Qui", "Sáb"],
-    "turnoOrganica": {
-      "Ter": ["Noturno"],
-      "Qui": ["Noturno"],
-      "Sáb": ["Noturno"]
-    }
-  },
-  {
-    "id": "moinhos-de-vento",
-    "nome": "Moinhos de Vento",
-    "regiao": "Moinhos de Vento",
-    "diasSeletiva": [],
-    "turnoSeletiva": {},
-    "diasOrganica": ["Ter", "Qui", "Sáb"],
-    "turnoOrganica": {
-      "Ter": ["Noturno"],
-      "Qui": ["Noturno"],
       "Sáb": ["Noturno"]
     }
   }

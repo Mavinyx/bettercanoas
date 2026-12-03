@@ -1,0 +1,68 @@
+services:
+  app:
+    image: bettercanoas-app-dev
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: build
+    working_dir: /workspace
+    entrypoint:
+      - bash
+      - -lc
+      - |
+        set -e
+        snapshot() {
+          find src/main -type f -printf '%T@ %s %p\n' 2>/dev/null | sort
+        }
+
+        LAST_STATE="$$(snapshot)"
+
+        mvn spring-boot:run &
+        APP_PID=$$!
+
+        trap 'kill "$$APP_PID" 2>/dev/null || true; wait "$$APP_PID" 2>/dev/null || true; exit 0' INT TERM
+
+        (
+          while [ ! -d target/classes ] && kill -0 "$$APP_PID" 2>/dev/null; do
+            sleep 1
+          done
+
+          while kill -0 "$$APP_PID" 2>/dev/null; do
+            sleep 2
+            CURR_STATE="$$(snapshot)"
+            if [ "$$CURR_STATE" != "$$LAST_STATE" ]; then
+              sleep 0.4
+              CURR_STATE="$$(snapshot)"
+              echo "[dev-watch] Alteração detectada em src/main — recompilando..."
+              if mvn -o -q compile || mvn -q compile; then
+                echo "[dev-watch] Compilação concluída; DevTools reiniciando..."
+              else
+                echo "[dev-watch] Erro de compilação — aguardando próxima alteração."
+              fi
+              LAST_STATE="$$CURR_STATE"
+            fi
+          done
+        ) &
+        WATCH_PID=$$!
+
+        wait "$$APP_PID"
+        EXIT_CODE=$$?
+        kill "$$WATCH_PID" 2>/dev/null || true
+        exit "$$EXIT_CODE"
+    environment:
+      SPRING_DEVTOOLS_RESTART_ENABLED: "true"
+      SPRING_DEVTOOLS_RESTART_POLL_INTERVAL: 1s
+      SPRING_DEVTOOLS_RESTART_QUIET_PERIOD: 400ms
+    volumes:
+      - ./backend:/workspace
+      - maven_cache:/root/.m2
+
+  frontend:
+    environment:
+      VITE_USE_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  maven_cache:

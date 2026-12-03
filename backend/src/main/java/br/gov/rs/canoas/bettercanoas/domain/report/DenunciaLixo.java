@@ -23,31 +23,32 @@ public class DenunciaLixo {
     private LocalDateTime criadoEm;
 
     // Endereço legível (ex: rua, bairro)
+    @Column(length = 255)
     private String endereco;
 
     // Ponto espacial do PostGIS (SRID 4326 = GPS)
-    @Column(columnDefinition = "geometry(Point, 4326)")
+    @Column(columnDefinition = "geometry(Point, 4326)", nullable = false)
     private Point coordenadas;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "status_lixo_id", nullable = false)
     private StatusDenuncia status;
 
     @Enumerated(EnumType.STRING)
+    @Column(length = 50)
     private CategoriaLixo categoria;
 
     private Integer severidade;
 
     private Integer dano;
 
-    @Column(length = 500)
+    @Column(name = "justificativa_ia", length = 500)
     private String justificativaIa;
 
-    @Column(name = "caminho_imagem")
+    @Column(name = "caminho_imagem", length = 100)
     private String caminhoImagem;
 
     @ManyToOne
-    @JoinColumn(name = "usuario_id")
+    @JoinColumn(name = "usuario_id", nullable = false)
     private User usuario;
 
     @ManyToOne

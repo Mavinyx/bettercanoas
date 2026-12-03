@@ -3,6 +3,7 @@ package br.gov.rs.canoas.bettercanoas.controllers;
 import br.gov.rs.canoas.bettercanoas.domain.ai.AiAnalysisResult;
 import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
+import br.gov.rs.canoas.bettercanoas.domain.user.Papel;
 import br.gov.rs.canoas.bettercanoas.domain.user.Role;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
 import br.gov.rs.canoas.bettercanoas.domain.user.UserRepository;
@@ -27,6 +28,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -78,7 +80,7 @@ class ReportUploadCorsTest {
 
     @Test
     void shouldPreserveCorsHeadersOn6_5MbUploadAndOn16_5MbRejection() throws Exception {
-        User user = new User("tester", "hash", "Tester", Role.PLAYER.getId());
+        User user = new User("tester", "hash", "Tester", Set.of(new Papel(Role.PLAYER.getAuthority())));
         when(userRepository.findByLogin("tester")).thenReturn(user);
         String jwt = tokenService.generateToken(user);
 
