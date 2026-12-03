@@ -1,21 +1,32 @@
 # BetterCanoas
 
-Plataforma de guia de descarte, coleta seletiva e denúncias geoespaciais de descarte irregular de lixo em Canoas (RS).
+Plataforma web cívica e informativa de orientação sobre descarte de resíduos, coleta domiciliar e denúncias ambientais em Canoas (RS).
 
 ## Language
 
-**Bairro**:
-Divisão territorial oficial do município de Canoas, associada a uma **Região** administrativa e a um calendário de **Coleta**.
+**BetterCanoas** (também grafado como **Better Canoas** na interface):
+Iniciativa cívica e informativa independente voltada à orientação e conscientização sustentável em Canoas (RS), que não substitui os canais oficiais da **Prefeitura de Canoas**.
 
-**Região**:
-Agrupamento administrativo de **Bairros** utilizado para organizar as rotas de **Coleta** no município.
-
-**Coleta**:
-Serviço regular de recolhimento domiciliar de resíduos em um **Bairro**, definido por tipo (seletiva ou orgânica), dia da semana e turno.
-
-**Material**:
-Categoria de resíduo sólido com orientações de descarte, classificação de origem/composição, cor de lixeira e palavras-chave de busca.
+**Prefeitura de Canoas**:
+Poder público municipal responsável pelos serviços oficiais de limpeza urbana, recolhimentos especiais via Secretaria de Meio Ambiente e atendimento oficial ao cidadão.
 
 **Ponto de Coleta**:
-Local físico habilitado para recebimento de **Materiais** específicos (incluindo ecopontos municipais, pontos de entrega voluntária e cooperativas), vinculado a um **Bairro** sede e aos **Bairros** próximos atendidos.
-_Avoid_: Ecoponto (como termo genérico para a entidade)
+Qualquer local cadastrado na plataforma para entrega voluntária de resíduos específicos, incluindo **Ecopontos**, instituições parceiras e pontos de recebimento especializado.
+_Avoid_: Lixão, depósito
+
+**Ecoponto**:
+Modalidade pública municipal de **Ponto de Coleta** destinada ao recebimento gratuito de pequenos volumes de entulho, podas, volumosos e recicláveis dentro dos limites de operação.
+
+**Coleta Domiciliar**:
+Serviço regular de recolhimento de resíduos porta a porta por bairro em Canoas, dividido entre **Coleta Seletiva** e **Coleta Orgânica**.
+_Avoid_: Coleta de rua
+
+**Coleta Seletiva**:
+Modalidade de **Coleta Domiciliar** voltada ao recolhimento de materiais recicláveis previamente separados (como papel, plástico, vidro e metal).
+
+**Coleta Orgânica**:
+Modalidade de **Coleta Domiciliar** voltada ao recolhimento de resíduos orgânicos e rejeitos comuns.
+
+**Denúncia**:
+Registro feito por usuário autenticado no **BetterCanoas** sobre foco irregular de lixo em Canoas, validado por análise automatizada e exibido no mapa gamificado do município.
+_Avoid_: Reclamação, chamado 156

@@ -35,6 +35,7 @@ export interface Material{
     corLixeira: string;
     corHex: string;
     orientacao: string;
+    urlImg?: string;
 }
 export interface PontoColeta{
     id: string;

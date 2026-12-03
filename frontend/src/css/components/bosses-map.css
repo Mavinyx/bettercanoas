@@ -12,20 +12,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: white;
-  border: 1px solid #c5cec7;
-  box-shadow: 0 1px 4px rgb(25 37 36 / 6%);
+  padding: 0.85rem 1.1rem;
+  border-radius: 1.25rem;
+  background: #faf8f3;
+  border: 1px solid #e2dcce;
 }
 
 .bosses-map-container {
-  height: 66vh;
-  min-height: 460px;
-  max-height: 760px;
+  height: clamp(360px, calc(100vh - 290px), 720px);
+  min-height: 360px;
+  max-height: 720px;
   width: 100%;
-  border-radius: 0.75rem;
-  border: 1px solid #c5cec7;
+  border-radius: 1.25rem;
+  border: 1px solid #e2dcce;
   overflow: hidden;
   z-index: 1;
 }
@@ -35,12 +34,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.6rem 0.9rem;
-  border-radius: 0.65rem;
-  background: white;
-  border: 1px solid #dce3de;
+  padding: 0.65rem 1rem;
+  border-radius: 1rem;
+  background: #faf8f3;
+  border: 1px solid #e2dcce;
   font-size: 0.8rem;
-  color: #2f3e3f;
+  color: #241d18;
 }
 
 .bosses-map-legend__item {

@@ -12,7 +12,9 @@ export function ProtectedRoute({children}: ProtectedRouteProps){
     if(isLoading){
         return(    
             <div className="flex justify-center items-center min-h-[50vh]">
-                <span className="loading loading-spinner loading-lg text-primary" />
+                <div className="rounded-full border border-[#c5cec7] bg-white p-4 shadow-md">
+                    <span className="loading loading-spinner loading-lg text-primary" />
+                </div>
             </div>
         );
     }

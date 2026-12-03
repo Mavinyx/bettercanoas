@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 115" role="img" aria-label="Cinco lixeiras coloridas">
+  <style>
+    .tampa { transform-box: view-box; transform-origin: 50px 29px; transition: transform .32s ease; }
+    .lixeira:hover .tampa { transform: rotate(-32deg); }
+    @media (prefers-reduced-motion: reduce) { .tampa { transition: none; } }
+  </style>
+
+  <g class="lixeira lixeira-verde" transform="translate(10, 0)">
+    <path d="M27 37 L73 37 L68 99 Q50 105 32 99 Z" fill="#2F9854"/>
+    <path d="M50 38 L73 37 L68 99 Q59 102 50 102 Z" fill="#237A43" opacity=".22"/>
+    <g fill="#8EDB86">
+      <rect x="39" y="51" width="22" height="4" rx="2"/>
+      <rect x="41" y="65" width="18" height="4" rx="2"/>
+      <rect x="43" y="79" width="14" height="4" rx="2"/>
+    </g>
+    <g class="tampa">
+      <rect x="17" y="25" width="66" height="10" rx="3" fill="#237A43"/>
+      <rect x="39" y="17" width="22" height="7" rx="2" fill="#2F9854"/>
+    </g>
+  </g>
+
+  <g class="lixeira lixeira-azul" transform="translate(110, 0)">
+    <path d="M27 37 L73 37 L68 99 Q50 105 32 99 Z" fill="#347FAE"/>
+    <path d="M50 38 L73 37 L68 99 Q59 102 50 102 Z" fill="#28658E" opacity=".22"/>
+    <g fill="#A9D8EE">
+      <rect x="39" y="51" width="22" height="4" rx="2"/>
+      <rect x="41" y="65" width="18" height="4" rx="2"/>
+      <rect x="43" y="79" width="14" height="4" rx="2"/>
+    </g>
+    <g class="tampa">
+      <rect x="17" y="25" width="66" height="10" rx="3" fill="#28658E"/>
+      <rect x="39" y="17" width="22" height="7" rx="2" fill="#347FAE"/>
+    </g>
+  </g>
+
+  <g class="lixeira lixeira-marrom" transform="translate(210, 0)">
+    <path d="M27 37 L73 37 L68 99 Q50 105 32 99 Z" fill="#8A542D"/>
+    <path d="M50 38 L73 37 L68 99 Q59 102 50 102 Z" fill="#6F4023" opacity=".22"/>
+    <g fill="#D7B18A">
+      <rect x="39" y="51" width="22" height="4" rx="2"/>
+      <rect x="41" y="65" width="18" height="4" rx="2"/>
+      <rect x="43" y="79" width="14" height="4" rx="2"/>
+    </g>
+    <g class="tampa">
+      <rect x="17" y="25" width="66" height="10" rx="3" fill="#6F4023"/>
+      <rect x="39" y="17" width="22" height="7" rx="2" fill="#8A542D"/>
+    </g>
+  </g>
+
+  <g class="lixeira lixeira-amarelo" transform="translate(310, 0)">
+    <path d="M27 37 L73 37 L68 99 Q50 105 32 99 Z" fill="#D5A928"/>
+    <path d="M50 38 L73 37 L68 99 Q59 102 50 102 Z" fill="#B88B19" opacity=".22"/>
+    <g fill="#F5E08A">
+      <rect x="39" y="51" width="22" height="4" rx="2"/>
+      <rect x="41" y="65" width="18" height="4" rx="2"/>
+      <rect x="43" y="79" width="14" height="4" rx="2"/>
+    </g>
+    <g class="tampa">
+      <rect x="17" y="25" width="66" height="10" rx="3" fill="#B88B19"/>
+      <rect x="39" y="17" width="22" height="7" rx="2" fill="#D5A928"/>
+    </g>
+  </g>
+
+  <g class="lixeira lixeira-roxo" transform="translate(410, 0)">
+    <path d="M27 37 L73 37 L68 99 Q50 105 32 99 Z" fill="#8756A8"/>
+    <path d="M50 38 L73 37 L68 99 Q59 102 50 102 Z" fill="#694087" opacity=".22"/>
+    <g fill="#D2B5E8">
+      <rect x="39" y="51" width="22" height="4" rx="2"/>
+      <rect x="41" y="65" width="18" height="4" rx="2"/>
+      <rect x="43" y="79" width="14" height="4" rx="2"/>
+    </g>
+    <g class="tampa">
+      <rect x="17" y="25" width="66" height="10" rx="3" fill="#694087"/>
+      <rect x="39" y="17" width="22" height="7" rx="2" fill="#8756A8"/>
+    </g>
+  </g>
+</svg>
