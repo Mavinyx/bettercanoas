@@ -1,11 +1,11 @@
 info:
   name: cadastro
   type: http
-  seq: 3
+  seq: 1
 
 http:
   method: POST
-  url: http://localhost:8080/api/v1/auth/register
+  url: "{{baseUrl}}/api/v1/auth/register"
   body:
     type: json
     data: |-
@@ -15,6 +15,20 @@ http:
         "nome": "Teste da Silva"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200 (criado) ou 400 (login já cadastrado)", function () {
+          expect([200, 400]).to.include(res.getStatus());
+        });
+
+        test("resposta deve conter mensagem", function () {
+          const body = res.getBody();
+          const data = typeof body === "string" ? JSON.parse(body) : body;
+          expect(data).to.have.property("mensagem");
+        });
 
 settings:
   encodeUrl: true
