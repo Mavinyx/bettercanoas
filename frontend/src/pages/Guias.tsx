@@ -47,13 +47,6 @@ export default function Guias() {
   return (
     <main className="guias-page">
       <div className="guias-shell">
-        <header className="guias-header">
-          <h1 className="guias-title">Guias de descarte</h1>
-          <p className="guias-description">
-            Tire sua dúvida sobre onde descartar um item ou explore os materiais pela cor da lixeira.
-          </p>
-        </header>
-
         <div className="guias-layout">
           {/* Container 1: Busca por dúvida e resultados semelhantes */}
           <section
@@ -104,7 +97,7 @@ export default function Guias() {
                     key={sugestao}
                     type="button"
                     onClick={() => setDuvida(sugestao)}
-                    className="badge badge-sm border border-[#b8c4bc] bg-[#eef3f0] text-custom-quinary hover:bg-custom-secondary cursor-pointer py-2.5 px-2.5 font-medium transition-colors"
+                    className="badge badge-sm border border-[#d5cebe] bg-[#faf8f3] text-[#241d18] hover:bg-[#dfdec8] cursor-pointer py-2.5 px-2.5 font-medium transition-colors"
                   >
                     {sugestao}
                   </button>
@@ -165,12 +158,12 @@ export default function Guias() {
                 )}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[#a5bcae] bg-[#edf6f0] p-4 text-xs sm:text-sm text-[#243432] space-y-1">
-                <p className="font-bold text-custom-primary">
+              <div className="rounded-2xl border border-dashed border-[#c9c0ae] bg-[#faf8f3] p-4 text-xs sm:text-sm text-[#241d18] space-y-1">
+                <p className="font-bold text-[#5e642c]">
                   <i className="fa-regular fa-lightbulb mr-1.5" aria-hidden="true" />
                   Dica rápida
                 </p>
-                <p>
+                <p className="text-[#6b6257]">
                   Escreva o objeto que você quer descartar (como <em>isopor</em>, <em>lâmpada</em>, <em>sofá</em> ou <em>restos de obra</em>) para ver imediatamente a cor da lixeira e o destino correto.
                 </p>
               </div>
@@ -180,18 +173,13 @@ export default function Guias() {
           {/* Container 2: Catálogo de guias com cards modernizados e filtro por cor */}
           <section aria-labelledby="titulo-catalogo" className="guias-panel space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2
-                  id="titulo-catalogo"
-                  className="text-xl font-bold text-custom-primary flex items-center gap-2"
-                >
-                  <i className="fa-solid fa-recycle" aria-hidden="true" />
-                  Guias por cor de lixeira
-                </h2>
-                <p className="text-sm text-[#354442]">
-                  Exibindo {materiaisPorCor.length} de {materiais.length} materiais
-                </p>
-              </div>
+              <h1
+                id="titulo-catalogo"
+                className="font-editorial text-2xl sm:text-3xl font-medium text-[#241d18] flex items-center gap-2.5"
+              >
+                <i className="fa-solid fa-recycle text-lg text-[#5e642c]" aria-hidden="true" />
+                Guias por cor de lixeira
+              </h1>
             </div>
 
             <div
@@ -205,8 +193,8 @@ export default function Guias() {
                 onClick={() => setCorSelecionada("TODAS")}
                 className={`btn btn-xs sm:btn-sm rounded-full ${
                   corSelecionada === "TODAS"
-                    ? "bg-custom-primary text-white border-custom-primary hover:bg-[#2a3f41]"
-                    : "bg-[#f2f6f4] text-custom-quinary border-[#b8c4bc] hover:bg-[#e3ece7]"
+                    ? "bg-[#5e642c] text-[#faf8f3] border-[#5e642c] hover:bg-[#4c5123]"
+                    : "bg-[#f5f1e8] text-[#241d18] border-[#e2dcce] hover:bg-[#ede7da]"
                 }`}
               >
                 Todas ({materiais.length})
@@ -224,8 +212,8 @@ export default function Guias() {
                     }
                     className={`btn btn-xs sm:btn-sm rounded-full gap-1.5 ${
                       active
-                        ? "bg-custom-primary text-white border-custom-primary hover:bg-[#2a3f41]"
-                        : "bg-[#f2f6f4] text-custom-quinary border-[#b8c4bc] hover:bg-[#e3ece7]"
+                        ? "bg-[#5e642c] text-[#faf8f3] border-[#5e642c] hover:bg-[#4c5123]"
+                        : "bg-[#f5f1e8] text-[#241d18] border-[#e2dcce] hover:bg-[#ede7da]"
                     }`}
                   >
                     <span

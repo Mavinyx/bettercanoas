@@ -296,17 +296,22 @@ export default function DenunciasPage() {
       {/* Grid Principal: Abas + Formulário / Histórico à esquerda + Mapa de Bosses à direita */}
       <div className="denuncias-grid">
         <div className="denuncias-left-col">
-          <div role="tablist" className="tabs tabs-boxed bg-base-200 p-1 w-fit">
+          <div
+            role="tablist"
+            className="inline-flex rounded-full border border-[#e2dcce] bg-[#ede7da] p-1 w-fit"
+          >
             <button
               type="button"
               role="tab"
               aria-selected={abaAtiva === "nova"}
               onClick={() => switchAba("nova")}
-              className={`tab text-xs sm:text-sm font-semibold gap-1.5 ${
-                abaAtiva === "nova" ? "tab-active !bg-custom-primary !text-white" : ""
+              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                abaAtiva === "nova"
+                  ? "bg-[#5e642c] text-[#faf8f3]"
+                  : "text-[#241d18] hover:bg-[#e2dcce]/60"
               }`}
             >
-              <i className="fa-solid fa-camera"></i>
+              <i className="fa-solid fa-camera" aria-hidden="true"></i>
               Nova Denúncia
             </button>
             <button
@@ -314,13 +319,13 @@ export default function DenunciasPage() {
               role="tab"
               aria-selected={abaAtiva === "historico"}
               onClick={() => switchAba("historico")}
-              className={`tab text-xs sm:text-sm font-semibold gap-1.5 ${
+              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 abaAtiva === "historico"
-                  ? "tab-active !bg-custom-primary !text-white"
-                  : ""
+                  ? "bg-[#5e642c] text-[#faf8f3]"
+                  : "text-[#241d18] hover:bg-[#e2dcce]/60"
               }`}
             >
-              <i className="fa-solid fa-clock-rotate-left"></i>
+              <i className="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
               Minhas Denúncias
             </button>
           </div>
@@ -348,14 +353,14 @@ export default function DenunciasPage() {
               />
             </>
           ) : (
-            <section className="ui-panel rounded-xl p-5 sm:p-6 space-y-4">
+            <section className="ui-panel rounded-3xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h1 className="text-xl font-bold text-custom-primary flex items-center gap-2">
-                    <i className="fa-solid fa-clock-rotate-left"></i>
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-normal text-[#241d18] flex items-center gap-2.5">
+                    <i className="fa-solid fa-clock-rotate-left text-lg text-[#5e642c]" aria-hidden="true"></i>
                     Histórico de Denúncias
                   </h1>
-                  <p className="text-xs text-gray-600 mt-0.5">
+                  <p className="text-xs text-[#6b6257] mt-0.5">
                     Registros enviados pela sua conta e avaliados pela IA
                   </p>
                 </div>
@@ -363,9 +368,9 @@ export default function DenunciasPage() {
                   type="button"
                   onClick={() => void loadHistory()}
                   disabled={isLoadingHistory}
-                  className="btn btn-xs btn-outline"
+                  className="btn btn-xs rounded-full border-[#d5cebe] bg-[#f5f1e8] text-[#241d18] hover:bg-[#ede7da]"
                 >
-                  <i className="fa-solid fa-rotate"></i>
+                  <i className="fa-solid fa-rotate" aria-hidden="true"></i>
                   Atualizar
                 </button>
               </div>

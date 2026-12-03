@@ -10,31 +10,37 @@ function CardPontoColeta({ ponto, onSaibaMais }: ICardPontoColetaProps) {
   const imagemUrl = getPontoImagemUrl(ponto.urlImg);
 
   return (
-    <div className="card ui-card h-full">
+    <article className="card ui-card h-full overflow-hidden rounded-2xl transition-colors duration-150 hover:border-[#b9b19f]">
       <div className="card-body justify-between gap-3 p-4">
         <div className="space-y-3">
           {imagemUrl && (
             <img
               src={imagemUrl}
               alt={`Foto de ${ponto.nome}`}
-              className="h-44 w-full rounded-sm border border-[#c5cec7] object-cover shadow-xs"
+              loading="lazy"
+              className="h-36 w-full rounded-xl border border-[#e2dcce] object-cover"
             />
           )}
-          <h2 className="card-title text-lg font-bold text-custom-primary">
-            {ponto.nome}
-          </h2>
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6b6257]">
+              Bairro {ponto.bairro}
+            </span>
+            <h3 className="font-editorial text-xl font-medium text-[#241d18] leading-snug mt-0.5">
+              {ponto.nome}
+            </h3>
+          </div>
         </div>
 
         <button
           type="button"
           onClick={() => onSaibaMais(ponto)}
-          className="btn btn-sm bg-custom-primary hover:bg-[#2e4446] text-white border-none w-full"
+          className="btn btn-sm w-full rounded-full border-none bg-[#5e642c] text-[#faf8f3] hover:bg-[#4c5123]"
         >
-          <i className="fa-solid fa-circle-info" aria-hidden="true" />
-          Saiba mais
+          <span>Saiba mais</span>
+          <i className="fa-solid fa-arrow-right text-[11px]" aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </article>
   );
 }
 

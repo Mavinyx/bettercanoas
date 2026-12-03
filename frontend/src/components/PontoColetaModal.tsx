@@ -49,7 +49,7 @@ export default function PontoColetaModal({
 
   return (
     <div
-      className="fixed inset-0 z-[1200] flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[1200] flex items-center justify-center bg-[#241d18]/65 p-4"
       onClick={onClose}
       role="presentation"
     >
@@ -57,7 +57,7 @@ export default function PontoColetaModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#c5cec7] bg-white shadow-2xl"
+        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#e2dcce] bg-[#faf8f3]"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -65,7 +65,7 @@ export default function PontoColetaModal({
           type="button"
           onClick={onClose}
           aria-label="Fechar detalhes do ponto de coleta"
-          className="btn btn-sm btn-circle bg-white/95 hover:bg-white text-custom-quinary border border-[#c5cec7] absolute top-3 right-3 z-10 shadow"
+          className="btn btn-sm btn-circle bg-[#faf8f3] hover:bg-[#ede7da] text-[#241d18] border border-[#e2dcce] absolute top-3 right-3 z-10"
         >
           <i className="fa-solid fa-xmark" aria-hidden="true" />
         </button>
@@ -74,27 +74,27 @@ export default function PontoColetaModal({
           <img
             src={imagemUrl}
             alt={`Foto de ${ponto.nome}`}
-            className="h-52 w-full object-cover border-b border-[#d9e0da]"
+            className="h-52 w-full object-cover border-b border-[#e2dcce]"
           />
         )}
 
         <div className="p-5 sm:p-6 space-y-4">
           <div>
-            <span className="badge badge-sm bg-custom-secondary text-custom-quinary border border-[#a9cbb7] font-semibold mb-1.5">
+            <span className="inline-block rounded-full bg-[#dfdec8] px-3 py-0.5 text-xs font-semibold text-[#241d18] mb-1.5">
               Bairro {ponto.bairro}
             </span>
             <h2
               id={titleId}
-              className="text-2xl font-bold text-custom-primary leading-tight"
+              className="font-editorial text-2xl font-medium text-[#241d18] leading-tight"
             >
               {ponto.nome}
             </h2>
           </div>
 
-          <div className="space-y-2.5 rounded-xl bg-[#f5f8f6] border border-[#dce4de] p-4 text-sm text-custom-quinary">
+          <div className="space-y-2.5 rounded-2xl bg-[#f5f1e8] border border-[#e2dcce] p-4 text-sm text-[#241d18]">
             <p className="flex items-start gap-2.5">
               <i
-                className="fa-solid fa-location-dot text-custom-primary mt-1 shrink-0"
+                className="fa-solid fa-location-dot text-[#5e642c] mt-1 shrink-0"
                 aria-hidden="true"
               />
               <span>
@@ -104,7 +104,7 @@ export default function PontoColetaModal({
             </p>
             <p className="flex items-start gap-2.5">
               <i
-                className="fa-regular fa-clock text-custom-primary mt-1 shrink-0"
+                className="fa-regular fa-clock text-[#5e642c] mt-1 shrink-0"
                 aria-hidden="true"
               />
               <span>
@@ -116,14 +116,14 @@ export default function PontoColetaModal({
 
           {ponto.bairrosProximos.length > 0 && (
             <div className="space-y-1.5">
-              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-600">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-[#6b6257]">
                 Bairros atendidos / próximos
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {ponto.bairrosProximos.map((bairroId) => (
                   <span
                     key={bairroId}
-                    className="badge badge-sm bg-base-200 text-custom-quinary border border-[#d0d5ce]"
+                    className="badge badge-sm bg-[#ede7da] text-[#241d18] border border-[#e2dcce]"
                   >
                     {getBairroNome(bairroId)}
                   </span>
@@ -134,14 +134,14 @@ export default function PontoColetaModal({
 
           {ponto.materiaisAceitos.length > 0 && (
             <div className="space-y-1.5">
-              <h3 className="text-xs font-bold uppercase tracking-wide text-gray-600">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-[#6b6257]">
                 Materiais aceitos
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {ponto.materiaisAceitos.map((materialId) => (
                   <span
                     key={materialId}
-                    className="badge badge-sm bg-[#e6f3ec] text-[#1f4432] border border-[#b8dac6] font-medium"
+                    className="badge badge-sm bg-[#dfdec8] text-[#241d18] border border-[#c9c7ae] font-medium"
                   >
                     {getMaterialTitulo(materialId)}
                   </span>
@@ -150,12 +150,12 @@ export default function PontoColetaModal({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#e5ebe6]">
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#e2dcce]">
             <a
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-sm btn-outline border-custom-primary text-custom-primary hover:bg-custom-primary hover:text-white"
+              className="btn btn-sm rounded-full btn-outline border-[#5e642c] text-[#5e642c] hover:bg-[#5e642c] hover:text-[#faf8f3]"
             >
               <i className="fa-solid fa-diamond-turn-right" aria-hidden="true" />
               Como chegar
@@ -163,7 +163,7 @@ export default function PontoColetaModal({
             <button
               type="button"
               onClick={onClose}
-              className="btn btn-sm btn-primary text-white"
+              className="btn btn-sm rounded-full border-none bg-[#5e642c] px-5 text-[#faf8f3] hover:bg-[#4c5123]"
             >
               Fechar
             </button>

@@ -13,8 +13,8 @@ function CardMaterial({ material, onSaibaMais }: ICardMaterial) {
   const hasValidImg = Boolean(material.urlImg) && !imgError;
 
   return (
-    <article className="card h-full w-full overflow-hidden rounded-2xl border border-[#c5cec7] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative h-40 w-full overflow-hidden bg-[#eef3f0] border-b border-[#dce4de]">
+    <article className="card h-full w-full overflow-hidden rounded-2xl border border-[#e2dcce] bg-[#faf8f3] transition-colors duration-150 hover:border-[#b9b19f]">
+      <div className="relative h-40 w-full overflow-hidden bg-[#ede7da] border-b border-[#e2dcce]">
         {hasValidImg ? (
           <img
             src={material.urlImg}
@@ -24,8 +24,8 @@ function CardMaterial({ material, onSaibaMais }: ICardMaterial) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-[#e6eeea] text-custom-primary">
-            <i className="fa-solid fa-recycle text-3xl" aria-hidden="true" />
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-[#ede7da] text-[#241d18]">
+            <i className="fa-solid fa-recycle text-3xl text-[#5e642c]" aria-hidden="true" />
             <span className="text-xs font-semibold">
               Lixeira {material.corLixeira}
             </span>
@@ -33,7 +33,7 @@ function CardMaterial({ material, onSaibaMais }: ICardMaterial) {
         )}
 
         <span
-          className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold shadow-sm"
+          className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold"
           style={badgeStyle}
         >
           Lixeira {material.corLixeira}
@@ -41,17 +41,17 @@ function CardMaterial({ material, onSaibaMais }: ICardMaterial) {
       </div>
 
       <div className="card-body justify-between gap-3 p-4">
-        <h3 className="card-title text-base font-bold leading-snug text-custom-quinary">
+        <h3 className="font-editorial text-lg font-medium leading-snug text-[#241d18]">
           {material.titulo}
         </h3>
 
         <button
           type="button"
           onClick={() => onSaibaMais(material)}
-          className="btn btn-sm w-full border-none bg-custom-primary text-white hover:bg-[#2a3f41]"
+          className="btn btn-sm w-full rounded-full border-none bg-[#5e642c] text-[#faf8f3] hover:bg-[#4c5123]"
         >
-          <i className="fa-solid fa-circle-info" aria-hidden="true" />
-          Saiba mais
+          <span>Saiba mais</span>
+          <i className="fa-solid fa-arrow-right text-[11px]" aria-hidden="true" />
         </button>
       </div>
     </article>

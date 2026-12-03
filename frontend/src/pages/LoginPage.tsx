@@ -6,111 +6,144 @@ import { ApiError } from "../services/api";
 interface LocationState {
   from?: { pathname?: string };
 }
-export default function LoginPage(){
-    const { login } = useAuth();
-    const navigate = useNavigate();
-    const location = useLocation();
 
-    const [loginInput, setLoginInput] = useState("");
-    const [password, setPassword] = useState("");
+const INPUT_CLASS =
+  "input input-bordered w-full rounded-xl border-[#d5cebe] bg-[#f5f1e8] text-[#241d18] placeholder:text-[#6b6257] transition-colors focus:border-[#5e642c] focus:bg-[#faf8f3] focus:outline-none";
 
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [validationError, setValidationError] = useState<string | null>(null);
-    const [credentialsError, setCredentialsError] = useState<string | null>(null);
+export default function LoginPage() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const destino =
-        (location.state as LocationState | null)?.from?.pathname || "/denuncia";
+  const [loginInput, setLoginInput] = useState("");
+  const [password, setPassword] = useState("");
 
-    async function handleSubmit(e: FormEvent) {
-        e.preventDefault();
-        setValidationError(null);
-        setCredentialsError(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [credentialsError, setCredentialsError] = useState<string | null>(null);
 
-        if (!loginInput.trim() || !password) {
-            setValidationError("Informe login e senha.");
-            return;
-        }
+  const destino =
+    (location.state as LocationState | null)?.from?.pathname || "/denuncia";
 
-        setIsSubmitting(true);
-        try {
-            await login({ login: loginInput.trim(), password });
-            setPassword("");
-            navigate(destino, { replace: true });
-        } catch (err) {
-            setPassword("");
-            if (
-                err instanceof ApiError &&
-                (err.status === 401 || err.status === 403 || err.status === 400)
-            ) {
-                setCredentialsError("Login ou senha inválidos.");
-            } else {
-                setCredentialsError(
-                    err instanceof Error ? err.message : "Erro ao autenticar."
-                );
-            }
-        } finally {
-            setIsSubmitting(false);
-        }
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    setValidationError(null);
+    setCredentialsError(null);
+
+    if (!loginInput.trim() || !password) {
+      setValidationError("Informe login e senha.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await login({ login: loginInput.trim(), password });
+      setPassword("");
+      navigate(destino, { replace: true });
+    } catch (err) {
+      setPassword("");
+      if (
+        err instanceof ApiError &&
+        (err.status === 401 || err.status === 403 || err.status === 400)
+      ) {
+        setCredentialsError("Login ou senha inválidos.");
+      } else {
+        setCredentialsError(
+          err instanceof Error ? err.message : "Erro ao autenticar."
+        );
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
-    <div className="ui-panel max-w-md mx-auto my-10 p-6 card text-custom-quinary">
-      <h1 className="text-2xl font-bold mb-4 text-custom-primary">Entrar</h1>
-
-      {validationError && (
-        <div role="alert" className="alert alert-warning mb-4 text-sm max-w-full overflow-hidden">
-          <span className="break-words">{validationError}</span>
+    <main className="px-4 py-12">
+      <div className="mx-auto max-w-md rounded-3xl border border-[#e2dcce] bg-[#faf8f3] p-7 sm:p-8 text-[#241d18]">
+        <div className="mb-6 space-y-1.5">
+          <span className="inline-block rounded-full bg-[#dfdec8] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#241d18]">
+            BetterCanoas · Conta
+          </span>
+          <h1 className="font-editorial text-3xl sm:text-4xl font-normal text-[#241d18]">
+            Entrar
+          </h1>
+          <p className="text-sm text-[#6b6257]">
+            Acesse sua conta para registrar denúncias e acompanhar seu XP.
+          </p>
         </div>
-      )}
 
-      {credentialsError && (
-        <div role="alert" className="alert alert-error mb-4 text-sm max-w-full overflow-hidden">
-          <span className="break-words">{credentialsError}</span>
-        </div>
-      )}
+        {validationError && (
+          <div
+            role="alert"
+            className="mb-4 rounded-2xl border border-[#d97706]/40 bg-[#fef3c7] px-4 py-3 text-sm text-[#78350f]"
+          >
+            <span className="break-words">{validationError}</span>
+          </div>
+        )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div>
-          <label className="label">
-            <span className="label-text font-semibold text-custom-primary">Login</span>
-          </label>
-          <input
-            type="text"
-            className="input input-bordered w-full bg-[#e4f2e9] border-[#89b09a] text-custom-quinary transition-colors focus:bg-[#f4faf6] focus:border-custom-primary"
-            value={loginInput}
-            onChange={(e) => setLoginInput(e.target.value)}
+        {credentialsError && (
+          <div
+            role="alert"
+            className="mb-4 rounded-2xl border border-[#991b1b]/35 bg-[#fee2e2] px-4 py-3 text-sm text-[#7f1d1d]"
+          >
+            <span className="break-words">{credentialsError}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div>
+            <label
+              htmlFor="login-input"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#6b6257]"
+            >
+              Login
+            </label>
+            <input
+              id="login-input"
+              type="text"
+              className={INPUT_CLASS}
+              value={loginInput}
+              onChange={(e) => setLoginInput(e.target.value)}
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="login-password"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#6b6257]"
+            >
+              Senha
+            </label>
+            <input
+              id="login-password"
+              type="password"
+              className={INPUT_CLASS}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="btn w-full mt-2 rounded-full border-none bg-[#5e642c] text-[#faf8f3] hover:bg-[#4c5123]"
             disabled={isSubmitting}
-          />
-        </div>
+          >
+            {isSubmitting ? "Entrando..." : "Entrar"}
+          </button>
+        </form>
 
-        <div>
-          <label className="label">
-            <span className="label-text font-semibold text-[#8a4b2d]">Senha</span>
-          </label>
-          <input
-            type="password"
-            className="input input-bordered w-full bg-[#faecdc] border-[#d49e72] text-custom-quinary transition-colors focus:bg-[#fdf7f0] focus:border-[#9e5438]"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={isSubmitting}
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="btn btn-primary w-full mt-2 text-white"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Entrando..." : "Entrar"}
-        </button>
-      </form>
-
-      <p className="text-sm mt-4 text-center text-custom-quinary">
-        Ainda não tem conta?{" "}
-        <Link to="/cadastro" className="font-semibold text-custom-primary underline hover:text-custom-quinary">
-          Criar conta
-        </Link>
-      </p>
-    </div>
+        <p className="text-sm mt-5 text-center text-[#6b6257]">
+          Ainda não tem conta?{" "}
+          <Link
+            to="/cadastro"
+            className="font-semibold text-[#5e642c] underline hover:text-[#241d18]"
+          >
+            Criar conta
+          </Link>
+        </p>
+      </div>
+    </main>
   );
 }

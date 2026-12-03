@@ -234,21 +234,23 @@ export default function BossesMap({
     <div className="bosses-map-wrapper">
       <div className="bosses-map-toolbar">
         <div>
-          <h2 className="text-base font-bold text-custom-primary flex items-center gap-2">
-            <i className="fa-solid fa-map-location-dot"></i>
+          <h2 className="font-editorial text-lg font-medium text-[#241d18] flex items-center gap-2">
+            <i className="fa-solid fa-map-location-dot text-base text-[#5e642c]" aria-hidden="true"></i>
             Mapa de Bosses por Bairro
           </h2>
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-[#6b6257]">
             Clique no mapa ou arraste o pino para ajustar o local exato da denúncia
           </p>
         </div>
 
-        <div className="join">
+        <div className="join rounded-full border border-[#e2dcce] overflow-hidden">
           <button
             type="button"
             onClick={() => onChangeFiltro("TODOS")}
-            className={`btn btn-xs sm:btn-sm join-item ${
-              filtro === "TODOS" ? "btn-primary text-white" : "btn-ghost bg-base-200"
+            className={`btn btn-xs sm:btn-sm join-item border-none ${
+              filtro === "TODOS"
+                ? "bg-[#5e642c] text-[#faf8f3]"
+                : "bg-[#f5f1e8] text-[#241d18] hover:bg-[#ede7da]"
             }`}
           >
             Todos ({bairros.length})
@@ -256,8 +258,10 @@ export default function BossesMap({
           <button
             type="button"
             onClick={() => onChangeFiltro("ATIVOS")}
-            className={`btn btn-xs sm:btn-sm join-item ${
-              filtro === "ATIVOS" ? "btn-error text-white" : "btn-ghost bg-base-200"
+            className={`btn btn-xs sm:btn-sm join-item border-none ${
+              filtro === "ATIVOS"
+                ? "bg-[#991b1b] text-[#faf8f3]"
+                : "bg-[#f5f1e8] text-[#241d18] hover:bg-[#ede7da]"
             }`}
           >
             Ativos ({totalAtivos})
@@ -265,10 +269,10 @@ export default function BossesMap({
           <button
             type="button"
             onClick={() => onChangeFiltro("DERROTADOS")}
-            className={`btn btn-xs sm:btn-sm join-item ${
+            className={`btn btn-xs sm:btn-sm join-item border-none ${
               filtro === "DERROTADOS"
-                ? "btn-success text-custom-quinary"
-                : "btn-ghost bg-base-200"
+                ? "bg-[#241d18] text-[#faf8f3]"
+                : "bg-[#f5f1e8] text-[#241d18] hover:bg-[#ede7da]"
             }`}
           >
             Derrotados ({totalDerrotados})

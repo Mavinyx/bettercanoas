@@ -271,14 +271,14 @@ export default function ReportForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="ui-panel rounded-xl p-5 sm:p-6 space-y-5"
+      className="ui-panel rounded-3xl p-5 sm:p-7 space-y-5 text-[#241d18]"
     >
       <div>
-        <h1 className="text-xl font-bold text-custom-primary flex items-center gap-2">
-          <i className="fa-solid fa-bullhorn"></i>
+        <h1 className="font-editorial text-2xl sm:text-3xl font-normal text-[#241d18] flex items-center gap-2.5">
+          <i className="fa-solid fa-bullhorn text-lg text-[#5e642c]" aria-hidden="true"></i>
           Registrar Denúncia de Descarte
         </h1>
-        <p className="text-sm text-gray-600 mt-1">
+        <p className="text-sm text-[#6b6257] mt-1">
           Envie uma foto do foco de lixo em Canoas para causar dano ao Boss do bairro e ganhar XP.
         </p>
       </div>
@@ -344,17 +344,17 @@ export default function ReportForm({
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+            className={`cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
               isDragging
-                ? "border-custom-primary bg-custom-secondary/70"
-                : "border-[#89b09a] bg-[#eef6f1] hover:border-custom-primary hover:bg-[#e4f2e9]"
+                ? "border-[#5e642c] bg-[#dfdec8]"
+                : "border-[#d5cebe] bg-[#f5f1e8] hover:border-[#5e642c] hover:bg-[#ede7da]"
             }`}
           >
-            <i className="fa-solid fa-cloud-arrow-up text-3xl text-custom-primary mb-2"></i>
-            <p className="text-sm font-medium text-gray-800">
+            <i className="fa-solid fa-cloud-arrow-up text-3xl text-[#5e642c] mb-2"></i>
+            <p className="text-sm font-medium text-[#241d18]">
               Arraste uma imagem aqui ou clique para escolher
             </p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-[#6b6257] mt-1">
               JPG, PNG ou WebP (máx. 15 MB)
             </p>
 
@@ -365,7 +365,7 @@ export default function ReportForm({
                   e.stopPropagation();
                   cameraInputRef.current?.click();
                 }}
-                className="btn btn-xs btn-outline border-custom-primary text-custom-primary"
+                className="btn btn-xs rounded-full btn-outline border-[#5e642c] text-[#5e642c] hover:bg-[#5e642c] hover:text-[#faf8f3]"
                 disabled={isSubmitting}
               >
                 <i className="fa-solid fa-camera"></i>
@@ -571,7 +571,7 @@ export default function ReportForm({
       <button
         type="submit"
         disabled={isSubmitting || isOutsideCanoas}
-        className="btn btn-primary w-full text-white font-semibold"
+        className="btn w-full rounded-full border-none bg-[#5e642c] text-[#faf8f3] font-semibold hover:bg-[#4c5123]"
       >
         {isSubmitting ? (
           <>
