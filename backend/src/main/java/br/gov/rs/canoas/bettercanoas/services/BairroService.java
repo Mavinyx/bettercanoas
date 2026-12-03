@@ -5,6 +5,8 @@ import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroDTO;
 import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroRepository;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.InimigoRepository;
+import br.gov.rs.canoas.bettercanoas.domain.regiao.Regiao;
+import br.gov.rs.canoas.bettercanoas.domain.regiao.RegiaoRepository;
 import br.gov.rs.canoas.bettercanoas.infra.exception.BairroNotFoundException;
 import br.gov.rs.canoas.bettercanoas.infra.exception.InimigoNotFoundException;
 import org.locationtech.jts.geom.Point;
@@ -41,7 +43,7 @@ public class BairroService {
                             .findFirst()
                             .orElseThrow(() -> new InimigoNotFoundException(0L));
 
-            bairrosDTO.add(BairroDTO.fromEntity(bairro, inimigo));
+            bairrosDTO.add(BairroDTO.fromEntity(bairro, inimigo, bairro.getRegiao()));
         }
 
         return bairrosDTO;
@@ -54,6 +56,6 @@ public class BairroService {
         Inimigo inimigo = inimigoRepository.findByBairroId(id)
                 .orElseThrow(() -> new InimigoNotFoundException(id));
 
-        return BairroDTO.fromEntity(bairro, inimigo);
+        return BairroDTO.fromEntity(bairro, inimigo, bairro.getRegiao());
     }
 }

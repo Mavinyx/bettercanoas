@@ -3,6 +3,16 @@ opencollection: 1.0.0
 info:
   name: trash
 bundled: false
+request:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8080
+    - name: token
+      value: ""
+    - name: bairroId
+      value: "9"
+    - name: inimigoId
+      value: "10"
 extensions:
   bruno:
     ignore:

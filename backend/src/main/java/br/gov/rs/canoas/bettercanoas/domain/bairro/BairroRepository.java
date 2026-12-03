@@ -11,6 +11,8 @@ public interface BairroRepository extends JpaRepository<Bairro, Long> {
 
     Optional<Bairro> findByNome(String nome);
 
+    Optional<Bairro> findBySlug(String slug);
+
     // 1. Busca passando um objeto Point (JTS) via JPQL do Hibernate Spatial
     @Query("SELECT b FROM Bairro b WHERE within(:ponto, b.poligono) = true")
     Optional<Bairro> findByPonto(@Param("ponto") Point ponto);
