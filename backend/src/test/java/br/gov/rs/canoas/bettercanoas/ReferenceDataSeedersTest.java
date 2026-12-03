@@ -12,6 +12,7 @@ import br.gov.rs.canoas.bettercanoas.domain.inimigo.InimigoRepository;
 import br.gov.rs.canoas.bettercanoas.domain.material.MaterialRepository;
 import br.gov.rs.canoas.bettercanoas.domain.material.MaterialSeeder;
 import br.gov.rs.canoas.bettercanoas.domain.material.PalavraChaveRepository;
+import br.gov.rs.canoas.bettercanoas.domain.pontocoleta.ContatoRepository;
 import br.gov.rs.canoas.bettercanoas.domain.pontocoleta.PontoColeta;
 import br.gov.rs.canoas.bettercanoas.domain.pontocoleta.PontoColetaRepository;
 import br.gov.rs.canoas.bettercanoas.domain.pontocoleta.PontoColetaSeeder;
@@ -44,6 +45,7 @@ class ReferenceDataSeedersTest {
     @Autowired private ColetaRepository coletaRepository;
     @Autowired private MaterialRepository materialRepository;
     @Autowired private PalavraChaveRepository palavraChaveRepository;
+    @Autowired private ContatoRepository contatoRepository;
     @Autowired private PontoColetaRepository pontoColetaRepository;
     @Autowired private UserRepository userRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
@@ -65,6 +67,7 @@ class ReferenceDataSeedersTest {
         assertEquals(113, coletaRepository.count());
         assertEquals(20, materialRepository.count());
         assertEquals(133, palavraChaveRepository.count());
+        assertEquals(7, contatoRepository.count());
         assertEquals(7, pontoColetaRepository.count());
 
         assertEquals(133, countRows("material_palavra"));
@@ -93,6 +96,7 @@ class ReferenceDataSeedersTest {
         assertEquals("mathias-velho", ecopontoMathias.getBairro().getSlug());
         assertEquals(5, ecopontoMathias.getBairrosProximos().size());
         assertEquals(10, ecopontoMathias.getMateriaisAceitos().size());
+        assertNotNull(ecopontoMathias.getContato());
     }
 
     @Test
@@ -112,6 +116,7 @@ class ReferenceDataSeedersTest {
         assertEquals(113, coletaRepository.count());
         assertEquals(20, materialRepository.count());
         assertEquals(133, palavraChaveRepository.count());
+        assertEquals(7, contatoRepository.count());
         assertEquals(7, pontoColetaRepository.count());
         assertEquals(133, countRows("material_palavra"));
         assertEquals(35, countRows("bairros_proximos"));

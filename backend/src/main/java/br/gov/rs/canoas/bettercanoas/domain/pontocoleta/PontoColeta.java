@@ -36,6 +36,9 @@ public class PontoColeta {
     @Column(name = "url_imagem", nullable = false, length = 255)
     private String urlImagem;
 
+    @Column(length = 300)
+    private String observacoes;
+
     @Column(nullable = false, length = 255)
     private String endereco;
 
@@ -45,6 +48,10 @@ public class PontoColeta {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "bairro_id", nullable = false)
     private Bairro bairro;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "contato_id", nullable = false)
+    private Contato contato;
 
     @ManyToMany
     @JoinTable(

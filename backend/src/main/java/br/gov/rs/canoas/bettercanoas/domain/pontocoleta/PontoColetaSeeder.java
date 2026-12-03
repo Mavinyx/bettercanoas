@@ -26,6 +26,7 @@ import java.util.Map;
 public class PontoColetaSeeder implements CommandLineRunner {
 
     private final PontoColetaRepository pontoColetaRepository;
+    private final ContatoRepository contatoRepository;
     private final BairroRepository bairroRepository;
     private final MaterialRepository materialRepository;
 
@@ -64,8 +65,13 @@ public class PontoColetaSeeder implements CommandLineRunner {
                 ponto.setEndereco(node.path("endereco").asString());
                 ponto.setHorario(node.path("horario").asString());
                 ponto.setUrlImagem(node.path("urlImg").asString());
+                ponto.setObservacoes(blankToNull(node.path("observacoes").asString("")));
                 ponto.setCoordenadas(coordenadas);
                 ponto.setBairro(bairroSede);
+                ponto.setContato(criarContato(node));
+            } else if (ponto.getContato() == null) {
+                ponto.setContato(criarContato(node));
+                alterado = true;
             }
 
             for (JsonNode bairroProxNode : node.path("bairrosProximos")) {
@@ -95,5 +101,19 @@ public class PontoColetaSeeder implements CommandLineRunner {
                 pontosPorSlug.put(slug, salvo);
             }
         }
+    }
+
+    private Contato criarContato(JsonNode pontoNode) {
+        JsonNode contatoNode = pontoNode.path("contato");
+        Contato contato = new Contato();
+        contato.setEmail(blankToNull(contatoNode.path("email").asString("")));
+        contato.setTelefone(blankToNull(contatoNode.path("telefone").asString("")));
+        contato.setInstagram(blankToNull(contatoNode.path("instagram").asString("")));
+        return contatoRepository.save(contato);
+    }
+
+    private static String blankToNull(String value) {
+        String trimmed = value == null ? "" : value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 }
