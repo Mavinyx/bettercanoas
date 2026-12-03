@@ -30,6 +30,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
     }
 
+    @ExceptionHandler(PontoColetaNotFoundException.class)
+    public ResponseEntity<ApiErrorDTO> handlePontoColetaNotFound(PontoColetaNotFoundException ex) {
+        ApiErrorDTO erro = new ApiErrorDTO(
+                HttpStatus.NOT_FOUND.value(),
+                "Ponto de coleta não encontrado",
+                ex.getMessage()
+        );
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
+    }
+
     @ExceptionHandler(AiAnalysisService.AiUnavailableException.class)
     public ResponseEntity<ApiErrorDTO> handleAiUnavailable(AiAnalysisService.AiUnavailableException ex) {
         ApiErrorDTO erro = new ApiErrorDTO(
