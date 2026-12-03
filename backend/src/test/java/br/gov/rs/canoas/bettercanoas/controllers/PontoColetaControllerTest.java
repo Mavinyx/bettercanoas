@@ -1,5 +1,7 @@
 package br.gov.rs.canoas.bettercanoas.controllers;
 
+import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroResumoDTO;
+import br.gov.rs.canoas.bettercanoas.domain.pontocoleta.ContatoDTO;
 import br.gov.rs.canoas.bettercanoas.domain.pontocoleta.PontoColetaDTO;
 import br.gov.rs.canoas.bettercanoas.domain.user.UserRepository;
 import br.gov.rs.canoas.bettercanoas.infra.exception.GlobalExceptionHandler;
@@ -72,10 +74,10 @@ class PontoColetaControllerTest {
                 "../assets/ecopontos/ecoponto-espumoso.png",
                 -29.897662753950552,
                 -51.22349348762837,
-                new PontoColetaDTO.BairroResumoDTO("mathias-velho", "Mathias Velho"),
+                new BairroResumoDTO("mathias-velho", "Mathias Velho"),
                 List.of("mathias-velho", "sao-luis"),
                 List.of("entulho-obra", "madeira"),
-                new PontoColetaDTO.ContatoDTO("contato@canoas.rs.gov.br", "(51) 3425-7600", "@canoas")
+                new ContatoDTO("contato@canoas.rs.gov.br", "(51) 3425-7600", "@canoas")
         );
         when(pontoColetaService.findAll(null, null)).thenReturn(List.of(dto));
 
@@ -124,10 +126,10 @@ class PontoColetaControllerTest {
                 "../assets/ecopontos/ecoponto-espumoso.png",
                 -29.897662753950552,
                 -51.22349348762837,
-                new PontoColetaDTO.BairroResumoDTO("mathias-velho", "Mathias Velho"),
+                new BairroResumoDTO("mathias-velho", "Mathias Velho"),
                 List.of("mathias-velho"),
                 List.of("madeira"),
-                new PontoColetaDTO.ContatoDTO(null, null, null)
+                new ContatoDTO(null, null, null)
         );
         when(pontoColetaService.findBySlug("ecoponto-mathias-velho")).thenReturn(dto);
         when(pontoColetaService.findBySlug("inexistente"))

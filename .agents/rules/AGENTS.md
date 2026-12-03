@@ -35,6 +35,7 @@ Plataforma web para guia de descarte/coleta seletiva em Canoas (RS) e sistema ga
 - **IA:** Nunca acople `services/` ou `domain/` diretamente a um SDK de provedor; use sempre `AiProvider` / `AiProviderChain`.
 - **Segurança:** Apenas `/api/v1/auth/login`, `/api/v1/auth/register`, `/api/v1/auth/logout`, `/error` e os endpoints públicos de leitura (`GET`) consumidos pela página `Home` (como `/api/v1/pontos-coleta/**`, bairros e materiais) são públicos; demais rotas exigem `Bearer` token JWT.
 - **Identificadores Públicos:** Endpoints de consulta e busca para `bairro`, `material` e `ponto-coleta` devem usar `slug` como identificador na URL e nos filtros (e não o `id` numérico).
+- **Organização de DTOs:** Cada `record`/DTO deve ficar em seu próprio arquivo no pacote de domínio correspondente (evite `record`s aninhados dentro de outro DTO) para facilitar organização e reutilização.
 - **Nomenclatura:** Mantenha os padrões já existentes no projeto (campos de API/domínio em português onde já definidos nos DTOs e no schema).
 
 ## Agent skills

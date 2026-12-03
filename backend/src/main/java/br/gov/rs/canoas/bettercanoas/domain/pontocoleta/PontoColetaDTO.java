@@ -1,6 +1,7 @@
 package br.gov.rs.canoas.bettercanoas.domain.pontocoleta;
 
 import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
+import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroResumoDTO;
 import br.gov.rs.canoas.bettercanoas.domain.material.Material;
 
 import java.util.List;
@@ -23,18 +24,6 @@ public record PontoColetaDTO(
         List<String> materiaisAceitos,
         ContatoDTO contato
 ) {
-    public record BairroResumoDTO(String slug, String nome) {
-        public static BairroResumoDTO fromEntity(Bairro bairro) {
-            return new BairroResumoDTO(bairro.getSlug(), bairro.getNome());
-        }
-    }
-
-    public record ContatoDTO(String email, String telefone, String instagram) {
-        public static ContatoDTO fromEntity(Contato contato) {
-            return new ContatoDTO(contato.getEmail(), contato.getTelefone(), contato.getInstagram());
-        }
-    }
-
     public static PontoColetaDTO fromEntity(PontoColeta ponto) {
         return new PontoColetaDTO(
                 ponto.getId(),
