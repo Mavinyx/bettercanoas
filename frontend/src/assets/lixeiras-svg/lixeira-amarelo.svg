@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" role="img" aria-label="Lixeira amarelo">
+  <style>
+    .tampa { transform-box: view-box; transform-origin: 50px 29px; transition: transform .32s ease; }
+    svg:hover .tampa { transform: rotate(-32deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .tampa { transition: none; }
+    }
+  </style>
+  <!-- Corpo -->
+  <path d="M27 37 L73 37 L68 99 Q50 105 32 99 Z" fill="#D5A928"/>
+  <!-- Frente em leve sombra -->
+  <path d="M50 38 L73 37 L68 99 Q59 102 50 102 Z" fill="#B88B19" opacity=".22"/>
+  <!-- Detalhes frontais -->
+  <g fill="#F5E08A">
+    <rect x="39" y="51" width="22" height="4" rx="2"/>
+    <rect x="41" y="65" width="18" height="4" rx="2"/>
+    <rect x="43" y="79" width="14" height="4" rx="2"/>
+  </g>
+  <!-- Tampa separada e animável -->
+  <g class="tampa">
+    <rect x="17" y="25" width="66" height="10" rx="3" fill="#B88B19"/>
+    <rect x="39" y="17" width="22" height="7" rx="2" fill="#D5A928"/>
+  </g>
+</svg>

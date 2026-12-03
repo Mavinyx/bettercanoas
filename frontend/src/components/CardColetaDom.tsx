@@ -4,28 +4,40 @@ interface ICardeColetaDom{
     tipoColeta: TipoColeta;
     onSelecionar: (bairro: Bairro) => void;
 }
+const DIA_BADGE_CLASS =
+    "rounded-md border border-[#c5cec7] bg-custom-secondary px-3 py-1 text-sm font-medium text-custom-quinary";
+
 function CardColetaDom({bairro, tipoColeta, onSelecionar}: ICardeColetaDom){
     const dias = tipoColeta === "seletiva" ? bairro.diasSeletiva : bairro.diasOrganica;
 
     return(
         <div className="card h-50 w-[260px] shrink-0">
-            <div className="card-body h-full bg-base-200/80 border border-custom-secondary rounded-box shadow-lg">
-            <h2 className="text-xl font-semibold"> <i className="fa-solid fa-location-dot text-custom-primary"></i>{bairro.nome}</h2>
+            <div className="card-body ui-card h-full rounded-box text-custom-quinary">
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-custom-quinary">
+                <i className="fa-solid fa-location-dot text-custom-primary" aria-hidden="true"></i>
+                <span>{bairro.nome}</span>
+            </h2>
             <div className="flex flex-wrap gap-2" aria-label="Dias de coleta">
                 {dias.length ? dias.map((dia) => (
                     <span
                         key={dia}
-                        className="bg-custom-default rounded-md px-3 py-1 text-sm"
+                        className={DIA_BADGE_CLASS}
                     >
                         {dia}
                     </span>
                 )) : (
-                    <span className="bg-custom-default rounded-md px-3 py-1 text-sm">
+                    <span className={DIA_BADGE_CLASS}>
                         A consultar
                     </span>
                 )}
             </div>
-            <button className="mt-auto text-custom-primary font-bold transition-all duration-200 hover:text-custom-quinary hover:text-[15px]" onClick={() => onSelecionar(bairro)}>Clique para Consultar Turnos</button>
+            <button
+                type="button"
+                className="mt-auto cursor-pointer text-sm font-bold text-custom-primary transition-colors hover:text-custom-quinary hover:underline"
+                onClick={() => onSelecionar(bairro)}
+            >
+                Clique para Consultar Turnos
+            </button>
             </div>
         </div>
     )

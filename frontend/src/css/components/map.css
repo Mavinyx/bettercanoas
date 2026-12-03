@@ -1,25 +1,25 @@
-.mapa{
-    height: 68vh;
-    min-height: 480px;
-    max-height: 760px;
+.mapa {
+    height: 66vh;
+    min-height: 460px;
+    max-height: 720px;
     width: 100%;
     overflow: hidden;
-    border: 1px solid #c5cec7;
-    border-radius: 0.75rem;
-    background: var(--secondary);
+    border: 1px solid #e2dcce;
+    border-radius: 1.25rem;
+    background: #ede7da;
 }
 
 @media (max-width: 900px) {
     .mapa {
-        height: 52vh;
-        min-height: 380px;
+        height: 50vh;
+        min-height: 360px;
         max-height: none;
     }
 }
 
 @media (max-width: 480px) {
     .mapa {
-        height: 50vh;
-        min-height: 320px;
+        height: 46vh;
+        min-height: 300px;
     }
 }

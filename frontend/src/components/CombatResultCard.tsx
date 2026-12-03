@@ -21,10 +21,10 @@ export default function CombatResultCard({
       : 0;
 
   return (
-    <div className="rounded-xl border-2 border-emerald-600 bg-emerald-50/90 p-5 shadow-md space-y-4">
+    <div className="rounded-3xl border border-[#5e642c] bg-[#faf8f3] p-5 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0">
+          <div className="w-11 h-11 rounded-full bg-[#5e642c] text-[#faf8f3] flex items-center justify-center text-xl shrink-0">
             <i
               className={
                 bossDefeated ? "fa-solid fa-trophy" : "fa-solid fa-bolt"
@@ -32,12 +32,12 @@ export default function CombatResultCard({
             ></i>
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5e642c]">
               {bossDefeated
                 ? "Boss Derrotado! Bairro Pacificado!"
                 : "Denúncia Validada pela IA"}
             </span>
-            <h3 className="text-lg font-extrabold text-gray-900">
+            <h3 className="font-editorial text-xl font-medium text-[#241d18]">
               Você causou -{result.dano} HP de dano!
             </h3>
           </div>
