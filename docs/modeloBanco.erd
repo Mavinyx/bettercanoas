@@ -303,6 +303,7 @@
           "03hc676gilk7qh1kge62kqzd1",
           "03hcdkdqwvh1ms8thaj2ygucn",
           "03hcdkhfztjx1iyhs05s8ivq5",
+          "03hcln72kmlabd5rznswh0sp5",
           "03hcdklwfzvb1ebfb2qn5pr9p",
           "03hcdlxca3a9tulfzzck5kh9y",
           "03hcdlyz4nbxnwnfyrl1d1g8g"
@@ -887,6 +888,13 @@
         "name": "cor_hex",
         "dataType": "CHAR(7)",
         "options": 8
+      },
+      "03hcln72kmlabd5rznswh0sp5": {
+        "id": "03hcln72kmlabd5rznswh0sp5",
+        "tableId": "03hc66hhkmg08lq6etqshihnt",
+        "name": "url_imagem",
+        "dataType": "VARCHAR(150)",
+        "options": 0
       },
       "03hc67sc79j3qrofneipz71o0": {
         "id": "03hc67sc79j3qrofneipz71o0",
