@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "../globals.css";
+
+#denuncias-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  min-height: calc(100vh - 168px);
+  padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+.denuncias-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.denuncias-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1 1 46%;
+  min-width: 0;
+}
+
+.denuncias-right-col {
+  flex: 1 1 54%;
+  min-width: 0;
+  position: sticky;
+  top: 6.25rem;
+}
+
+@media (max-width: 1024px) {
+  .denuncias-grid {
+    flex-direction: column;
+  }
+
+  .denuncias-left-col,
+  .denuncias-right-col {
+    flex: 0 0 auto;
+    width: 100%;
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  #denuncias-page {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  #denuncias-page {
+    width: 100%;
+    padding: 1rem;
+    gap: 1.25rem;
+  }
+}

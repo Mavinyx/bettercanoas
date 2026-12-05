@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import '../globals.css';
+
+.home-editorial {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+}
+
+.home-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    border: 1px solid var(--default);
+    background-color: var(--surface);
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.home-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.home-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+#home-container {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+#busca-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+#home-container > .mapa {
+    min-width: 0;
+}
+
+@media (max-width: 960px) {
+    #home-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .home-hero {
+        min-height: 300px;
+    }
+}

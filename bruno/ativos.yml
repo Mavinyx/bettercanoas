@@ -1,0 +1,46 @@
+info:
+  name: ativos
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/combat/active"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |
+        const body = res.getBody();
+        if (res.getStatus() === 200 && Array.isArray(body) && body.length > 0 && body[0].id != null) {
+          bru.setVar("inimigoId", String(body[0].id));
+        }
+
+    - type: tests
+      code: |
+        test("status deve ser 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("deve retornar lista de inimigos ativos", function () {
+          const body = res.getBody();
+          expect(body).to.be.an("array");
+          if (body.length > 0) {
+            expect(body[0]).to.have.property("id");
+            expect(body[0]).to.have.property("nome");
+            expect(body[0]).to.have.property("statusInimigo", "ACTIVE");
+            expect(body[0]).to.have.property("hpAtual");
+            expect(body[0]).to.have.property("hpMaximo");
+            expect(body[0]).to.have.property("bairro");
+          }
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

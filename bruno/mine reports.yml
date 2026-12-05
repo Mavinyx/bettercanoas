@@ -1,0 +1,38 @@
+info:
+  name: mine reports
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/reports/mine"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("deve retornar lista de denúncias do usuário", function () {
+          const body = res.getBody();
+          expect(body).to.be.an("array");
+          if (body.length > 0) {
+            expect(body[0]).to.have.property("justificativaIa");
+            expect(body[0]).to.have.property("severidade");
+            expect(body[0]).to.have.property("valido");
+            expect(body[0]).to.have.property("categoria");
+            expect(body[0]).to.have.property("dano");
+          }
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

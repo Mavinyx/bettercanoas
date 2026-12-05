@@ -1,0 +1,37 @@
+info:
+  name: getInimigoById
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/combat/{{inimigoId}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("deve retornar dados do inimigo", function () {
+          const body = res.getBody();
+          expect(body).to.have.property("id");
+          expect(String(body.id)).to.equal(String(bru.getVar("inimigoId")));
+          expect(body).to.have.property("nome");
+          expect(body).to.have.property("statusInimigo");
+          expect(body).to.have.property("hpAtual");
+          expect(body).to.have.property("hpMaximo");
+          expect(body).to.have.property("bairro");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

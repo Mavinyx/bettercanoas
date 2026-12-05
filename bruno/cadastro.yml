@@ -1,0 +1,38 @@
+info:
+  name: cadastro
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/auth/register"
+  body:
+    type: json
+    data: |-
+      {
+        "login": "teste2",
+        "password": "SenhaForte123",
+        "nome": "Teste da Silva"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200 (criado) ou 400 (login já cadastrado)", function () {
+          expect([200, 400]).to.include(res.getStatus());
+        });
+
+        test("resposta deve conter mensagem", function () {
+          const body = res.getBody();
+          const data = typeof body === "string" ? JSON.parse(body) : body;
+          expect(data).to.have.property("mensagem");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

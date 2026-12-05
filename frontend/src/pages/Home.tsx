@@ -1,0 +1,229 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import BarraBusca from "../components/BarraBusca.tsx";
+import PontosColeta from "../data/pontos-coleta.json";
+import type { PontoColeta } from "../types/index.ts";
+import CardPontoColeta from "../components/CardPontoColeta.tsx";
+import PontoColetaModal from "../components/PontoColetaModal.tsx";
+import Map from "../components/Map.tsx";
+import pracaAviaoImg from "../assets/praca-aviao.jpg";
+import "../css/pages/home.css";
+
+interface FaqItem {
+  pergunta: string;
+  resposta: string;
+}
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    pergunta: "O que posso entregar nos Ecopontos de Canoas?",
+    resposta:
+      "Os 5 Ecopontos recebem entulho limpo de obra, madeira, galhos de poda, móveis velhos, eletroeletrônicos, óleo de cozinha em garrafa PET e materiais recicláveis (papel, plástico, vidro e metal).",
+  },
+  {
+    pergunta: "Quais materiais não são aceitos nos Ecopontos?",
+    resposta:
+      "Resíduos hospitalares, medicamentos vencidos, gesso, amianto, tintas, solventes, pilhas/baterias soltas, lâmpadas e animais mortos exigem logística reversa ou recolhimento especializado.",
+  },
+  {
+    pergunta: "Como funciona a coleta seletiva e orgânica no meu bairro?",
+    resposta:
+      "Cada bairro possui dias e turnos específicos (diurno ou noturno) para o caminhão da coleta seletiva e orgânica. Você pode consultar a tabela completa na página Coleta.",
+  },
+  {
+    pergunta: "Como denunciar um ponto de descarte irregular?",
+    resposta:
+      "Acesse a área Denúncia, envie uma foto do local e informe o endereço ou use seu GPS. A imagem é analisada pela IA e ajuda a combater o foco de lixo do bairro.",
+  },
+];
+
+function Home() {
+  const pontosColeta: PontoColeta[] = PontosColeta.map((ponto) => ({
+    ...ponto,
+    horarioFuncionamento: ponto.horario,
+  }));
+
+  const [bairroSelecionado, setBairroSelecionado] = useState("");
+  const [materialSelecionado, setMaterialSelecionado] = useState("");
+  const [pontoSelecionado, setPontoSelecionado] = useState<PontoColeta | null>(
+    null
+  );
+  const [faqAberto, setFaqAberto] = useState<number>(0);
+
+  const list = pontosColeta.filter(
+    (ponto) =>
+      (!bairroSelecionado ||
+        ponto.bairrosProximos.includes(bairroSelecionado)) &&
+      (!materialSelecionado ||
+        ponto.materiaisAceitos.includes(materialSelecionado))
+  );
+
+  return (
+    <main className="home-editorial">
+
+      <section aria-label="Apresentação" className="home-hero">
+        <img
+          src={pracaAviaoImg}
+          alt=""
+          aria-hidden="true"
+          className="home-hero__bg"
+        />
+
+        <div className="home-hero__content">
+          <span className="rounded-full bg-[#dfdec8] px-3.5 py-1 text-xs font-semibold text-[#241d18]">
+            Canoas · RS
+          </span>
+
+          <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[0.98] tracking-tight text-[#241d18]">
+            Better Canoas
+          </h1>
+
+          <p className="font-editorial leading-[0.98] text-base sm:text-lg text-[#241d18] leading-relaxed max-w-lg">
+            Guia de descarte consciente, coleta seletiva e ecopontos para manter os bairros de Canoas mais limpos.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#encontre-local"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#5e642c] px-6 py-3 text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[#4c5123]"
+            >
+              <span>Encontrar Ecoponto</span>
+              <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+            </a>
+            <Link
+              to="/guias"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d5cebe] bg-[#faf8f3] px-5 py-3 text-sm font-semibold text-[#241d18] transition-colors hover:bg-[#ede7da]"
+            >
+              Explorar Guias
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Busca, Cards de Ecopontos e Mapa */}
+      <section id="encontre-local" className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e2dcce] pb-4">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#241d18]">
+            Encontre um Local em Canoas
+          </h2>
+          <span className="rounded-full border border-[#e2dcce] bg-[#faf8f3] px-3.5 py-1 text-xs font-semibold text-[#241d18]">
+            {list.length} {list.length === 1 ? "ponto" : "pontos"}
+          </span>
+        </div>
+
+        <div id="home-container">
+          <div id="busca-container">
+            <div className="ui-panel rounded-2xl p-5 sm:p-6 space-y-4">
+              <h3 className="font-editorial text-2xl font-normal text-[#241d18] flex items-center gap-2">
+                <i
+                  className="fa-solid fa-magnifying-glass text-base text-[#5e642c]"
+                  aria-hidden="true"
+                />
+                Filtrar pontos
+              </h3>
+              <BarraBusca
+                bairroSelecionado={bairroSelecionado}
+                materialSelecionado={materialSelecionado}
+                onSelectBairro={setBairroSelecionado}
+                onSelectMaterial={setMaterialSelecionado}
+              />
+            </div>
+
+            {list.length === 0 ? (
+              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#6b6257]">
+                Nenhum ponto encontrado para os filtros selecionados.
+              </p>
+            ) : (
+              <div className="flex w-full overflow-x-auto snap-x snap-mandatory gap-4 pb-2 scrollbar scrollbar-thumb-custom-quaternary">
+                {list.map((ponto) => (
+                  <div key={ponto.id} className="snap-center shrink-0 w-72">
+                    <CardPontoColeta
+                      ponto={ponto}
+                      onSaibaMais={setPontoSelecionado}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Map pontosColeta={list} />
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="rounded-3xl border border-[#e2dcce] bg-[#faf8f3] p-6 sm:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-4 space-y-4">
+            <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#241d18]">
+              Dúvidas?
+            </h2>
+            <p className="text-sm text-[#6b6257] leading-relaxed">
+              Respostas rápidas sobre o funcionamento dos Ecopontos, coleta domiciliar e denúncias.
+            </p>
+            <Link
+              to="/guias"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#5e642c] px-5 py-2.5 text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[#4c5123]"
+            >
+              <span>Consultar Guias</span>
+              <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-8 space-y-2.5">
+            {FAQ_ITEMS.map((item, idx) => {
+              const aberto = faqAberto === idx;
+              return (
+                <div
+                  key={item.pergunta}
+                  className={`rounded-2xl border transition-colors ${
+                    aberto
+                      ? "border-[#241d18] bg-[#241d18] text-[#faf8f3]"
+                      : "border-[#e2dcce] bg-[#f5f1e8] text-[#241d18] hover:bg-[#ede7da]"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={aberto}
+                    onClick={() => setFaqAberto(aberto ? -1 : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left text-sm sm:text-base font-semibold cursor-pointer"
+                  >
+                    <span>{item.pergunta}</span>
+                    <span
+                      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs ${
+                        aberto
+                          ? "bg-[#5e642c] text-[#faf8f3]"
+                          : "bg-[#faf8f3] text-[#241d18] border border-[#e2dcce]"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <i
+                        className={
+                          aberto
+                            ? "fa-solid fa-chevron-up"
+                            : "fa-solid fa-chevron-down"
+                        }
+                      />
+                    </span>
+                  </button>
+                  {aberto && (
+                    <div className="px-5 pb-4 text-sm text-[#e9e4d9] leading-relaxed">
+                      {item.resposta}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <PontoColetaModal
+        ponto={pontoSelecionado}
+        onClose={() => setPontoSelecionado(null)}
+      />
+    </main>
+  );
+}
+
+export default Home;

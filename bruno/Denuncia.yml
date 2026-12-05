@@ -1,0 +1,58 @@
+info:
+  name: Denuncia
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/reports"
+  body:
+    type: multipart-form
+    data:
+      - name: endereco
+        type: text
+        value: Av. Rio Grande do Sul, 1750 - Mathias Velho, Canoas - RS
+      - name: latitude
+        type: text
+        value: "-29.9089"
+      - name: longitude
+        type: text
+        value: "-51.2015"
+      - name: imagem
+        type: file
+        value:
+          - lixo.jpg
+        contentType: image/jpeg
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200 (aceita) ou 400 (rejeitada pela IA)", function () {
+          expect([200, 400]).to.include(res.getStatus());
+        });
+
+        test("resposta deve conter campos da análise de denúncia", function () {
+          const body = res.getBody();
+          expect(body).to.have.property("justificativaIa");
+          expect(body).to.have.property("severidade");
+          expect(body).to.have.property("valido").that.is.a("boolean");
+          expect(body).to.have.property("categoria");
+          expect(body).to.have.property("dano").that.is.a("number");
+          expect(body).to.have.property("latitude");
+          expect(body).to.have.property("longitude");
+          if (res.getStatus() === 200) {
+            expect(body.valido).to.equal(true);
+            expect(body).to.have.property("inimigo").that.is.an("object");
+          }
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

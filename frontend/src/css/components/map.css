@@ -1,0 +1,25 @@
+.mapa {
+    height: 66vh;
+    min-height: 460px;
+    max-height: 720px;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #e2dcce;
+    border-radius: 1.25rem;
+    background: #ede7da;
+}
+
+@media (max-width: 900px) {
+    .mapa {
+        height: 50vh;
+        min-height: 360px;
+        max-height: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .mapa {
+        height: 46vh;
+        min-height: 300px;
+    }
+}
