@@ -33,7 +33,9 @@ Plataforma web para guia de descarte/coleta seletiva em Canoas (RS) e sistema ga
 - **Banco de Dados:** Não altere os scripts em `database/init/` sem solicitação explícita; mantenha as entidades JPA alinhadas ao `01-schema.sql`.
 - **Geolocalização:** Use sempre SRID `4326` (WGS 84) em geometrias JTS (`Coordinate(longitude, latitude)`).
 - **IA:** Nunca acople `services/` ou `domain/` diretamente a um SDK de provedor; use sempre `AiProvider` / `AiProviderChain`.
-- **Segurança:** Apenas `/api/v1/auth/login`, `/api/v1/auth/register` e `/error` são públicos; demais rotas exigem `Bearer` token JWT.
+- **Segurança:** Apenas `/api/v1/auth/login`, `/api/v1/auth/register`, `/api/v1/auth/logout`, `/error` e os endpoints públicos de leitura (`GET`) consumidos pela página `Home` (como `/api/v1/pontos-coleta/**`, bairros e materiais) são públicos; demais rotas exigem `Bearer` token JWT.
+- **Identificadores Públicos:** `slug` é o identificador público de busca e consulta nas páginas públicas: endpoints públicos de leitura para `bairro`, `material` e `ponto-coleta` devem usar `slug` na URL e nos filtros (e não o `id` numérico). Rotas autenticadas (como `/api/v1/reports/bairros/{id}`) podem manter o `id` numérico.
+- **Organização de DTOs:** Cada `record`/DTO deve ficar em seu próprio arquivo no pacote de domínio correspondente (evite `record`s aninhados dentro de outro DTO) para facilitar organização e reutilização.
 - **Nomenclatura:** Mantenha os padrões já existentes no projeto (campos de API/domínio em português onde já definidos nos DTOs e no schema).
 
 ## Agent skills

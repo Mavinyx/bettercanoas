@@ -30,3 +30,10 @@ Modalidade de **Coleta Domiciliar** voltada ao recolhimento de resíduos orgâni
 **Denúncia**:
 Registro feito por usuário autenticado no **BetterCanoas** sobre foco irregular de lixo em Canoas, validado por análise automatizada e exibido no mapa gamificado do município.
 _Avoid_: Reclamação, chamado 156
+
+**Denúncia**:
+Registro georreferenciado feito por um usuário de um foco de descarte irregular de lixo, analisado por IA para determinar severidade, categoria e dano aplicado ao **Inimigo** do **Bairro** correspondente.
+
+**Inimigo**:
+Entidade gamificada associada a um **Bairro** que representa o acúmulo de descarte irregular naquela localidade, possuindo pontos de vida (HP) reduzidos pelas **Denúncias** válidas.
+_Avoid_: Boss (como termo canônico de domínio no backend)
