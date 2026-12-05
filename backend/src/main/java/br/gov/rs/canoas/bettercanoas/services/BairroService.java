@@ -5,12 +5,11 @@ import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroDTO;
 import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroRepository;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.InimigoRepository;
-import br.gov.rs.canoas.bettercanoas.domain.regiao.Regiao;
-import br.gov.rs.canoas.bettercanoas.domain.regiao.RegiaoRepository;
 import br.gov.rs.canoas.bettercanoas.infra.exception.BairroNotFoundException;
 import br.gov.rs.canoas.bettercanoas.infra.exception.InimigoNotFoundException;
 import org.locationtech.jts.geom.Point;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +29,7 @@ public class BairroService {
         return this.bairroRepository.findByPonto(coordenadas);
     }
 
+    @Transactional(readOnly = true)
     public List<BairroDTO> findAll() {
         List<BairroDTO> bairrosDTO = new ArrayList<>();
 
@@ -49,6 +49,7 @@ public class BairroService {
         return bairrosDTO;
     }
 
+    @Transactional(readOnly = true)
     public BairroDTO findById(Long id) {
         Bairro bairro = bairroRepository.findById(id)
                 .orElseThrow(() -> new BairroNotFoundException(id));
