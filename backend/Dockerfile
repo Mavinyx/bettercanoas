@@ -17,5 +17,4 @@ COPY --from=build /workspace/target/*.jar app.jar
 USER spring
 EXPOSE 8080
 
-# O heap deixa espaço para Metaspace, threads, JIT, Spring e bibliotecas nativas no limite de 512 MB.
-ENTRYPOINT ["java", "-XX:+UseSerialGC", "-Xmx220m", "-Xms128m", "-XX:MaxMetaspaceSize=170m", "-XX:CompressedClassSpaceSize=32m", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-Xmx380m", "-XX:MaxMetaspaceSize=160m", "-Dserver.port=${PORT}", "-jar", "app.jar"]
