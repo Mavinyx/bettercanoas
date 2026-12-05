@@ -79,8 +79,9 @@ body {
 }
 
 .site-brand img {
-  width: 104px;
-  height: 104px;
+  height: 62px;
+  width: auto;
+  max-width: clamp(220px, 26vw, 320px);
   flex: 0 0 auto;
   object-fit: contain;
 }
@@ -353,8 +354,9 @@ body {
   }
 
   .site-brand img {
-    width: 60px;
-    height: 60px;
+    height: 56px;
+    width: auto;
+    max-width: 210px;
   }
 
   .site-header__right {
