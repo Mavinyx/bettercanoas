@@ -10,6 +10,7 @@ import br.gov.rs.canoas.bettercanoas.domain.status.StatusDenuncia;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusInimigo;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
 import br.gov.rs.canoas.bettercanoas.infra.exception.CoordenadaForaDeCanoasException;
+import br.gov.rs.canoas.bettercanoas.infra.exception.InimigoNotFoundException;
 import br.gov.rs.canoas.bettercanoas.services.*;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
@@ -64,7 +65,7 @@ class ReportControllerTest {
                 () -> controller.report(request, usuario)
         );
 
-        assertEquals("Coordenada fora de Canoas", ex.getMessage());
+        assertTrue(ex.getMessage().contains("fora dos limites municipais de Canoas"));
         verify(bairroService).findByPonto(argThat(ponto ->
                 ponto.getSRID() == 4326 &&
                 ponto.getX() == -50.0 &&
@@ -91,12 +92,12 @@ class ReportControllerTest {
         ReportRequestDTO request = criarRequisicao(-51.18, -29.91);
         User usuario = new User("tester", "hash", "Tester", Set.of());
 
-        IllegalArgumentException ex = assertThrows(
-                IllegalArgumentException.class,
+        InimigoNotFoundException ex = assertThrows(
+                InimigoNotFoundException.class,
                 () -> controller.report(request, usuario)
         );
 
-        assertEquals("falha ao pegar inimigo", ex.getMessage());
+        assertTrue(ex.getMessage().contains("7"));
         verify(bairroService).findByPonto(any());
         verify(inimigoService).findByBairroId(7L);
         verifyNoInteractions(

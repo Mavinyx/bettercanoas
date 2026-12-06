@@ -1,6 +1,7 @@
 package br.gov.rs.canoas.bettercanoas.services;
 
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
+import br.gov.rs.canoas.bettercanoas.infra.exception.ImageStorageException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class FileStorageService {
             Files.move(temporaryImage, caminhoCompleto, StandardCopyOption.REPLACE_EXISTING);
             return caminhoCompleto.toString();
         } catch (Exception e) {
-            throw new RuntimeException("Erro ao tentar salvar a imagem: " + e.getMessage(), e);
+            throw new ImageStorageException("Erro ao tentar salvar a imagem", e);
         }
     }
 

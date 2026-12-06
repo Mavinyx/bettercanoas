@@ -89,8 +89,8 @@ class ReportControllerHttpTest {
 
         HttpResponse<String> response = sendReport(jwt, -30.0346, -51.2177);
 
-        assertEquals(HttpStatus.BAD_REQUEST.value(), response.statusCode());
-        assertTrue(response.body().contains("\"status\":400"));
+        assertEquals(HttpStatus.UNPROCESSABLE_CONTENT.value(), response.statusCode());
+        assertTrue(response.body().contains("\"status\":422"));
         assertTrue(response.body().contains("Coordenada fora de Canoas"));
 
         ArgumentCaptor<Point> pointCaptor = ArgumentCaptor.forClass(Point.class);

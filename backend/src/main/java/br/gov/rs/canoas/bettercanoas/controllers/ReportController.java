@@ -1,15 +1,15 @@
 package br.gov.rs.canoas.bettercanoas.controllers;
 
-import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
-import br.gov.rs.canoas.bettercanoas.infra.exception.CoordenadaForaDeCanoasException;
-import br.gov.rs.canoas.bettercanoas.services.*;
 import br.gov.rs.canoas.bettercanoas.domain.ai.AiAnalysisResult;
+import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.InimigoDTO;
 import br.gov.rs.canoas.bettercanoas.domain.report.ReportRequestDTO;
 import br.gov.rs.canoas.bettercanoas.domain.report.ReportResponseDTO;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusDenuncia;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
+import br.gov.rs.canoas.bettercanoas.infra.exception.CoordenadaForaDeCanoasException;
+import br.gov.rs.canoas.bettercanoas.infra.exception.InimigoNotFoundException;
 import br.gov.rs.canoas.bettercanoas.services.*;
 import jakarta.validation.Valid;
 import org.locationtech.jts.geom.Coordinate;
@@ -57,7 +57,7 @@ public class ReportController {
                 .orElseThrow(() -> new CoordenadaForaDeCanoasException(data.latitude(), data.longitude()));
 
         Inimigo inimigo = inimigoService.findByBairroId(bairro.getId())
-                .orElseThrow(() -> new IllegalArgumentException("falha ao pegar inimigo"));
+                .orElseThrow(() -> InimigoNotFoundException.forBairro(bairro.getId()));
 
         ImageOptimizationService.OptimizedImage imagemOtimizada =
                 imageOptimizationService.optimize(data.imagem());
