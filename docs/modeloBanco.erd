@@ -537,7 +537,7 @@
         "tableId": "03h3hosgf8386nk1kd6ck2uk3",
         "name": "inimigo_id",
         "dataType": "INT",
-        "options": 8
+        "options": 0
       },
       "03h8kipt6tr3cdplfrnriv7f2": {
         "id": "03h8kipt6tr3cdplfrnriv7f2",
