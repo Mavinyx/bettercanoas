@@ -242,6 +242,7 @@ function Home() {
 
       <PontoColetaModal
         ponto={pontoSelecionado}
+        bairros={bairros}
         onClose={() => setPontoSelecionado(null)}
       />
     </main>
