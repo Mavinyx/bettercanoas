@@ -52,6 +52,12 @@ public class ReportController {
     ) {
         Point coordernadas = geometryFactory.createPoint(new Coordinate(data.longitude(), data.latitude()));
 
+        Bairro bairro = bairroService.findByPonto(coordernadas)
+                .orElseThrow(() -> new IllegalArgumentException("coordenada fora de canoas"));
+
+        Inimigo inimigo = inimigoService.findByBairroId(bairro.getId())
+                .orElseThrow(() -> new IllegalArgumentException("falha ao pegar inimigo"));
+
         ImageOptimizationService.OptimizedImage imagemOtimizada =
                 imageOptimizationService.optimize(data.imagem());
         AiAnalysisResult analysis;
@@ -85,12 +91,6 @@ public class ReportController {
 
             String caminho = fileStorageService.storeImage(
                     imagemOtimizada.path(), imagemOtimizada.originalFilename());
-
-            Bairro bairro = bairroService.findByPonto(coordernadas)
-                    .orElseThrow(() -> new IllegalArgumentException("coordenada fora de canoas"));
-
-            Inimigo inimigo = inimigoService.findByBairroId(bairro.getId())
-                    .orElseThrow(() -> new IllegalArgumentException("falha ao pegar inimigo"));
 
             Integer dano = this.reportService.salvarDenuncia(
                     LocalDateTime.now(), data.endereco(), usuarioLogado, status,

@@ -3,6 +3,7 @@ package br.gov.rs.canoas.bettercanoas.controllers;
 import br.gov.rs.canoas.bettercanoas.domain.ai.AiAnalysisResult;
 import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
+import br.gov.rs.canoas.bettercanoas.domain.status.StatusInimigo;
 import br.gov.rs.canoas.bettercanoas.domain.user.Papel;
 import br.gov.rs.canoas.bettercanoas.domain.user.Role;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
@@ -83,6 +84,12 @@ class ReportUploadCorsTest {
         User user = new User("tester", "hash", "Tester", Set.of(new Papel(Role.PLAYER.getAuthority())));
         when(userRepository.findByLogin("tester")).thenReturn(user);
         String jwt = tokenService.generateToken(user);
+
+        Bairro bairro = new Bairro();
+        bairro.setId(1L);
+        Inimigo inimigo = new Inimigo("Inimigo Teste", 500, 500, StatusInimigo.ATIVO, bairro);
+        when(bairroService.findByPonto(any())).thenReturn(Optional.of(bairro));
+        when(inimigoService.findByBairroId(1L)).thenReturn(Optional.of(inimigo));
 
         when(imageOptimizationService.optimize(any()))
                 .thenReturn(new ImageOptimizationService.OptimizedImage(null, "lixo.jpg"));
