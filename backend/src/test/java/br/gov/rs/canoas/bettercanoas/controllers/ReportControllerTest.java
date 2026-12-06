@@ -9,6 +9,7 @@ import br.gov.rs.canoas.bettercanoas.domain.report.ReportResponseDTO;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusDenuncia;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusInimigo;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
+import br.gov.rs.canoas.bettercanoas.infra.exception.CoordenadaForaDeCanoasException;
 import br.gov.rs.canoas.bettercanoas.services.*;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
@@ -58,12 +59,12 @@ class ReportControllerTest {
         ReportRequestDTO request = criarRequisicao(-50.0, -30.0);
         User usuario = new User("tester", "hash", "Tester", Set.of());
 
-        IllegalArgumentException ex = assertThrows(
-                IllegalArgumentException.class,
+        CoordenadaForaDeCanoasException ex = assertThrows(
+                CoordenadaForaDeCanoasException.class,
                 () -> controller.report(request, usuario)
         );
 
-        assertEquals("coordenada fora de canoas", ex.getMessage());
+        assertEquals("Coordenada fora de Canoas", ex.getMessage());
         verify(bairroService).findByPonto(argThat(ponto ->
                 ponto.getSRID() == 4326 &&
                 ponto.getX() == -50.0 &&

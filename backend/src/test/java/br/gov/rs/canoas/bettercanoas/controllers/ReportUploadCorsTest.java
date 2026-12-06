@@ -90,7 +90,6 @@ class ReportUploadCorsTest {
         Inimigo inimigo = new Inimigo("Inimigo Teste", 500, 500, StatusInimigo.ATIVO, bairro);
         when(bairroService.findByPonto(any())).thenReturn(Optional.of(bairro));
         when(inimigoService.findByBairroId(1L)).thenReturn(Optional.of(inimigo));
-
         when(imageOptimizationService.optimize(any()))
                 .thenReturn(new ImageOptimizationService.OptimizedImage(null, "lixo.jpg"));
         doThrow(new AiAnalysisService.AiUnavailableException(new RuntimeException("503")))
