@@ -52,7 +52,7 @@ public class ReportService {
         Integer dano = this.calcularDano(categoriaLixo, severidade);
 
         if(inimigo != null && inimigo.getStatus() != StatusInimigo.DERROTADO){
-            inimigo.receberDano(dano, StatusInimigo.DERROTADO);
+            inimigo.receberDano(dano);
             inimigoRepository.save(inimigo);
 
             if (usuario != null) {

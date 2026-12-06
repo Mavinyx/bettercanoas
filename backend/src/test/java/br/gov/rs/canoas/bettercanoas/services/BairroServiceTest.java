@@ -36,13 +36,8 @@ class BairroServiceTest {
         bairro.setCodigoIbge("43046060501");
         bairro.setRegiao(regiao);
 
-        Inimigo inimigo = new Inimigo();
+        Inimigo inimigo = new Inimigo("Monstro do Plástico", 2000, 1920, StatusInimigo.ATIVO, bairro);
         inimigo.setId(10);
-        inimigo.setNome("Monstro do Plástico");
-        inimigo.setStatus(StatusInimigo.ATIVO);
-        inimigo.setHpAtual(1920);
-        inimigo.setHpMax(2000);
-        inimigo.setBairro(bairro);
 
         when(bairroRepository.findAll()).thenReturn(List.of(bairro));
         when(inimigoRepository.findAll()).thenReturn(List.of(inimigo));
@@ -66,13 +61,8 @@ class BairroServiceTest {
         bairro.setNome("Centro");
         bairro.setRegiao(null);
 
-        Inimigo inimigo = new Inimigo();
+        Inimigo inimigo = new Inimigo("Rei do Lixo", 1000, 1000, StatusInimigo.ATIVO, bairro);
         inimigo.setId(20);
-        inimigo.setNome("Rei do Lixo");
-        inimigo.setStatus(StatusInimigo.ATIVO);
-        inimigo.setHpAtual(1000);
-        inimigo.setHpMax(1000);
-        inimigo.setBairro(bairro);
 
         when(bairroRepository.findById(2L)).thenReturn(Optional.of(bairro));
         when(inimigoRepository.findByBairroId(2L)).thenReturn(Optional.of(inimigo));
