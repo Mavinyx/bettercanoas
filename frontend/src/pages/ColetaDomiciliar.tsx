@@ -1,13 +1,40 @@
-import BairroData from "../data/bairros.json"
-import type { Bairro, TipoColeta } from "../types/index.ts"
+import type { Bairro, TipoColeta } from "../types/index.ts";
+import { bairroService } from "../services/bairroService.ts";
 import CardColetaDom from "../components/CardColetaDom.tsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../css/pages/coleta-domiciliar.css";
 
 export default function ColetaDomiciliar(){
-    const bairros: Bairro[] = BairroData as Bairro[];
+    const [bairros, setBairros] = useState<Bairro[]>([]);
+    const [carregando, setCarregando] = useState(true);
+    const [erro, setErro] = useState<string | null>(null);
     const [busca, setBusca] = useState("");
     const [sugestoes,setSugestoes] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+        bairroService
+            .getBairros()
+            .then((data) => {
+                if (!cancelled) {
+                    setBairros(data);
+                    setErro(null);
+                }
+            })
+            .catch(() => {
+                if (!cancelled) {
+                    setErro("Não foi possível carregar os horários de coleta dos bairros.");
+                }
+            })
+            .finally(() => {
+                if (!cancelled) {
+                    setCarregando(false);
+                }
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     const [tipoColeta, setTipoColeta] = useState<TipoColeta>("seletiva");
     const bairrosFiltrados = bairros.filter((bairro)=>
@@ -56,7 +83,7 @@ export default function ColetaDomiciliar(){
                     {sugestoes && busca.trim() !== "" && (
                         <ul className="absolute left-0 top-full z-20 mt-2 max-h-56 w-full overflow-y-auto rounded-box border border-[#c5cec7] bg-white p-1 shadow-xl">
                             {bairrosFiltrados.length > 0 ? bairrosFiltrados.map((bairro) => (
-                                <li key={bairro.id}>
+                                <li key={bairro.slug}>
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -87,9 +114,17 @@ export default function ColetaDomiciliar(){
                 </div>
             </section>
             <div className="coleta-bairros-grid rounded-box p-2">
-            {bairrosFiltrados.length > 0 ? (bairrosFiltrados.map((bairro)=>(
+            {carregando ? (
+                <p className="col-span-full self-start rounded-box border border-[#c5cec7] bg-white px-4 py-3 font-medium text-custom-quinary shadow-sm">
+                    Carregando bairros...
+                </p>
+            ) : erro ? (
+                <p className="col-span-full self-start rounded-box border border-[#d98472] bg-white px-4 py-3 font-medium text-[#8f3f31] shadow-sm">
+                    {erro}
+                </p>
+            ) : bairrosFiltrados.length > 0 ? (bairrosFiltrados.map((bairro)=>(
                 <CardColetaDom 
-                key={bairro.id} 
+                key={bairro.slug} 
                 bairro={bairro} 
                 tipoColeta={tipoColeta}
                 onSelecionar={setBairro}

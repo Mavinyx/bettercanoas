@@ -1,0 +1,36 @@
+info:
+  name: getBairroBySlug
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/bairros/{{bairroSlug}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |
+        test("status deve ser 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("deve retornar o bairro público pelo slug", function () {
+          const body = res.getBody();
+          expect(body).to.have.property("id");
+          expect(body.slug).to.equal(String(bru.getVar("bairroSlug")));
+          expect(body).to.have.property("codigoIbge");
+          expect(body).to.have.property("nome");
+          expect(body).to.have.property("regiao");
+          expect(body).to.have.property("diasSeletiva");
+          expect(body).to.have.property("turnoSeletiva");
+          expect(body).to.have.property("diasOrganica");
+          expect(body).to.have.property("turnoOrganica");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

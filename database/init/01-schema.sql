@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS denuncia_lixo
   endereco         VARCHAR(255)         ,
   dano             INT                  ,
   usuario_id       INT                   NOT NULL,
-  inimigo_id       INT                   NOT NULL,
+  inimigo_id       INT                  ,
   status_lixo_id   INT                   NOT NULL,
   PRIMARY KEY (id)
 );

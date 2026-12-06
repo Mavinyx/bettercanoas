@@ -1,30 +1,22 @@
-export type DiaSemana = "Seg" | "Ter" | "Qua" | "Qui" | "Sex" | "Sáb";
+export type DiaSemana = "Seg" | "Ter" | "Qua" | "Qui" | "Sex" | "Sáb" | "Dom";
 export type TipoColeta = "seletiva" | "organica";
-export interface Bairro {
-    id: string;
+
+export interface Regiao {
     nome: string;
-    regiao: string;
+}
 
-    diasSeletiva: DiaSemana[];
-    diasOrganica: DiaSemana[];
+export interface Bairro {
+    id: number;
+    slug: string;
+    codigoIbge: string | null;
+    nome: string;
+    regiao: Regiao | null;
 
-    turnoSeletiva: {
-        Seg?: string[];
-        Ter?: string[];
-        Qua?: string[];
-        Qui?: string[];
-        Sex?: string[];
-        Sáb?: string[];
-    };
+    diasSeletiva: string[];
+    diasOrganica: string[];
 
-    turnoOrganica: {
-        Seg?: string[];
-        Ter?: string[];
-        Qua?: string[];
-        Qui?: string[];
-        Sex?: string[];
-        Sáb?: string[];
-    };
+    turnoSeletiva: Record<string, string[]>;
+    turnoOrganica: Record<string, string[]>;
 }
 export interface Material{
     id: string;

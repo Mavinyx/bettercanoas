@@ -1,14 +1,16 @@
 package br.gov.rs.canoas.bettercanoas.controllers;
 
-import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
-import br.gov.rs.canoas.bettercanoas.services.*;
 import br.gov.rs.canoas.bettercanoas.domain.ai.AiAnalysisResult;
+import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
+import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroReportDTO;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.InimigoDTO;
 import br.gov.rs.canoas.bettercanoas.domain.report.ReportRequestDTO;
 import br.gov.rs.canoas.bettercanoas.domain.report.ReportResponseDTO;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusDenuncia;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
+import br.gov.rs.canoas.bettercanoas.infra.exception.CoordenadaForaDeCanoasException;
+import br.gov.rs.canoas.bettercanoas.infra.exception.InimigoNotFoundException;
 import br.gov.rs.canoas.bettercanoas.services.*;
 import jakarta.validation.Valid;
 import org.locationtech.jts.geom.Coordinate;
@@ -52,6 +54,12 @@ public class ReportController {
     ) {
         Point coordernadas = geometryFactory.createPoint(new Coordinate(data.longitude(), data.latitude()));
 
+        Bairro bairro = bairroService.findByPonto(coordernadas)
+                .orElseThrow(() -> new CoordenadaForaDeCanoasException(data.latitude(), data.longitude()));
+
+        Inimigo inimigo = inimigoService.findByBairroId(bairro.getId())
+                .orElseThrow(() -> InimigoNotFoundException.forBairro(bairro.getId()));
+
         ImageOptimizationService.OptimizedImage imagemOtimizada =
                 imageOptimizationService.optimize(data.imagem());
         AiAnalysisResult analysis;
@@ -86,12 +94,6 @@ public class ReportController {
             String caminho = fileStorageService.storeImage(
                     imagemOtimizada.path(), imagemOtimizada.originalFilename());
 
-            Bairro bairro = bairroService.findByPonto(coordernadas)
-                    .orElseThrow(() -> new IllegalArgumentException("coordenada fora de canoas"));
-
-            Inimigo inimigo = inimigoService.findByBairroId(bairro.getId())
-                    .orElseThrow(() -> new IllegalArgumentException("falha ao pegar inimigo"));
-
             Integer dano = this.reportService.salvarDenuncia(
                     LocalDateTime.now(), data.endereco(), usuarioLogado, status,
                     coordernadas, analysis.categoria(), analysis.severidade(),
@@ -111,5 +113,15 @@ public class ReportController {
             @AuthenticationPrincipal User usuarioLogado
     ){
         return ResponseEntity.ok(reportService.getAllReportsByUser(usuarioLogado));
+    }
+
+    @GetMapping("/bairros")
+    public ResponseEntity<List<BairroReportDTO>> getBairrosForReport() {
+        return ResponseEntity.ok(bairroService.findAllForReport());
+    }
+
+    @GetMapping("/bairros/{id}")
+    public ResponseEntity<BairroReportDTO> getBairroForReportById(@PathVariable Long id) {
+        return ResponseEntity.ok(bairroService.findByIdForReport(id));
     }
 }

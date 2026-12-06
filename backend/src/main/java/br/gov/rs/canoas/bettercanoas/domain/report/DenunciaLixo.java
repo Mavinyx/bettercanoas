@@ -52,6 +52,6 @@ public class DenunciaLixo {
     private User usuario;
 
     @ManyToOne
-    @JoinColumn(name = "inimigo_id")
+    @JoinColumn(name = "inimigo_id", nullable = true)
     private Inimigo inimigo;
 }
