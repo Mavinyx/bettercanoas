@@ -84,6 +84,7 @@ class ReportUploadCorsTest {
         when(userRepository.findByLogin("tester")).thenReturn(user);
         String jwt = tokenService.generateToken(user);
 
+        when(bairroService.findByPonto(any())).thenReturn(Optional.of(new Bairro()));
         when(imageOptimizationService.optimize(any()))
                 .thenReturn(new ImageOptimizationService.OptimizedImage(null, "lixo.jpg"));
         doThrow(new AiAnalysisService.AiUnavailableException(new RuntimeException("503")))

@@ -40,6 +40,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
     }
 
+    @ExceptionHandler(CoordenadaForaDeCanoasException.class)
+    public ResponseEntity<ApiErrorDTO> handleCoordenadaForaDeCanoas(CoordenadaForaDeCanoasException ex) {
+        ApiErrorDTO erro = new ApiErrorDTO(
+                HttpStatus.BAD_REQUEST.value(),
+                "Coordenada fora de Canoas",
+                ex.getMessage()
+        );
+        return ResponseEntity.badRequest().body(erro);
+    }
+
     @ExceptionHandler(AiAnalysisService.AiUnavailableException.class)
     public ResponseEntity<ApiErrorDTO> handleAiUnavailable(AiAnalysisService.AiUnavailableException ex) {
         ApiErrorDTO erro = new ApiErrorDTO(

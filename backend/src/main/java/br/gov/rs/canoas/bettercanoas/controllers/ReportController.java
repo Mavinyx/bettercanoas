@@ -1,6 +1,7 @@
 package br.gov.rs.canoas.bettercanoas.controllers;
 
 import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
+import br.gov.rs.canoas.bettercanoas.infra.exception.CoordenadaForaDeCanoasException;
 import br.gov.rs.canoas.bettercanoas.services.*;
 import br.gov.rs.canoas.bettercanoas.domain.ai.AiAnalysisResult;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
@@ -52,6 +53,9 @@ public class ReportController {
     ) {
         Point coordernadas = geometryFactory.createPoint(new Coordinate(data.longitude(), data.latitude()));
 
+        Bairro bairro = bairroService.findByPonto(coordernadas)
+                .orElseThrow(() -> new CoordenadaForaDeCanoasException(data.latitude(), data.longitude()));
+
         ImageOptimizationService.OptimizedImage imagemOtimizada =
                 imageOptimizationService.optimize(data.imagem());
         AiAnalysisResult analysis;
@@ -85,9 +89,6 @@ public class ReportController {
 
             String caminho = fileStorageService.storeImage(
                     imagemOtimizada.path(), imagemOtimizada.originalFilename());
-
-            Bairro bairro = bairroService.findByPonto(coordernadas)
-                    .orElseThrow(() -> new IllegalArgumentException("coordenada fora de canoas"));
 
             Inimigo inimigo = inimigoService.findByBairroId(bairro.getId())
                     .orElseThrow(() -> new IllegalArgumentException("falha ao pegar inimigo"));
