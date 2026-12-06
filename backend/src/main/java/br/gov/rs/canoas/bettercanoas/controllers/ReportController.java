@@ -9,6 +9,8 @@ import br.gov.rs.canoas.bettercanoas.domain.report.ReportRequestDTO;
 import br.gov.rs.canoas.bettercanoas.domain.report.ReportResponseDTO;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusDenuncia;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
+import br.gov.rs.canoas.bettercanoas.infra.exception.CoordenadaForaDeCanoasException;
+import br.gov.rs.canoas.bettercanoas.infra.exception.InimigoNotFoundException;
 import br.gov.rs.canoas.bettercanoas.services.*;
 import jakarta.validation.Valid;
 import org.locationtech.jts.geom.Coordinate;
@@ -87,10 +89,10 @@ public class ReportController {
                     imagemOtimizada.path(), imagemOtimizada.originalFilename());
 
             Bairro bairro = bairroService.findByPonto(coordernadas)
-                    .orElseThrow(() -> new IllegalArgumentException("coordenada fora de canoas"));
+                    .orElseThrow(CoordenadaForaDeCanoasException::new);
 
             Inimigo inimigo = inimigoService.findByBairroId(bairro.getId())
-                    .orElseThrow(() -> new IllegalArgumentException("falha ao pegar inimigo"));
+                    .orElseThrow(() -> InimigoNotFoundException.forBairro(bairro.getId()));
 
             Integer dano = this.reportService.salvarDenuncia(
                     LocalDateTime.now(), data.endereco(), usuarioLogado, status,
