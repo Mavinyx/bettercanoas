@@ -2,6 +2,7 @@ package br.gov.rs.canoas.bettercanoas.controllers;
 
 import br.gov.rs.canoas.bettercanoas.domain.ai.AiAnalysisResult;
 import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
+import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroReportDTO;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.InimigoDTO;
 import br.gov.rs.canoas.bettercanoas.domain.report.ReportRequestDTO;
@@ -112,5 +113,15 @@ public class ReportController {
             @AuthenticationPrincipal User usuarioLogado
     ){
         return ResponseEntity.ok(reportService.getAllReportsByUser(usuarioLogado));
+    }
+
+    @GetMapping("/bairros")
+    public ResponseEntity<List<BairroReportDTO>> getBairrosForReport() {
+        return ResponseEntity.ok(bairroService.findAllForReport());
+    }
+
+    @GetMapping("/bairros/{id}")
+    public ResponseEntity<BairroReportDTO> getBairroForReportById(@PathVariable Long id) {
+        return ResponseEntity.ok(bairroService.findByIdForReport(id));
     }
 }

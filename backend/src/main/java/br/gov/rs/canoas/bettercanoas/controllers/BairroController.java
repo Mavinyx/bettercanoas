@@ -24,8 +24,8 @@ public class BairroController {
         return ResponseEntity.ok(bairroService.findAll());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<BairroDTO> getBairroById(@PathVariable Long id) {
-        return ResponseEntity.ok(bairroService.findById(id));
+    @GetMapping("/{slug}")
+    public ResponseEntity<BairroDTO> getBairroBySlug(@PathVariable String slug) {
+        return ResponseEntity.ok(bairroService.findBySlug(slug));
     }
 }

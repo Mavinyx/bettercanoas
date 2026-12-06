@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BarraBusca from "../components/BarraBusca.tsx";
 import PontosColeta from "../data/pontos-coleta.json";
-import type { PontoColeta } from "../types/index.ts";
+import type { Bairro, PontoColeta } from "../types/index.ts";
+import { bairroService } from "../services/bairroService.ts";
 import CardPontoColeta from "../components/CardPontoColeta.tsx";
 import PontoColetaModal from "../components/PontoColetaModal.tsx";
 import Map from "../components/Map.tsx";
@@ -43,12 +44,32 @@ function Home() {
     horarioFuncionamento: ponto.horario,
   }));
 
+  const [bairros, setBairros] = useState<Bairro[]>([]);
   const [bairroSelecionado, setBairroSelecionado] = useState("");
   const [materialSelecionado, setMaterialSelecionado] = useState("");
   const [pontoSelecionado, setPontoSelecionado] = useState<PontoColeta | null>(
     null
   );
   const [faqAberto, setFaqAberto] = useState<number>(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    bairroService
+      .getBairros()
+      .then((data) => {
+        if (!cancelled) {
+          setBairros(data);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setBairros([]);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const list = pontosColeta.filter(
     (ponto) =>
@@ -122,6 +143,7 @@ function Home() {
                 Filtrar pontos
               </h3>
               <BarraBusca
+                bairros={bairros}
                 bairroSelecionado={bairroSelecionado}
                 materialSelecionado={materialSelecionado}
                 onSelectBairro={setBairroSelecionado}

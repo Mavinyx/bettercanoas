@@ -1,12 +1,12 @@
-import BairroData from "../data/bairros.json";
 import type { Bairro } from "../types/index.ts";
 import MateriaisData from "../data/materiais.json";
 import type { Material } from "../types/index";
 
 interface IBarraBuscaProps {
+  bairros: Bairro[];
   bairroSelecionado: string;
   materialSelecionado: string;
-  onSelectBairro: (bairroId: string) => void;
+  onSelectBairro: (bairroSlug: string) => void;
   onSelectMaterial: (materialId: string) => void;
 }
 
@@ -14,12 +14,12 @@ const EDITORIAL_SELECT_CLASS =
   "select w-full rounded-xl border-[#d5cebe] bg-[#f5f1e8] text-sm sm:text-base font-medium text-[#241d18] transition-colors hover:bg-[#ede7da] focus:border-[#5e642c] focus:bg-[#faf8f3] focus:outline-none";
 
 function BarraBusca({
+  bairros,
   bairroSelecionado,
   materialSelecionado,
   onSelectBairro,
   onSelectMaterial,
 }: IBarraBuscaProps) {
-  const bairros: Bairro[] = BairroData as Bairro[];
   const materiaisData: Material[] = MateriaisData as Material[];
 
   return (
@@ -39,7 +39,7 @@ function BarraBusca({
         >
           <option value="">Todos os bairros</option>
           {bairros.map((bairro) => (
-            <option key={bairro.id} value={bairro.id}>
+            <option key={bairro.slug} value={bairro.slug}>
               {bairro.nome}
             </option>
           ))}
