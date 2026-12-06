@@ -2,13 +2,17 @@ package br.gov.rs.canoas.bettercanoas.controllers;
 
 import br.gov.rs.canoas.bettercanoas.domain.ai.AiAnalysisResult;
 import br.gov.rs.canoas.bettercanoas.domain.bairro.Bairro;
+import br.gov.rs.canoas.bettercanoas.domain.bairro.BairroReportDTO;
 import br.gov.rs.canoas.bettercanoas.domain.inimigo.Inimigo;
+import br.gov.rs.canoas.bettercanoas.domain.inimigo.InimigoDTO;
+import br.gov.rs.canoas.bettercanoas.domain.regiao.RegiaoDTO;
 import br.gov.rs.canoas.bettercanoas.domain.report.CategoriaLixo;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusInimigo;
 import br.gov.rs.canoas.bettercanoas.domain.user.Papel;
 import br.gov.rs.canoas.bettercanoas.domain.user.Role;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
 import br.gov.rs.canoas.bettercanoas.domain.user.UserRepository;
+import br.gov.rs.canoas.bettercanoas.infra.exception.BairroNotFoundException;
 import br.gov.rs.canoas.bettercanoas.infra.exception.GlobalExceptionHandler;
 import br.gov.rs.canoas.bettercanoas.infra.security.SecurityConfigurations;
 import br.gov.rs.canoas.bettercanoas.infra.security.SecurityFilter;
@@ -34,6 +38,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -136,6 +141,83 @@ class ReportControllerHttpTest {
         assertTrue(response.body().contains("\"dano\":100"));
         verify(reportService).salvarDenuncia(any(), any(), any(), any(), any(), any(), any(), any(), any(), eq(inimigo));
         verify(imageOptimizationService).delete(any());
+    }
+
+    @Test
+    void deveExigirJwtNosEndpointsDeBairrosParaDenuncias() throws Exception {
+        HttpClient client = HttpClient.newHttpClient();
+
+        HttpResponse<String> listResp = client.send(
+                HttpRequest.newBuilder()
+                        .uri(URI.create("http://localhost:" + port + "/api/v1/reports/bairros"))
+                        .GET()
+                        .build(),
+                HttpResponse.BodyHandlers.ofString()
+        );
+        assertEquals(HttpStatus.UNAUTHORIZED.value(), listResp.statusCode());
+
+        HttpResponse<String> byIdResp = client.send(
+                HttpRequest.newBuilder()
+                        .uri(URI.create("http://localhost:" + port + "/api/v1/reports/bairros/1"))
+                        .GET()
+                        .build(),
+                HttpResponse.BodyHandlers.ofString()
+        );
+        assertEquals(HttpStatus.UNAUTHORIZED.value(), byIdResp.statusCode());
+    }
+
+    @Test
+    void deveRetornarBairrosEInimigosAutenticadosEmReportsBairros() throws Exception {
+        User user = new User("tester", "hash", "Tester", Set.of(new Papel(Role.PLAYER.getAuthority())));
+        when(userRepository.findByLogin("tester")).thenReturn(user);
+        String jwt = tokenService.generateToken(user);
+
+        BairroReportDTO dto = new BairroReportDTO(
+                1L,
+                "43046060501",
+                "Guajuviras",
+                new RegiaoDTO("Nordeste"),
+                new InimigoDTO(10, "Monstro do Plástico", StatusInimigo.ATIVO, 1920, 2000, "Guajuviras")
+        );
+        when(bairroService.findAllForReport()).thenReturn(List.of(dto));
+        when(bairroService.findByIdForReport(1L)).thenReturn(dto);
+        when(bairroService.findByIdForReport(999L)).thenThrow(new BairroNotFoundException(999L));
+
+        HttpClient client = HttpClient.newHttpClient();
+        HttpResponse<String> listResp = client.send(
+                HttpRequest.newBuilder()
+                        .uri(URI.create("http://localhost:" + port + "/api/v1/reports/bairros"))
+                        .header("Authorization", "Bearer " + jwt)
+                        .GET()
+                        .build(),
+                HttpResponse.BodyHandlers.ofString()
+        );
+        assertEquals(HttpStatus.OK.value(), listResp.statusCode());
+        assertTrue(listResp.body().contains("\"nome\":\"Guajuviras\""));
+        assertTrue(listResp.body().contains("\"inimigo\""));
+        assertTrue(listResp.body().contains("\"Monstro do Plástico\""));
+
+        HttpResponse<String> byIdResp = client.send(
+                HttpRequest.newBuilder()
+                        .uri(URI.create("http://localhost:" + port + "/api/v1/reports/bairros/1"))
+                        .header("Authorization", "Bearer " + jwt)
+                        .GET()
+                        .build(),
+                HttpResponse.BodyHandlers.ofString()
+        );
+        assertEquals(HttpStatus.OK.value(), byIdResp.statusCode());
+        assertTrue(byIdResp.body().contains("\"id\":1"));
+        assertTrue(byIdResp.body().contains("\"regiao\":{\"nome\":\"Nordeste\"}"));
+
+        HttpResponse<String> notFoundResp = client.send(
+                HttpRequest.newBuilder()
+                        .uri(URI.create("http://localhost:" + port + "/api/v1/reports/bairros/999"))
+                        .header("Authorization", "Bearer " + jwt)
+                        .GET()
+                        .build(),
+                HttpResponse.BodyHandlers.ofString()
+        );
+        assertEquals(HttpStatus.NOT_FOUND.value(), notFoundResp.statusCode());
     }
 
     private HttpResponse<String> sendReport(String jwt, double latitude, double longitude) throws Exception {
