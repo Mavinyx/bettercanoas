@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BarraBusca from "../components/BarraBusca.tsx";
-import PontosColeta from "../data/pontos-coleta.json";
 import type { Bairro, PontoColeta } from "../types/index.ts";
 import { bairroService } from "../services/bairroService.ts";
+import { pontoColetaService } from "../services/pontoColetaService.ts";
 import CardPontoColeta from "../components/CardPontoColeta.tsx";
 import PontoColetaModal from "../components/PontoColetaModal.tsx";
 import Map from "../components/Map.tsx";
@@ -39,11 +39,9 @@ const FAQ_ITEMS: FaqItem[] = [
 ];
 
 function Home() {
-  const pontosColeta: PontoColeta[] = PontosColeta.map((ponto) => ({
-    ...ponto,
-    horarioFuncionamento: ponto.horario,
-  }));
-
+  const [pontosColeta, setPontosColeta] = useState<PontoColeta[]>([]);
+  const [carregandoPontos, setCarregandoPontos] = useState(true);
+  const [erroPontos, setErroPontos] = useState<string | null>(null);
   const [bairros, setBairros] = useState<Bairro[]>([]);
   const [bairroSelecionado, setBairroSelecionado] = useState("");
   const [materialSelecionado, setMaterialSelecionado] = useState("");
@@ -71,13 +69,48 @@ function Home() {
     };
   }, []);
 
-  const list = pontosColeta.filter(
-    (ponto) =>
-      (!bairroSelecionado ||
-        ponto.bairrosProximos.includes(bairroSelecionado)) &&
-      (!materialSelecionado ||
-        ponto.materiaisAceitos.includes(materialSelecionado))
-  );
+  function handleSelectBairro(bairroSlug: string) {
+    setCarregandoPontos(true);
+    setBairroSelecionado(bairroSlug);
+  }
+
+  function handleSelectMaterial(materialSlug: string) {
+    setCarregandoPontos(true);
+    setMaterialSelecionado(materialSlug);
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+
+    pontoColetaService
+      .getPontosColeta({
+        bairro: bairroSelecionado,
+        material: materialSelecionado,
+      })
+      .then((data) => {
+        if (!cancelled) {
+          setPontosColeta(data);
+          setErroPontos(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setPontosColeta([]);
+          setErroPontos("Não foi possível carregar os pontos de coleta.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setCarregandoPontos(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [bairroSelecionado, materialSelecionado]);
+
+  const list = pontosColeta;
 
   return (
     <main className="home-editorial">
@@ -146,12 +179,20 @@ function Home() {
                 bairros={bairros}
                 bairroSelecionado={bairroSelecionado}
                 materialSelecionado={materialSelecionado}
-                onSelectBairro={setBairroSelecionado}
-                onSelectMaterial={setMaterialSelecionado}
+                onSelectBairro={handleSelectBairro}
+                onSelectMaterial={handleSelectMaterial}
               />
             </div>
 
-            {list.length === 0 ? (
+            {carregandoPontos ? (
+              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#6b6257]">
+                Carregando pontos de coleta...
+              </p>
+            ) : erroPontos ? (
+              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#8b261d]">
+                {erroPontos}
+              </p>
+            ) : list.length === 0 ? (
               <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#6b6257]">
                 Nenhum ponto encontrado para os filtros selecionados.
               </p>

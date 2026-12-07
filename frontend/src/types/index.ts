@@ -29,6 +29,33 @@ export interface Material{
     orientacao: string;
     urlImg?: string;
 }
+export interface BairroResumo {
+    slug: string;
+    nome: string;
+}
+
+export interface ContatoPontoColeta {
+    email: string | null;
+    telefone: string | null;
+    instagram: string | null;
+}
+
+export interface PontoColetaDTO {
+    id: number;
+    slug: string;
+    nome: string;
+    endereco: string;
+    horario: string;
+    observacoes: string | null;
+    urlImagem: string | null;
+    latitude: number;
+    longitude: number;
+    bairro: BairroResumo | null;
+    bairrosProximos: string[];
+    materiaisAceitos: string[];
+    contato: ContatoPontoColeta | null;
+}
+
 export interface PontoColeta{
     id: string;
     nome: string;
@@ -40,4 +67,6 @@ export interface PontoColeta{
     latitude: number;
     longitude: number;
     urlImg: string;
+    observacoes?: string | null;
+    contato?: ContatoPontoColeta | null;
 }
