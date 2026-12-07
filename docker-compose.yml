@@ -36,6 +36,7 @@ services:
       DATABASE_URL: postgresql://postgres:5432/bettercanoas_db
       DATABASE_USERNAME: ${POSTGRES_USER:-postgres}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      PORT: ${PORT:-8080}
     ports:
       - "${APP_PORT:-8080}:8080"
     networks:
