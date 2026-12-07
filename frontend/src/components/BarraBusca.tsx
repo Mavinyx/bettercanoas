@@ -1,9 +1,8 @@
-import type { Bairro } from "../types/index.ts";
-import MateriaisData from "../data/materiais.json";
-import type { Material } from "../types/index";
+import type { Bairro, Material } from "../types/index.ts";
 
 interface IBarraBuscaProps {
   bairros: Bairro[];
+  materiais: Material[];
   bairroSelecionado: string;
   materialSelecionado: string;
   onSelectBairro: (bairroSlug: string) => void;
@@ -15,12 +14,12 @@ const EDITORIAL_SELECT_CLASS =
 
 function BarraBusca({
   bairros,
+  materiais,
   bairroSelecionado,
   materialSelecionado,
   onSelectBairro,
   onSelectMaterial,
 }: IBarraBuscaProps) {
-  const materiaisData: Material[] = MateriaisData as Material[];
 
   return (
     <div className="flex w-full flex-col gap-3.5">
@@ -60,7 +59,7 @@ function BarraBusca({
           onChange={(e) => onSelectMaterial(e.target.value)}
         >
           <option value="">Todos os materiais</option>
-          {materiaisData.map((material) => (
+          {materiais.map((material) => (
             <option key={material.id} value={material.id}>
               {material.titulo}
             </option>

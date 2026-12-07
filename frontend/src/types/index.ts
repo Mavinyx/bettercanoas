@@ -18,6 +18,19 @@ export interface Bairro {
     turnoSeletiva: Record<string, string[]>;
     turnoOrganica: Record<string, string[]>;
 }
+export interface MaterialDTO {
+    id: number;
+    slug: string;
+    nome: string;
+    origem: string;
+    composicao: string;
+    urlImagem: string | null;
+    orientacao: string;
+    corLixeira: string;
+    corHex: string;
+    palavrasChave: string[];
+}
+
 export interface Material{
     id: string;
     titulo: string;

@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import MaterialData from "../data/materiais.json";
+import { useEffect, useMemo, useState } from "react";
+import { materialService } from "../services/materialService";
 import type { Material } from "../types";
 import CardMaterial from "../components/CardMaterial";
 import MaterialModal from "../components/MaterialModal";
@@ -18,7 +18,37 @@ const SUGESTOES_DUVIDA = [
 ];
 
 export default function Guias() {
-  const materiais: Material[] = MaterialData;
+  const [materiais, setMateriais] = useState<Material[]>([]);
+  const [carregandoMateriais, setCarregandoMateriais] = useState(true);
+  const [erroMateriais, setErroMateriais] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    materialService
+      .getMateriais()
+      .then((data) => {
+        if (!cancelled) {
+          setMateriais(data);
+          setErroMateriais(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setMateriais([]);
+          setErroMateriais("Não foi possível carregar os guias de materiais.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setCarregandoMateriais(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const [duvida, setDuvida] = useState("");
   const [corSelecionada, setCorSelecionada] = useState<string>("TODAS");
@@ -229,15 +259,25 @@ export default function Guias() {
               })}
             </div>
 
-            <div className="guias-grid">
-              {materiaisPorCor.map((material) => (
-                <CardMaterial
-                  key={material.id}
-                  material={material}
-                  onSaibaMais={setMaterialSelecionado}
-                />
-              ))}
-            </div>
+            {carregandoMateriais ? (
+              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#6b6257]">
+                Carregando guias de materiais...
+              </p>
+            ) : erroMateriais ? (
+              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#8b261d]">
+                {erroMateriais}
+              </p>
+            ) : (
+              <div className="guias-grid">
+                {materiaisPorCor.map((material) => (
+                  <CardMaterial
+                    key={material.id}
+                    material={material}
+                    onSaibaMais={setMaterialSelecionado}
+                  />
+                ))}
+              </div>
+            )}
           </section>
         </div>
       </div>
