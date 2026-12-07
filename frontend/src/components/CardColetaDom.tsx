@@ -11,7 +11,7 @@ function CardColetaDom({bairro, tipoColeta, onSelecionar}: ICardeColetaDom){
     const dias = tipoColeta === "seletiva" ? bairro.diasSeletiva : bairro.diasOrganica;
 
     return(
-        <div className="card h-50 w-[260px] shrink-0">
+        <div className="card h-50 w-full">
             <div className="card-body ui-card h-full rounded-box text-custom-quinary">
             <h2 className="flex items-center gap-2 text-xl font-semibold text-custom-quinary">
                 <i className="fa-solid fa-location-dot text-custom-primary" aria-hidden="true"></i>
