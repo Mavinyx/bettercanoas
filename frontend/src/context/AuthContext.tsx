@@ -53,10 +53,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem("acess_token");
 
     authService
-      .getCurrentUser()
-      .then((currentUser) => {
+      .getSession()
+      .then((session) => {
         if (active) {
-          setUser(currentUser);
+          setUser(session.authenticated ? session.user : null);
         }
       })
       .catch(() => {
