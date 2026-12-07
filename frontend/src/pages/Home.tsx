@@ -91,10 +91,6 @@ function Home() {
         />
 
         <div className="home-hero__content">
-          <span className="rounded-full bg-[#dfdec8] px-3.5 py-1 text-xs font-semibold text-[#241d18]">
-            Canoas · RS
-          </span>
-
           <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[0.98] tracking-tight text-[#241d18]">
             Better Canoas
           </h1>
@@ -169,7 +165,7 @@ function Home() {
             )}
           </div>
 
-          <Map pontosColeta={list} />
+          <Map pontosColeta={list} onSelectPonto={setPontoSelecionado} />
         </div>
       </section>
 

@@ -105,18 +105,16 @@ export default function Header() {
               </NavLink>
             ))}
 
-            {isAuthenticated && (
-              <NavLink
-                to="/denuncia"
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `site-nav__link ${isActive ? "site-nav__link--active" : ""}`
-                }
-              >
-                <LixeiraIcon cor="amarelo" />
-                <span>Denúncia</span>
-              </NavLink>
-            )}
+            <NavLink
+              to="/denuncia"
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) =>
+                `site-nav__link ${isActive ? "site-nav__link--active" : ""}`
+              }
+            >
+              <LixeiraIcon cor="amarelo" />
+              <span>Denúncia</span>
+            </NavLink>
 
             {/* Área de conta dentro do dropdown apenas no mobile */}
             <div className="site-nav__mobile-account">
