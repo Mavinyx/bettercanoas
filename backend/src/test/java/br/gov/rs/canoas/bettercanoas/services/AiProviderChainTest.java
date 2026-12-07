@@ -26,10 +26,10 @@ class AiProviderChainTest {
                 "Entulho visível na calçada"
         );
 
-        when(primary.name()).thenReturn("default-primary(gemini-3.5-flash)");
+        when(primary.name()).thenReturn("default-primary(gemini-flash-latest)");
         when(primary.analyze(media)).thenThrow(new RuntimeException("503 Service Unavailable"));
 
-        when(fallback.name()).thenReturn("default-fallback(gemini-2.5-flash-lite)");
+        when(fallback.name()).thenReturn("default-fallback(gemini-flash-lite-latest)");
         when(fallback.analyze(media)).thenReturn(expected);
 
         AiProviderChain chain = new AiProviderChain(List.of(primary, fallback));
