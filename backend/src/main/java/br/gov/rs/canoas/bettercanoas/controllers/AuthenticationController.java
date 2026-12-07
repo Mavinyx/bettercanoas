@@ -85,13 +85,4 @@ public class AuthenticationController {
         assert user != null;
         return ResponseEntity.ok(UserDTO.fromEntity(user));
     }
-
-    @GetMapping("/session")
-    public ResponseEntity<AuthSessionDTO> getSession() {
-        var authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication != null && authentication.getPrincipal() instanceof User user) {
-            return ResponseEntity.ok(new AuthSessionDTO(true, UserDTO.fromEntity(user)));
-        }
-        return ResponseEntity.ok(new AuthSessionDTO(false, null));
-    }
 }

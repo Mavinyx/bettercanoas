@@ -2,13 +2,36 @@ import type { Bairro, TipoColeta } from "../types/index.ts";
 import { bairroService } from "../services/bairroService.ts";
 import CardColetaDom from "../components/CardColetaDom.tsx";
 import { useEffect, useState } from "react";
+import { usePersistedState } from "../hooks/usePersistedState.ts";
 import "../css/pages/coleta-domiciliar.css";
+
+interface ColetaPrefsState {
+    busca: string;
+    tipoColeta: TipoColeta;
+}
+
+const COLETA_PREFS_OPTIONS = {
+    version: 1,
+    defaultValue: { busca: "", tipoColeta: "seletiva" } as ColetaPrefsState,
+    validate: (value: unknown): value is ColetaPrefsState =>
+        typeof value === "object" &&
+        value !== null &&
+        typeof (value as ColetaPrefsState).busca === "string" &&
+        ((value as ColetaPrefsState).tipoColeta === "seletiva" ||
+            (value as ColetaPrefsState).tipoColeta === "organica"),
+};
 
 export default function ColetaDomiciliar(){
     const [bairros, setBairros] = useState<Bairro[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState<string | null>(null);
-    const [busca, setBusca] = useState("");
+    const [prefs, setPrefs] = usePersistedState<ColetaPrefsState>(
+        "coleta-prefs",
+        COLETA_PREFS_OPTIONS
+    );
+    const busca = prefs.busca;
+    const setBusca = (value: string) =>
+        setPrefs((prev) => ({ ...prev, busca: value }));
     const [sugestoes,setSugestoes] = useState(false);
 
     useEffect(() => {
@@ -36,7 +59,9 @@ export default function ColetaDomiciliar(){
         };
     }, []);
 
-    const [tipoColeta, setTipoColeta] = useState<TipoColeta>("seletiva");
+    const tipoColeta = prefs.tipoColeta;
+    const setTipoColeta = (value: TipoColeta) =>
+        setPrefs((prev) => ({ ...prev, tipoColeta: value }));
     const bairrosFiltrados = bairros.filter((bairro)=>
         bairro.nome.toLowerCase().includes(busca.toLowerCase())
     )

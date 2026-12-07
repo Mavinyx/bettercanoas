@@ -4,6 +4,7 @@ import BarraBusca from "../components/BarraBusca.tsx";
 import PontosColeta from "../data/pontos-coleta.json";
 import type { Bairro, PontoColeta } from "../types/index.ts";
 import { bairroService } from "../services/bairroService.ts";
+import { usePersistedState } from "../hooks/usePersistedState.ts";
 import CardPontoColeta from "../components/CardPontoColeta.tsx";
 import PontoColetaModal from "../components/PontoColetaModal.tsx";
 import Map from "../components/Map.tsx";
@@ -38,6 +39,21 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+interface HomeFiltersState {
+  bairro: string;
+  material: string;
+}
+
+const HOME_FILTERS_OPTIONS = {
+  version: 1,
+  defaultValue: { bairro: "", material: "" } as HomeFiltersState,
+  validate: (value: unknown): value is HomeFiltersState =>
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as HomeFiltersState).bairro === "string" &&
+    typeof (value as HomeFiltersState).material === "string",
+};
+
 function Home() {
   const pontosColeta: PontoColeta[] = PontosColeta.map((ponto) => ({
     ...ponto,
@@ -45,8 +61,16 @@ function Home() {
   }));
 
   const [bairros, setBairros] = useState<Bairro[]>([]);
-  const [bairroSelecionado, setBairroSelecionado] = useState("");
-  const [materialSelecionado, setMaterialSelecionado] = useState("");
+  const [filters, setFilters] = usePersistedState<HomeFiltersState>(
+    "home-filters",
+    HOME_FILTERS_OPTIONS
+  );
+  const bairroSelecionado = filters.bairro;
+  const materialSelecionado = filters.material;
+  const setBairroSelecionado = (bairro: string) =>
+    setFilters((prev) => ({ ...prev, bairro }));
+  const setMaterialSelecionado = (material: string) =>
+    setFilters((prev) => ({ ...prev, material }));
   const [pontoSelecionado, setPontoSelecionado] = useState<PontoColeta | null>(
     null
   );

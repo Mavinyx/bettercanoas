@@ -19,11 +19,6 @@ export const authService = {
         method: "GET",
         });
     },
-    async getSession(): Promise<{ authenticated: boolean; user: User | null }> {
-        return apiFetch<{ authenticated: boolean; user: User | null }>("/api/v1/auth/session", {
-            method: "GET",
-        });
-    },
     async logout(): Promise<void> {
         return apiFetch<void>("/api/v1/auth/logout", {
             method: "POST",
