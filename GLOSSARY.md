@@ -14,6 +14,10 @@ Poder público municipal responsável pelos serviços oficiais de limpeza urbana
 Qualquer local cadastrado na plataforma para entrega voluntária de resíduos específicos, incluindo **Ecopontos**, instituições parceiras e pontos de recebimento especializado.
 _Avoid_: Lixão, depósito
 
+**Material**:
+Categoria de resíduo catalogada no **BetterCanoas** com orientações de descarte, cor de lixeira e palavras-chave de busca, utilizada nos guias e na triagem de **Pontos de Coleta**.
+_Avoid_: Tipo de lixo
+
 **Ecoponto**:
 Modalidade pública municipal de **Ponto de Coleta** destinada ao recebimento gratuito de pequenos volumes de entulho, podas, volumosos e recicláveis dentro dos limites de operação.
 
