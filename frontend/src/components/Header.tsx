@@ -130,7 +130,7 @@ export default function Header() {
                 }
               >
                 <LixeiraIcon cor="roxo" />
-                <span>Painel do Inspetor</span>
+                <span>Inspetor</span>
               </NavLink>
             )}
 
