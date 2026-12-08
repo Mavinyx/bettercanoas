@@ -20,7 +20,6 @@ function BarraBusca({
   onSelectBairro,
   onSelectMaterial,
 }: IBarraBuscaProps) {
-
   return (
     <div className="flex w-full flex-col gap-3.5">
       <div className="w-full min-w-0">

@@ -56,6 +56,7 @@ public class SecurityConfigurations {
                         .requestMatchers(HttpMethod.GET, "/api/v1/bairros/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/materiais/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/pontos-coleta/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/pontos-coleta/identificar-material").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )

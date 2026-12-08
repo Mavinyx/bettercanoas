@@ -57,13 +57,13 @@ export default function LoginPage() {
     }
   }
 
+  const redirectedFromDenuncia =
+    (location.state as LocationState | null)?.from?.pathname === "/denuncia";
+
   return (
     <main className="px-4 py-12">
       <div className="mx-auto max-w-md rounded-3xl border border-[#e2dcce] bg-[#faf8f3] p-7 sm:p-8 text-[#241d18]">
         <div className="mb-6 space-y-1.5">
-          <span className="inline-block rounded-full bg-[#dfdec8] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#241d18]">
-            BetterCanoas · Conta
-          </span>
           <h1 className="font-editorial text-3xl sm:text-4xl font-normal text-[#241d18]">
             Entrar
           </h1>
@@ -71,6 +71,15 @@ export default function LoginPage() {
             Acesse sua conta para registrar denúncias e acompanhar seu XP.
           </p>
         </div>
+
+        {redirectedFromDenuncia && (
+          <div
+            role="status"
+            className="mb-4 rounded-2xl border border-[#5e642c]/35 bg-[#eef2e2] px-4 py-3 text-sm text-[#241d18]"
+          >
+            Faça login para acessar a área de Denúncias e registrar uma ocorrência.
+          </div>
+        )}
 
         {validationError && (
           <div

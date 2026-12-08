@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import BarraBusca from "../components/BarraBusca.tsx";
 import type { Bairro, Material, PontoColeta } from "../types/index.ts";
 import { bairroService } from "../services/bairroService.ts";
+import { usePersistedState } from "../hooks/usePersistedState.ts";
 import { materialService } from "../services/materialService.ts";
 import { pontoColetaService } from "../services/pontoColetaService.ts";
 import CardPontoColeta from "../components/CardPontoColeta.tsx";
@@ -39,14 +40,37 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+interface HomeFiltersState {
+  bairro: string;
+  material: string;
+}
+
+const HOME_FILTERS_OPTIONS = {
+  version: 1,
+  defaultValue: { bairro: "", material: "" } as HomeFiltersState,
+  validate: (value: unknown): value is HomeFiltersState =>
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as HomeFiltersState).bairro === "string" &&
+    typeof (value as HomeFiltersState).material === "string",
+};
+
 function Home() {
   const [pontosColeta, setPontosColeta] = useState<PontoColeta[]>([]);
   const [carregandoPontos, setCarregandoPontos] = useState(true);
   const [erroPontos, setErroPontos] = useState<string | null>(null);
   const [bairros, setBairros] = useState<Bairro[]>([]);
   const [materiais, setMateriais] = useState<Material[]>([]);
-  const [bairroSelecionado, setBairroSelecionado] = useState("");
-  const [materialSelecionado, setMaterialSelecionado] = useState("");
+  const [filters, setFilters] = usePersistedState<HomeFiltersState>(
+    "home-filters",
+    HOME_FILTERS_OPTIONS
+  );
+  const bairroSelecionado = filters.bairro;
+  const materialSelecionado = filters.material;
+  const setBairroSelecionado = (bairro: string) =>
+    setFilters((prev) => ({ ...prev, bairro }));
+  const setMaterialSelecionado = (material: string) =>
+    setFilters((prev) => ({ ...prev, material }));
   const [pontoSelecionado, setPontoSelecionado] = useState<PontoColeta | null>(
     null
   );
@@ -140,10 +164,6 @@ function Home() {
         />
 
         <div className="home-hero__content">
-          <span className="rounded-full bg-[#dfdec8] px-3.5 py-1 text-xs font-semibold text-[#241d18]">
-            Canoas · RS
-          </span>
-
           <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[0.98] tracking-tight text-[#241d18]">
             Better Canoas
           </h1>
@@ -227,7 +247,7 @@ function Home() {
             )}
           </div>
 
-          <Map pontosColeta={list} />
+          <Map pontosColeta={list} onSelectPonto={setPontoSelecionado} />
         </div>
       </section>
 
