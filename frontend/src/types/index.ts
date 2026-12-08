@@ -18,6 +18,19 @@ export interface Bairro {
     turnoSeletiva: Record<string, string[]>;
     turnoOrganica: Record<string, string[]>;
 }
+export interface MaterialDTO {
+    id: number;
+    slug: string;
+    nome: string;
+    origem: string;
+    composicao: string;
+    urlImagem: string | null;
+    orientacao: string;
+    corLixeira: string;
+    corHex: string;
+    palavrasChave: string[];
+}
+
 export interface Material{
     id: string;
     titulo: string;
@@ -29,6 +42,33 @@ export interface Material{
     orientacao: string;
     urlImg?: string;
 }
+export interface BairroResumo {
+    slug: string;
+    nome: string;
+}
+
+export interface ContatoPontoColeta {
+    email: string | null;
+    telefone: string | null;
+    instagram: string | null;
+}
+
+export interface PontoColetaDTO {
+    id: number;
+    slug: string;
+    nome: string;
+    endereco: string;
+    horario: string;
+    observacoes: string | null;
+    urlImagem: string | null;
+    latitude: number;
+    longitude: number;
+    bairro: BairroResumo | null;
+    bairrosProximos: string[];
+    materiaisAceitos: string[];
+    contato: ContatoPontoColeta | null;
+}
+
 export interface PontoColeta{
     id: string;
     nome: string;
@@ -40,4 +80,6 @@ export interface PontoColeta{
     latitude: number;
     longitude: number;
     urlImg: string;
+    observacoes?: string | null;
+    contato?: ContatoPontoColeta | null;
 }

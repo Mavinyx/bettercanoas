@@ -55,7 +55,7 @@ public class AiClientConfig {
     @Primary
     public GoogleGenAiChatModel aiChatModel(
             Client aiProviderClient,
-            @Value("${ai.provider.model:gemini-3.5-flash-lite}") String defaultModel
+            @Value("${ai.provider.model:gemini-flash-latest}") String defaultModel
     ) {
         LOGGER.info("=== [BETTERCANOAS AI] Configurando o modelo de IA ===");
         LOGGER.info("=== Modelo Primário Alvo: " + defaultModel);
@@ -72,7 +72,7 @@ public class AiClientConfig {
     public AiProvider primaryAiProvider(
             GoogleGenAiChatModel primaryChatModel,
             @Value("${ai.provider.name:default}") String providerName,
-            @Value("${ai.provider.model:gemini-3.5-flash-lite}") String primaryModel
+            @Value("${ai.provider.model:gemini-flash-latest}") String primaryModel
     ) {
         return new SpringAiProvider(ChatClient.builder(primaryChatModel).build(), providerName + "-primary(" + primaryModel + ")");
     }
@@ -82,7 +82,7 @@ public class AiClientConfig {
     public AiProvider fallbackAiProvider(
             Client aiProviderClient,
             @Value("${ai.provider.name:default}") String providerName,
-            @Value("${ai.provider.model:gemini-3.5-flash-lite}") String primaryModel,
+            @Value("${ai.provider.model:gemini-flash-latest}") String primaryModel,
             @Value("${ai.provider.fallback-model:gemini-flash-lite-latest}") String fallbackModel
     ) {
         String resolvedFallback = resolveDistinctFallbackModel(primaryModel, fallbackModel);
@@ -116,7 +116,7 @@ public class AiClientConfig {
             return configuredFallback.trim();
         }
         return "gemini-flash-lite-latest".equalsIgnoreCase(primaryModel.trim())
-                ? "gemini-3.5-flash-lite"
+                ? "gemini-flash-latest"
                 : "gemini-flash-lite-latest";
     }
 }

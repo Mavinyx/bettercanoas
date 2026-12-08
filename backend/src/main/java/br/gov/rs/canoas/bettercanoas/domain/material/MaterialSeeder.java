@@ -43,6 +43,12 @@ public class MaterialSeeder implements CommandLineRunner {
                 material.setOrientacao(node.path("orientacao").asString());
             }
 
+            String urlImg = node.path("urlImg").asString("");
+            if (!urlImg.isEmpty() && !urlImg.equals(material.getUrlImagem())) {
+                material.setUrlImagem(urlImg);
+                alterado = true;
+            }
+
             for (JsonNode kwNode : node.path("keywords")) {
                 String kwNome = kwNode.asString("").trim();
                 if (kwNome.isEmpty()) {
