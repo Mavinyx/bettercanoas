@@ -410,12 +410,18 @@ export default function DenunciasPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span
                           className={`badge badge-sm font-semibold ${
-                            rep.valido
-                              ? "badge-success text-green-950"
-                              : "badge-error text-white"
+                            rep.status === "CLEANED"
+                              ? "badge-info text-sky-950"
+                              : rep.valido
+                                ? "badge-success text-green-950"
+                                : "badge-error text-white"
                           }`}
                         >
-                          {rep.valido ? "Validada" : "Rejeitada pela IA"}
+                          {rep.status === "CLEANED"
+                            ? "Limpo"
+                            : rep.valido
+                              ? "Validada"
+                              : "Rejeitada pela IA"}
                         </span>
 
                         {rep.valido && rep.dano > 0 && (

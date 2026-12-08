@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum Role {
     ADMIN("ROLE_ADMIN"),
+    INSPECTOR("ROLE_INSPECTOR"),
     PLAYER("ROLE_PLAYER");
 
     private final String authority;

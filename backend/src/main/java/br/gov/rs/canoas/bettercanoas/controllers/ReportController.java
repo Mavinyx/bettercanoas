@@ -82,6 +82,7 @@ public class ReportController {
                                 analysis.justificativa(),
                                 analysis.severidade(),
                                 false,
+                                status,
                                 analysis.categoria(),
                                 0,
                                 data.latitude(),
@@ -100,7 +101,7 @@ public class ReportController {
                     analysis.justificativa(), caminho, inimigo);
 
             return ResponseEntity.ok(new ReportResponseDTO(
-                    analysis.justificativa(), analysis.severidade(), true,
+                    analysis.justificativa(), analysis.severidade(), true, status,
                     analysis.categoria(), dano, data.latitude(), data.longitude(),
                     InimigoDTO.fromEntity(inimigo)));
         } finally {

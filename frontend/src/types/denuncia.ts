@@ -12,6 +12,8 @@ export type CategoriaLixo =
 
 export type StatusInimigo = "ATIVO" | "DERROTADO";
 
+export type StatusDenuncia = "VALIDATED" | "REJECTED_AI" | "CLEANED";
+
 export type FiltroBossMapa = "TODOS" | "ATIVOS" | "DERROTADOS";
 
 export interface InimigoDTO {
@@ -41,6 +43,7 @@ export interface ReportResponseDTO {
   justificativaIa: string;
   severidade: number;
   valido: boolean;
+  status?: StatusDenuncia;
   categoria: CategoriaLixo;
   dano: number;
   latitude: number;

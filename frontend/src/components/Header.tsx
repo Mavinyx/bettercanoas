@@ -79,6 +79,11 @@ export default function Header() {
   const displayName = user?.nome?.trim() || user?.login || "Usuário";
   const initials = getInitials(user?.nome, user?.login);
   const userXp = user?.xp ?? 0;
+  const isInspector = Boolean(
+    user?.papel?.some(
+      (role) => role === "ROLE_INSPECTOR" || role === "ROLE_ADMIN"
+    )
+  );
 
   return (
     <header ref={headerRef} id="cabeçalho" className="site-header">
@@ -115,6 +120,19 @@ export default function Header() {
               <LixeiraIcon cor="amarelo" />
               <span>Denúncia</span>
             </NavLink>
+
+            {isAuthenticated && isInspector && (
+              <NavLink
+                to="/inspetor"
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `site-nav__link ${isActive ? "site-nav__link--active" : ""}`
+                }
+              >
+                <LixeiraIcon cor="roxo" />
+                <span>Painel do Inspetor</span>
+              </NavLink>
+            )}
 
             {/* Área de conta dentro do dropdown apenas no mobile */}
             <div className="site-nav__mobile-account">
