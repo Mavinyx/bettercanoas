@@ -3,13 +3,13 @@ import type { BairroBossDTO, InimigoDTO } from "../types/denuncia";
 
 export const combatService = {
   async getBairros(): Promise<BairroBossDTO[]> {
-    return apiFetch<BairroBossDTO[]>("/api/v1/bairros", {
+    return apiFetch<BairroBossDTO[]>("/api/v1/reports/bairros", {
       method: "GET",
     });
   },
 
   async getBairroById(id: number): Promise<BairroBossDTO> {
-    return apiFetch<BairroBossDTO>(`/api/v1/bairros/${id}`, {
+    return apiFetch<BairroBossDTO>(`/api/v1/reports/bairros/${id}`, {
       method: "GET",
     });
   },

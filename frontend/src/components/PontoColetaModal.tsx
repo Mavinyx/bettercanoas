@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-import type { PontoColeta } from "../types/index.ts";
+import type { Bairro, Material, PontoColeta } from "../types/index.ts";
 import {
   getBairroNome,
   getMaterialTitulo,
@@ -8,11 +8,15 @@ import {
 
 interface PontoColetaModalProps {
   ponto: PontoColeta | null;
+  bairros?: Bairro[];
+  materiais?: Material[];
   onClose: () => void;
 }
 
 export default function PontoColetaModal({
   ponto,
+  bairros = [],
+  materiais = [],
   onClose,
 }: PontoColetaModalProps) {
   const titleId = useId();
@@ -120,12 +124,12 @@ export default function PontoColetaModal({
                 Bairros atendidos / próximos
               </h3>
               <div className="flex flex-wrap gap-1.5">
-                {ponto.bairrosProximos.map((bairroId) => (
+                {ponto.bairrosProximos.map((bairroSlug) => (
                   <span
-                    key={bairroId}
+                    key={bairroSlug}
                     className="badge badge-sm bg-[#ede7da] text-[#241d18] border border-[#e2dcce]"
                   >
-                    {getBairroNome(bairroId)}
+                    {getBairroNome(bairroSlug, bairros)}
                   </span>
                 ))}
               </div>
@@ -143,7 +147,7 @@ export default function PontoColetaModal({
                     key={materialId}
                     className="badge badge-sm bg-[#dfdec8] text-[#241d18] border border-[#c9c7ae] font-medium"
                   >
-                    {getMaterialTitulo(materialId)}
+                    {getMaterialTitulo(materialId, materiais)}
                   </span>
                 ))}
               </div>

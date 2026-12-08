@@ -6,17 +6,14 @@ info:
 http:
   method: GET
   url: "{{baseUrl}}/api/v1/bairros"
-  auth:
-    type: bearer
-    token: "{{token}}"
 
 runtime:
   scripts:
     - type: after-response
       code: |
         const body = res.getBody();
-        if (res.getStatus() === 200 && Array.isArray(body) && body.length > 0 && body[0].id != null) {
-          bru.setVar("bairroId", String(body[0].id));
+        if (res.getStatus() === 200 && Array.isArray(body) && body.length > 0 && body[0].slug != null) {
+          bru.setVar("bairroSlug", String(body[0].slug));
         }
 
     - type: tests
@@ -25,14 +22,18 @@ runtime:
           expect(res.getStatus()).to.equal(200);
         });
 
-        test("deve retornar lista de bairros", function () {
+        test("deve retornar lista pública de bairros com coleta", function () {
           const body = res.getBody();
           expect(body).to.be.an("array").and.not.be.empty;
           expect(body[0]).to.have.property("id");
+          expect(body[0]).to.have.property("slug");
           expect(body[0]).to.have.property("codigoIbge");
           expect(body[0]).to.have.property("nome");
           expect(body[0]).to.have.property("regiao");
-          expect(body[0]).to.have.property("inimigo");
+          expect(body[0]).to.have.property("diasSeletiva");
+          expect(body[0]).to.have.property("turnoSeletiva");
+          expect(body[0]).to.have.property("diasOrganica");
+          expect(body[0]).to.have.property("turnoOrganica");
         });
 
 settings:

@@ -9,7 +9,9 @@ import br.gov.rs.canoas.bettercanoas.domain.status.StatusDenuncia;
 import br.gov.rs.canoas.bettercanoas.domain.status.StatusInimigo;
 import br.gov.rs.canoas.bettercanoas.domain.user.UserRepository;
 import org.junit.jupiter.api.Test;
+import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.PrecisionModel;
 import org.mockito.ArgumentCaptor;
 
 import java.time.LocalDateTime;
@@ -26,16 +28,14 @@ class ReportServiceTest {
         UserRepository userRepository = mock(UserRepository.class);
 
         ReportService service = new ReportService(repository, inimigoRepository, userRepository);
-        Inimigo inimigo = new Inimigo();
-        inimigo.setHpAtual(200);
-        inimigo.setStatus(StatusInimigo.ATIVO);
+        Inimigo inimigo = new Inimigo("Inimigo Teste", 500, 200, StatusInimigo.ATIVO, null);
 
         service.salvarDenuncia(
                 LocalDateTime.now(),
                 "Rua Exemplo, 100",
                 null,
                 StatusDenuncia.VALIDATED,
-                new GeometryFactory().createPoint(),
+                new GeometryFactory(new PrecisionModel(), 4326).createPoint(new Coordinate(-51.1836, -29.9177)),
                 CategoriaLixo.ENTULHO,
                 3,
                 "Descarte irregular identificado",
@@ -81,5 +81,32 @@ class ReportServiceTest {
         assertEquals(StatusDenuncia.REJECTED_AI, captor.getValue().getStatus());
         assertNull(captor.getValue().getInimigo());
         assertNull(captor.getValue().getCaminhoImagem());
+    }
+
+    @Test
+    void deveLimitarHpAZeroEDerrotarInimigoQuandoDanoLetalForAplicado() {
+        DenunciaLixoRepository repository = mock(DenunciaLixoRepository.class);
+        InimigoRepository inimigoRepository = mock(InimigoRepository.class);
+        UserRepository userRepository = mock(UserRepository.class);
+
+        ReportService service = new ReportService(repository, inimigoRepository, userRepository);
+        Inimigo inimigo = new Inimigo("Inimigo Teste", 500, 50, StatusInimigo.ATIVO, null);
+
+        service.salvarDenuncia(
+                LocalDateTime.now(),
+                "Rua Exemplo, 100",
+                null,
+                StatusDenuncia.VALIDATED,
+                new GeometryFactory(new PrecisionModel(), 4326).createPoint(new Coordinate(-51.1836, -29.9177)),
+                CategoriaLixo.ENTULHO,
+                3,
+                "Descarte irregular identificado",
+                "imagem.jpg",
+                inimigo
+        );
+
+        assertEquals(0, inimigo.getHpAtual());
+        assertEquals(StatusInimigo.DERROTADO, inimigo.getStatus());
+        verify(inimigoRepository).save(inimigo);
     }
 }

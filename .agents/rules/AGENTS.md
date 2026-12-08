@@ -30,7 +30,7 @@ Plataforma web para guia de descarte/coleta seletiva em Canoas (RS) e sistema ga
 - `types/` e `css/` — Tipagens TypeScript e estilos (Tailwind + CSS modular por página/componente).
 
 ## Convenções & Regras Essenciais
-- **Banco de Dados:** Não altere os scripts em `database/init/` sem solicitação explícita; mantenha as entidades JPA alinhadas ao `01-schema.sql`.
+- **Banco de Dados:** Não altere os scripts em `database/init/` sem solicitação explícita; mantenha as entidades JPA alinhadas ao `01-schema.sql`. Se alterar (com permissão) mantenha o modelo relacional (`modeloBanco.erd`) atualizado e consistente com o `01-schema.sql`
 - **Geolocalização:** Use sempre SRID `4326` (WGS 84) em geometrias JTS (`Coordinate(longitude, latitude)`).
 - **IA:** Nunca acople `services/` ou `domain/` diretamente a um SDK de provedor; use sempre `AiProvider` / `AiProviderChain`.
 - **Segurança:** Apenas `/api/v1/auth/login`, `/api/v1/auth/register`, `/api/v1/auth/logout`, `/error` e os endpoints públicos de leitura (`GET`) consumidos pela página `Home` (como `/api/v1/pontos-coleta/**`, bairros e materiais) são públicos; demais rotas exigem `Bearer` token JWT.

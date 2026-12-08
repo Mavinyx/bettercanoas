@@ -73,9 +73,6 @@ export default function RegisterPage() {
     <main className="px-4 py-12">
       <div className="mx-auto max-w-md rounded-3xl border border-[#e2dcce] bg-[#faf8f3] p-7 sm:p-8 text-[#241d18]">
         <div className="mb-6 space-y-1.5">
-          <span className="inline-block rounded-full bg-[#dfdec8] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#241d18]">
-            BetterCanoas · Novo Perfil
-          </span>
           <h1 className="font-editorial text-3xl sm:text-4xl font-normal text-[#241d18]">
             Cadastro
           </h1>

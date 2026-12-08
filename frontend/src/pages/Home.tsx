@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BarraBusca from "../components/BarraBusca.tsx";
-import PontosColeta from "../data/pontos-coleta.json";
-import type { PontoColeta } from "../types/index.ts";
+import type { Bairro, Material, PontoColeta } from "../types/index.ts";
+import { bairroService } from "../services/bairroService.ts";
+import { usePersistedState } from "../hooks/usePersistedState.ts";
+import { materialService } from "../services/materialService.ts";
+import { pontoColetaService } from "../services/pontoColetaService.ts";
 import CardPontoColeta from "../components/CardPontoColeta.tsx";
 import PontoColetaModal from "../components/PontoColetaModal.tsx";
 import Map from "../components/Map.tsx";
@@ -37,26 +40,117 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-function Home() {
-  const pontosColeta: PontoColeta[] = PontosColeta.map((ponto) => ({
-    ...ponto,
-    horarioFuncionamento: ponto.horario,
-  }));
+interface HomeFiltersState {
+  bairro: string;
+  material: string;
+}
 
-  const [bairroSelecionado, setBairroSelecionado] = useState("");
-  const [materialSelecionado, setMaterialSelecionado] = useState("");
+const HOME_FILTERS_OPTIONS = {
+  version: 1,
+  defaultValue: { bairro: "", material: "" } as HomeFiltersState,
+  validate: (value: unknown): value is HomeFiltersState =>
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as HomeFiltersState).bairro === "string" &&
+    typeof (value as HomeFiltersState).material === "string",
+};
+
+function Home() {
+  const [pontosColeta, setPontosColeta] = useState<PontoColeta[]>([]);
+  const [carregandoPontos, setCarregandoPontos] = useState(true);
+  const [erroPontos, setErroPontos] = useState<string | null>(null);
+  const [bairros, setBairros] = useState<Bairro[]>([]);
+  const [materiais, setMateriais] = useState<Material[]>([]);
+  const [filters, setFilters] = usePersistedState<HomeFiltersState>(
+    "home-filters",
+    HOME_FILTERS_OPTIONS
+  );
+  const bairroSelecionado = filters.bairro;
+  const materialSelecionado = filters.material;
+  const setBairroSelecionado = (bairro: string) =>
+    setFilters((prev) => ({ ...prev, bairro }));
+  const setMaterialSelecionado = (material: string) =>
+    setFilters((prev) => ({ ...prev, material }));
   const [pontoSelecionado, setPontoSelecionado] = useState<PontoColeta | null>(
     null
   );
   const [faqAberto, setFaqAberto] = useState<number>(0);
 
-  const list = pontosColeta.filter(
-    (ponto) =>
-      (!bairroSelecionado ||
-        ponto.bairrosProximos.includes(bairroSelecionado)) &&
-      (!materialSelecionado ||
-        ponto.materiaisAceitos.includes(materialSelecionado))
-  );
+  useEffect(() => {
+    let cancelled = false;
+    bairroService
+      .getBairros()
+      .then((data) => {
+        if (!cancelled) {
+          setBairros(data);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setBairros([]);
+        }
+      });
+
+    materialService
+      .getMateriais()
+      .then((data) => {
+        if (!cancelled) {
+          setMateriais(data);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setMateriais([]);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  function handleSelectBairro(bairroSlug: string) {
+    setCarregandoPontos(true);
+    setBairroSelecionado(bairroSlug);
+  }
+
+  function handleSelectMaterial(materialSlug: string) {
+    setCarregandoPontos(true);
+    setMaterialSelecionado(materialSlug);
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+
+    pontoColetaService
+      .getPontosColeta({
+        bairro: bairroSelecionado,
+        material: materialSelecionado,
+      })
+      .then((data) => {
+        if (!cancelled) {
+          setPontosColeta(data);
+          setErroPontos(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setPontosColeta([]);
+          setErroPontos("Não foi possível carregar os pontos de coleta.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setCarregandoPontos(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [bairroSelecionado, materialSelecionado]);
+
+  const list = pontosColeta;
 
   return (
     <main className="home-editorial">
@@ -70,10 +164,6 @@ function Home() {
         />
 
         <div className="home-hero__content">
-          <span className="rounded-full bg-[#dfdec8] px-3.5 py-1 text-xs font-semibold text-[#241d18]">
-            Canoas · RS
-          </span>
-
           <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[0.98] tracking-tight text-[#241d18]">
             Better Canoas
           </h1>
@@ -122,14 +212,24 @@ function Home() {
                 Filtrar pontos
               </h3>
               <BarraBusca
+                bairros={bairros}
+                materiais={materiais}
                 bairroSelecionado={bairroSelecionado}
                 materialSelecionado={materialSelecionado}
-                onSelectBairro={setBairroSelecionado}
-                onSelectMaterial={setMaterialSelecionado}
+                onSelectBairro={handleSelectBairro}
+                onSelectMaterial={handleSelectMaterial}
               />
             </div>
 
-            {list.length === 0 ? (
+            {carregandoPontos ? (
+              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#6b6257]">
+                Carregando pontos de coleta...
+              </p>
+            ) : erroPontos ? (
+              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#8b261d]">
+                {erroPontos}
+              </p>
+            ) : list.length === 0 ? (
               <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#6b6257]">
                 Nenhum ponto encontrado para os filtros selecionados.
               </p>
@@ -147,7 +247,7 @@ function Home() {
             )}
           </div>
 
-          <Map pontosColeta={list} />
+          <Map pontosColeta={list} onSelectPonto={setPontoSelecionado} />
         </div>
       </section>
 
@@ -220,6 +320,8 @@ function Home() {
 
       <PontoColetaModal
         ponto={pontoSelecionado}
+        bairros={bairros}
+        materiais={materiais}
         onClose={() => setPontoSelecionado(null)}
       />
     </main>

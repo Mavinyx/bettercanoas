@@ -17,4 +17,4 @@ COPY --from=build /workspace/target/*.jar app.jar
 USER spring
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-Xmx380m", "-XX:MaxMetaspaceSize=160m", "-Dserver.port=${PORT}", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Xmx380m", "-XX:MaxMetaspaceSize=160m", "-jar", "app.jar"]
