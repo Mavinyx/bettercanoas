@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import BarraBusca from "../components/BarraBusca.tsx";
-import type { Bairro, PontoColeta } from "../types/index.ts";
+import type { Bairro, Material, PontoColeta } from "../types/index.ts";
 import { bairroService } from "../services/bairroService.ts";
+import { materialService } from "../services/materialService.ts";
 import { pontoColetaService } from "../services/pontoColetaService.ts";
 import CardPontoColeta from "../components/CardPontoColeta.tsx";
 import PontoColetaModal from "../components/PontoColetaModal.tsx";
@@ -43,6 +44,7 @@ function Home() {
   const [carregandoPontos, setCarregandoPontos] = useState(true);
   const [erroPontos, setErroPontos] = useState<string | null>(null);
   const [bairros, setBairros] = useState<Bairro[]>([]);
+  const [materiais, setMateriais] = useState<Material[]>([]);
   const [bairroSelecionado, setBairroSelecionado] = useState("");
   const [materialSelecionado, setMaterialSelecionado] = useState("");
   const [pontoSelecionado, setPontoSelecionado] = useState<PontoColeta | null>(
@@ -64,6 +66,20 @@ function Home() {
           setBairros([]);
         }
       });
+
+    materialService
+      .getMateriais()
+      .then((data) => {
+        if (!cancelled) {
+          setMateriais(data);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setMateriais([]);
+        }
+      });
+
     return () => {
       cancelled = true;
     };
@@ -177,6 +193,7 @@ function Home() {
               </h3>
               <BarraBusca
                 bairros={bairros}
+                materiais={materiais}
                 bairroSelecionado={bairroSelecionado}
                 materialSelecionado={materialSelecionado}
                 onSelectBairro={handleSelectBairro}
@@ -284,6 +301,7 @@ function Home() {
       <PontoColetaModal
         ponto={pontoSelecionado}
         bairros={bairros}
+        materiais={materiais}
         onClose={() => setPontoSelecionado(null)}
       />
     </main>

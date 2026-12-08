@@ -46,6 +46,11 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.NOT_FOUND, "Ponto de coleta não encontrado", ex.getMessage());
     }
 
+    @ExceptionHandler(MaterialNotFoundException.class)
+    public ResponseEntity<ApiErrorDTO> handleMaterialNotFound(MaterialNotFoundException ex) {
+        return buildError(HttpStatus.NOT_FOUND, "Material não encontrado", ex.getMessage());
+    }
+
     @ExceptionHandler(CoordenadaForaDeCanoasException.class)
     public ResponseEntity<ApiErrorDTO> handleCoordenadaForaDeCanoas(CoordenadaForaDeCanoasException ex) {
         return buildError(HttpStatus.UNPROCESSABLE_CONTENT, "Coordenada fora de Canoas", ex.getMessage());
