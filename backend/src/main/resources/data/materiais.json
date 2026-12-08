@@ -173,7 +173,7 @@
     "corLixeira": "Laranja",
     "corHex": "#FF9800",
     "orientacao": "Aparelhos eletroeletrônicos sem uso (sem pilhas ou baterias soltas) devem ser entregues em Ecopontos ou PEVs.",
-    "urlImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Residuo_electronico_tarjeta_madre_colombia.jpg/960px-Residuo_electronico_tarjeta_madre_colombia.jpg"
+    "urlImg": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=640"
   },
   {
     "id": "pilhas-baterias",
@@ -338,7 +338,7 @@
     "corLixeira": "Marrom",
     "corHex": "#5D4037",
     "orientacao": "Proibido em Ecopontos. Solicite o recolhimento especial diretamente com a Secretaria de Meio Ambiente / Prefeitura.",
-    "urlImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Golden_Retriever_--_2022_--_5945.jpg/960px-D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Golden_Retriever_--_2022_--_5945.jpg"
+    "urlImg": "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=640"
   },
   {
     "id": "radioativo",
@@ -354,7 +354,7 @@
     "corLixeira": "Roxo",
     "corHex": "#9C27B0",
     "orientacao": "Proibido em Ecopontos. Sujeito a controle e descarte sob rígidas normas da CNEN.",
-    "urlImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Radiation_Warning_Symbol_%2844021370102%29.jpg/960px-Radiation_Warning_Symbol_%2844021370102%29.jpg"
+    "urlImg": "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=640"
   },
   {
     "id": "espacial",
@@ -370,6 +370,6 @@
     "corLixeira": "Cinza",
     "corHex": "#607D8B",
     "orientacao": "Resíduos sob controle de agências espaciais e acordos internacionais.",
-    "urlImg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Space_sustainability_urgency_in_earth_orbits_black.png/960px-Space_sustainability_urgency_in_earth_orbits_black.png"
+    "urlImg": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=640"
   }
 ]
