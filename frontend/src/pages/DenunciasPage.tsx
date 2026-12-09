@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import BossesMap from "../components/BossesMap";
 import CombatResultCard from "../components/CombatResultCard";
+import DenunciaTutorialModal from "../components/DenunciaTutorialModal";
+import ModalDialog from "../components/ModalDialog";
 import ReportForm from "../components/ReportForm";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../services/api";
@@ -21,9 +23,31 @@ import {
 
 type AbaDenuncia = "nova" | "historico";
 
+const TUTORIAL_STORAGE_KEY = "bettercanoas-denuncia-tutorial-v1";
+
+function shouldOpenTutorialInitially(): boolean {
+  try {
+    return window.localStorage.getItem(TUTORIAL_STORAGE_KEY) !== "seen";
+  } catch {
+    return true;
+  }
+}
+
 export default function DenunciasPage() {
   const { refreshUser } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [tutorialOpen, setTutorialOpen] = useState<boolean>(
+    shouldOpenTutorialInitially
+  );
+
+  function handleCloseTutorial() {
+    setTutorialOpen(false);
+    try {
+      window.localStorage.setItem(TUTORIAL_STORAGE_KEY, "seen");
+    } catch {
+      // Ignora erro caso localStorage esteja bloqueado
+    }
+  }
 
   const abaAtiva: AbaDenuncia =
     searchParams.get("aba") === "historico" ? "historico" : "nova";
@@ -296,62 +320,64 @@ export default function DenunciasPage() {
       {/* Grid Principal: Abas + Formulário / Histórico à esquerda + Mapa de Bosses à direita */}
       <div className="denuncias-grid">
         <div className="denuncias-left-col">
-          <div
-            role="tablist"
-            className="inline-flex rounded-full border border-[#e2dcce] bg-[#ede7da] p-1 w-fit"
-          >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              role="tablist"
+              className="inline-flex rounded-full border border-[#e2dcce] bg-[#ede7da] p-1 w-fit"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={abaAtiva === "nova"}
+                onClick={() => switchAba("nova")}
+                className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  abaAtiva === "nova"
+                    ? "bg-[#5e642c] text-[#faf8f3]"
+                    : "text-[#241d18] hover:bg-[#e2dcce]/60"
+                }`}
+              >
+                <i className="fa-solid fa-camera" aria-hidden="true"></i>
+                Nova Denúncia
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={abaAtiva === "historico"}
+                onClick={() => switchAba("historico")}
+                className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  abaAtiva === "historico"
+                    ? "bg-[#5e642c] text-[#faf8f3]"
+                    : "text-[#241d18] hover:bg-[#e2dcce]/60"
+                }`}
+              >
+                <i className="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                Minhas Denúncias
+              </button>
+            </div>
+
             <button
               type="button"
-              role="tab"
-              aria-selected={abaAtiva === "nova"}
-              onClick={() => switchAba("nova")}
-              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                abaAtiva === "nova"
-                  ? "bg-[#5e642c] text-[#faf8f3]"
-                  : "text-[#241d18] hover:bg-[#e2dcce]/60"
-              }`}
+              onClick={() => setTutorialOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#d5cebe] bg-[#faf8f3] px-3.5 py-1.5 text-xs font-semibold text-[#241d18] transition-colors hover:bg-[#ede7da] cursor-pointer"
             >
-              <i className="fa-solid fa-camera" aria-hidden="true"></i>
-              Nova Denúncia
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={abaAtiva === "historico"}
-              onClick={() => switchAba("historico")}
-              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                abaAtiva === "historico"
-                  ? "bg-[#5e642c] text-[#faf8f3]"
-                  : "text-[#241d18] hover:bg-[#e2dcce]/60"
-              }`}
-            >
-              <i className="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
-              Minhas Denúncias
+              <i className="fa-solid fa-circle-question text-[#5e642c]" aria-hidden="true"></i>
+              <span>Como funciona?</span>
             </button>
           </div>
 
           {abaAtiva === "nova" ? (
-            <>
-              {lastCombatResult && (
-                <CombatResultCard
-                  result={lastCombatResult}
-                  onDismiss={() => setLastCombatResult(null)}
-                />
-              )}
-
-              <ReportForm
-                endereco={endereco}
-                onChangeEndereco={setEndereco}
-                coordinates={coordinates}
-                onSelectLocation={(lat, lng, opts) => {
-                  void handleSelectLocation(lat, lng, opts);
-                }}
-                detectedBairroNome={detectedBairroNome}
-                targetBoss={targetBoss}
-                isReverseGeocoding={isReverseGeocoding}
-                onReportSuccess={handleReportSuccess}
-              />
-            </>
+            <ReportForm
+              endereco={endereco}
+              onChangeEndereco={setEndereco}
+              coordinates={coordinates}
+              onSelectLocation={(lat, lng, opts) => {
+                void handleSelectLocation(lat, lng, opts);
+              }}
+              detectedBairroNome={detectedBairroNome}
+              targetBoss={targetBoss}
+              isReverseGeocoding={isReverseGeocoding}
+              onReportSuccess={handleReportSuccess}
+            />
           ) : (
             <section className="ui-panel rounded-3xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
@@ -453,16 +479,13 @@ export default function DenunciasPage() {
                         </p>
                       )}
 
-                      <div className="flex items-center justify-between pt-1">
-                        <span className="text-[11px] text-gray-500">
-                          {rep.latitude.toFixed(4)}, {rep.longitude.toFixed(4)}
-                        </span>
+                      <div className="flex items-center justify-end pt-1">
                         <button
                           type="button"
                           onClick={() => handleFocusReportOnMap(rep)}
                           className="btn btn-xs btn-ghost text-custom-primary"
                         >
-                          <i className="fa-solid fa-location-dot"></i>
+                          <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
                           Ver no mapa
                         </button>
                       </div>
@@ -493,6 +516,24 @@ export default function DenunciasPage() {
           />
         </div>
       </div>
+      <DenunciaTutorialModal
+        open={tutorialOpen}
+        onClose={handleCloseTutorial}
+      />
+
+      <ModalDialog
+        open={Boolean(lastCombatResult)}
+        onClose={() => setLastCombatResult(null)}
+        ariaLabel="Resultado da denúncia validada"
+        maxWidthClass="max-w-lg"
+      >
+        {lastCombatResult && (
+          <CombatResultCard
+            result={lastCombatResult}
+            onDismiss={() => setLastCombatResult(null)}
+          />
+        )}
+      </ModalDialog>
     </main>
   );
 }

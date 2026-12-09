@@ -21,7 +21,7 @@ export default function CombatResultCard({
       : 0;
 
   return (
-    <div className="rounded-3xl border border-[#5e642c] bg-[#faf8f3] p-5 space-y-4">
+    <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-full bg-[#5e642c] text-[#faf8f3] flex items-center justify-center text-xl shrink-0">

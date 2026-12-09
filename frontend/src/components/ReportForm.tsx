@@ -6,6 +6,7 @@ import {
   type DragEvent,
   type FormEvent,
 } from "react";
+import ModalDialog from "./ModalDialog";
 import { ApiError } from "../services/api";
 import {
   getBrowserCoordinates,
@@ -283,33 +284,97 @@ export default function ReportForm({
         </p>
       </div>
 
-      {formError && (
-        <div role="alert" className="alert alert-warning text-sm py-3">
-          <i className="fa-solid fa-triangle-exclamation"></i>
-          <span>{formError}</span>
-        </div>
-      )}
-
-      {aiRejection && (
-        <div
-          role="alert"
-          className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-950 space-y-1.5"
-        >
-          <div className="font-bold flex items-center gap-2 text-red-800">
-            <i className="fa-solid fa-robot"></i>
-            Denúncia não validada pela IA
+      {/* Popup de Erro na Denúncia ou Rejeição pela IA */}
+      <ModalDialog
+        open={Boolean(formError || aiRejection)}
+        onClose={() => {
+          setFormError(null);
+          setAiRejection(null);
+        }}
+        ariaLabel={
+          aiRejection ? "Denúncia não validada pela IA" : "Erro na denúncia"
+        }
+        maxWidthClass="max-w-md"
+      >
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                  aiRejection
+                    ? "bg-red-100 text-red-700"
+                    : "bg-amber-100 text-amber-800"
+                }`}
+              >
+                <i
+                  className={`text-lg fa-solid ${
+                    aiRejection ? "fa-robot" : "fa-triangle-exclamation"
+                  }`}
+                  aria-hidden="true"
+                />
+              </span>
+              <h2
+                className={`font-editorial text-xl font-normal ${
+                  aiRejection ? "text-red-900" : "text-[#241d18]"
+                }`}
+              >
+                {aiRejection
+                  ? "Denúncia não validada pela IA"
+                  : "Atenção na denúncia"}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setFormError(null);
+                setAiRejection(null);
+              }}
+              className="btn btn-ghost btn-xs btn-circle"
+              aria-label="Fechar aviso"
+            >
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
           </div>
-          <p>{aiRejection.justificativaIa}</p>
-          {aiRejection.categoria && (
-            <p className="text-xs text-red-700">
-              Classificação detectada:{" "}
-              <strong>
-                {CATEGORIA_LABELS[aiRejection.categoria] ?? aiRejection.categoria}
-              </strong>
+
+          {aiRejection ? (
+            <div role="alert" className="space-y-2.5 text-sm text-red-950">
+              <p className="rounded-2xl border border-red-200 bg-red-50 p-3.5 leading-relaxed">
+                {aiRejection.justificativaIa}
+              </p>
+              {aiRejection.categoria && (
+                <p className="text-xs text-red-800">
+                  Classificação detectada:{" "}
+                  <strong>
+                    {CATEGORIA_LABELS[aiRejection.categoria] ??
+                      aiRejection.categoria}
+                  </strong>
+                </p>
+              )}
+            </div>
+          ) : (
+            <p role="alert" className="text-sm text-[#4a4238] leading-relaxed">
+              {formError}
             </p>
           )}
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                setFormError(null);
+                setAiRejection(null);
+              }}
+              className={`btn btn-sm rounded-full border-none px-5 text-white ${
+                aiRejection
+                  ? "bg-red-700 hover:bg-red-800"
+                  : "bg-[#5e642c] hover:bg-[#4c5123]"
+              }`}
+            >
+              {aiRejection ? "Tentar com outra foto" : "Entendi"}
+            </button>
+          </div>
         </div>
-      )}
+      </ModalDialog>
 
       {/* 1. Upload de Imagem */}
       <div className="space-y-2">
@@ -517,10 +582,9 @@ export default function ReportForm({
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-medium text-gray-600">
-                <i className="fa-solid fa-map-pin mr-1 text-custom-primary"></i>
-                Coordenadas: {coordinates.latitude.toFixed(5)},{" "}
-                {coordinates.longitude.toFixed(5)}
+              <span className="font-medium text-gray-700">
+                <i className="fa-solid fa-map-pin mr-1 text-custom-primary" aria-hidden="true"></i>
+                Local selecionado no mapa
               </span>
 
               {detectedBairroNome && (

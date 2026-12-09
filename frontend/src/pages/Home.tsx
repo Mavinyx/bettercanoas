@@ -29,9 +29,9 @@ const FAQ_ITEMS: FaqItem[] = [
       "Resíduos hospitalares, medicamentos vencidos, gesso, amianto, tintas, solventes, pilhas/baterias soltas, lâmpadas e animais mortos exigem logística reversa ou recolhimento especializado.",
   },
   {
-    pergunta: "Como funciona a coleta seletiva e orgânica no meu bairro?",
+    pergunta: "Como funciona a coleta seletiva e quem recolhe no meu bairro?",
     resposta:
-      "Cada bairro possui dias e turnos específicos (diurno ou noturno) para o caminhão da coleta seletiva e orgânica. Você pode consultar a tabela completa na página Coleta.",
+      "A coleta seletiva porta a porta é feita pelas 8 cooperativas parceiras de Canoas (Cooarlas, Coopcamate, Coopermag, Renascer, Mãos Dadas, Mato Grande Canoense, Coopersol e Coopertec). Enxágue embalagens com água de reúso, mantenha papéis secos sem amassar, embale vidros quebrados em garrafa PET ou Tetra Pak e entregue em sacos plásticos nos dias do caminhão identificado do seu bairro.",
   },
   {
     pergunta: "Como denunciar um ponto de descarte irregular?",
@@ -164,27 +164,32 @@ function Home() {
         />
 
         <div className="home-hero__content">
-          <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[0.98] tracking-tight text-[#241d18]">
+          <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl font-medium leading-[0.98] tracking-tight text-[#241d18]">
             Better Canoas
           </h1>
 
-          <p className="font-editorial leading-[0.98] text-base sm:text-lg text-[#241d18] leading-relaxed max-w-lg">
-            Guia de descarte consciente, coleta seletiva e ecopontos para manter os bairros de Canoas mais limpos.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#encontre-local"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#5e642c] px-6 py-3 text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[#4c5123]"
-            >
-              <span>Encontrar Ecoponto</span>
-              <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
-            </a>
+          <div className="flex flex-col items-start gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#encontre-local"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#5e642c] px-6 py-3 text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[#4c5123]"
+              >
+                <span>Encontrar Ecoponto</span>
+                <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+              </a>
+              <Link
+                to="/guias"
+                className="inline-flex items-center gap-2 rounded-full border border-[#d5cebe] bg-[#faf8f3] px-5 py-3 text-sm font-semibold text-[#241d18] transition-colors hover:bg-[#ede7da]"
+              >
+                Explorar Guias
+              </Link>
+            </div>
             <Link
-              to="/guias"
-              className="inline-flex items-center gap-2 rounded-full border border-[#d5cebe] bg-[#faf8f3] px-5 py-3 text-sm font-semibold text-[#241d18] transition-colors hover:bg-[#ede7da]"
+              to="/denuncia"
+              className="inline-flex items-center gap-2 rounded-full border border-[#241d18] bg-[#241d18] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[#3a3029]"
             >
-              Explorar Guias
+              <i className="fa-solid fa-bullhorn text-xs" aria-hidden="true" />
+              <span>Fazer Denúncia</span>
             </Link>
           </div>
         </div>

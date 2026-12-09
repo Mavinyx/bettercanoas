@@ -1,10 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import PasswordInput, { AUTH_INPUT_CLASS } from "../components/PasswordInput";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../services/api";
-
-const INPUT_CLASS =
-  "input input-bordered w-full rounded-xl border-[#d5cebe] bg-[#f5f1e8] text-[#241d18] placeholder:text-[#6b6257] transition-colors focus:border-[#5e642c] focus:bg-[#faf8f3] focus:outline-none";
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -119,9 +117,11 @@ export default function RegisterPage() {
             <input
               id="reg-nome"
               type="text"
-              className={INPUT_CLASS}
+              className={AUTH_INPUT_CLASS}
               value={nome}
               onChange={(e) => setNome(e.target.value)}
+              placeholder="Digite seu nome completo"
+              autoComplete="name"
               disabled={isSubmitting}
             />
           </div>
@@ -136,9 +136,11 @@ export default function RegisterPage() {
             <input
               id="reg-login"
               type="text"
-              className={INPUT_CLASS}
+              className={AUTH_INPUT_CLASS}
               value={login}
               onChange={(e) => setLogin(e.target.value)}
+              placeholder="Escolha um nome de usuário"
+              autoComplete="username"
               disabled={isSubmitting}
             />
           </div>
@@ -150,12 +152,12 @@ export default function RegisterPage() {
             >
               Senha
             </label>
-            <input
+            <PasswordInput
               id="reg-password"
-              type="password"
-              className={INPUT_CLASS}
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={setPassword}
+              placeholder="Crie uma senha"
+              autoComplete="new-password"
               disabled={isSubmitting}
             />
           </div>
@@ -167,12 +169,12 @@ export default function RegisterPage() {
             >
               Confirmar senha
             </label>
-            <input
+            <PasswordInput
               id="reg-confirm"
-              type="password"
-              className={INPUT_CLASS}
               value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              onChange={setConfirmPassword}
+              placeholder="Digite a senha novamente"
+              autoComplete="new-password"
               disabled={isSubmitting}
             />
           </div>
