@@ -8,6 +8,7 @@ public record ReportResponseDTO (
     String justificativaIa,
     Integer severidade,
     Boolean valido,
+    StatusDenuncia status,
     CategoriaLixo categoria,
     Integer dano,
     Double latitude, // y
@@ -15,10 +16,13 @@ public record ReportResponseDTO (
     InimigoDTO inimigo
 ) {
     public static ReportResponseDTO fromEntity(DenunciaLixo denunciaLixo){
+        StatusDenuncia status = denunciaLixo.getStatus();
+        boolean valido = status == StatusDenuncia.VALIDATED || status == StatusDenuncia.CLEANED;
         return new ReportResponseDTO(
                 denunciaLixo.getJustificativaIa(),
                 denunciaLixo.getSeveridade(),
-                denunciaLixo.getStatus() == StatusDenuncia.VALIDATED,
+                valido,
+                status,
                 denunciaLixo.getCategoria(),
                 denunciaLixo.getDano(),
                 denunciaLixo.getCoordenadas().getY(),

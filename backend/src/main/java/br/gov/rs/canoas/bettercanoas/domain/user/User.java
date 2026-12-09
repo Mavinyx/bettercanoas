@@ -62,6 +62,10 @@ public class User implements UserDetails {
             }
         }
         if (authorities.contains(Role.ADMIN.getAuthority())) {
+            authorities.add(Role.INSPECTOR.getAuthority());
+            authorities.add(Role.PLAYER.getAuthority());
+        }
+        if (authorities.contains(Role.INSPECTOR.getAuthority())) {
             authorities.add(Role.PLAYER.getAuthority());
         }
         if (authorities.isEmpty()) {

@@ -130,13 +130,15 @@ class ReferenceDataSeedersTest {
         Set<String> authorities = admin.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.toSet());
-        assertEquals(Set.of("ROLE_ADMIN", "ROLE_PLAYER"), authorities);
+        assertEquals(Set.of("ROLE_ADMIN", "ROLE_INSPECTOR", "ROLE_PLAYER"), authorities);
 
         StatusDenunciaConverter converter = new StatusDenunciaConverter();
         assertEquals(1, converter.convertToDatabaseColumn(StatusDenuncia.VALIDATED));
         assertEquals(2, converter.convertToDatabaseColumn(StatusDenuncia.REJECTED_AI));
+        assertEquals(3, converter.convertToDatabaseColumn(StatusDenuncia.CLEANED));
         assertEquals(StatusDenuncia.VALIDATED, converter.convertToEntityAttribute(1));
         assertEquals(StatusDenuncia.REJECTED_AI, converter.convertToEntityAttribute(2));
+        assertEquals(StatusDenuncia.CLEANED, converter.convertToEntityAttribute(3));
     }
 
     private long countRows(String table) {

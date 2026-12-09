@@ -5,6 +5,7 @@ import ColetaDomiciliar from "./pages/ColetaDomiciliar";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import DenunciasPage from "./pages/DenunciasPage";
+import InspectorPage from "./pages/InspectorPage";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { AuthProvider } from "./context/AuthContext";
@@ -41,6 +42,16 @@ function AppContent() {
           <Route
             path="/denuncias/historico"
             element={<Navigate to="/denuncia?aba=historico" replace />}
+          />
+
+          {/* Painel do Inspetor */}
+          <Route
+            path="/inspetor"
+            element={
+              <ProtectedRoute allowedRoles={["ROLE_INSPECTOR", "ROLE_ADMIN"]}>
+                <InspectorPage />
+              </ProtectedRoute>
+            }
           />
         </Routes>
       </div>

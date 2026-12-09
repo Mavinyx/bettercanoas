@@ -7,7 +7,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum StatusDenuncia {
     VALIDATED(1),
-    REJECTED_AI(2);
+    REJECTED_AI(2),
+    CLEANED(3);
 
     private final Integer id;
 
