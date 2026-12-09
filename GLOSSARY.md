@@ -46,6 +46,10 @@ _Avoid_: Boss (como termo canônico de domínio no backend)
 Usuário autorizado a consultar **Denúncias** no mapa de fiscalização, inspecionar seus detalhes e marcar focos validados como **Limpa**.
 _Avoid_: Fiscal
 
+**Administrador**:
+Usuário autorizado a consultar a visão geral de métricas da plataforma e gerenciar papéis de acesso, promovendo ou rebaixando **Inspetores**.
+_Avoid_: Superusuário, moderador
+
 **Limpa**:
 Estado de uma **Denúncia** previamente validada cuja remoção do foco de lixo em campo foi confirmada por um **Inspetor**, preservando o histórico e o dano já aplicado ao **Inimigo**.
 _Avoid_: Resolvida

@@ -84,6 +84,9 @@ export default function Header() {
       (role) => role === "ROLE_INSPECTOR" || role === "ROLE_ADMIN"
     )
   );
+  const isAdmin = Boolean(
+    user?.papel?.some((role) => role === "ROLE_ADMIN")
+  );
 
   return (
     <header ref={headerRef} id="cabeçalho" className="site-header">
@@ -131,6 +134,19 @@ export default function Header() {
               >
                 <LixeiraIcon cor="roxo" />
                 <span>Inspetor</span>
+              </NavLink>
+            )}
+
+            {isAuthenticated && isAdmin && (
+              <NavLink
+                to="/admin"
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `site-nav__link ${isActive ? "site-nav__link--active" : ""}`
+                }
+              >
+                <LixeiraIcon cor="cinza" />
+                <span>Admin</span>
               </NavLink>
             )}
 

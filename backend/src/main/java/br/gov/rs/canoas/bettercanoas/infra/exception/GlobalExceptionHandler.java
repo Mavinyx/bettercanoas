@@ -56,6 +56,11 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.NOT_FOUND, "Denúncia não encontrada", ex.getMessage());
     }
 
+    @ExceptionHandler(UsuarioNotFoundException.class)
+    public ResponseEntity<ApiErrorDTO> handleUsuarioNotFound(UsuarioNotFoundException ex) {
+        return buildError(HttpStatus.NOT_FOUND, "Usuário não encontrado", ex.getMessage());
+    }
+
     @ExceptionHandler(CoordenadaForaDeCanoasException.class)
     public ResponseEntity<ApiErrorDTO> handleCoordenadaForaDeCanoas(CoordenadaForaDeCanoasException ex) {
         return buildError(HttpStatus.UNPROCESSABLE_CONTENT, "Coordenada fora de Canoas", ex.getMessage());

@@ -1,13 +1,19 @@
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import NotFoundPage from "../pages/NotFoundPage";
 
 interface ProtectedRouteProps {
   children: ReactNode;
   allowedRoles?: string[];
+  notFoundOnUnauthorized?: boolean;
 }
 
-export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) {
+export function ProtectedRoute({
+  children,
+  allowedRoles,
+  notFoundOnUnauthorized = false,
+}: ProtectedRouteProps) {
   const { isAuthenticated, isLoading, user } = useAuth();
   const location = useLocation();
 
@@ -22,6 +28,9 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
   }
 
   if (!isAuthenticated) {
+    if (notFoundOnUnauthorized) {
+      return <NotFoundPage />;
+    }
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
@@ -29,6 +38,9 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
     const userRoles = user?.papel ?? [];
     const hasAccess = allowedRoles.some((role) => userRoles.includes(role));
     if (!hasAccess) {
+      if (notFoundOnUnauthorized) {
+        return <NotFoundPage />;
+      }
       return <Navigate to="/" replace />;
     }
   }
