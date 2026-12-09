@@ -1,14 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import PasswordInput, { AUTH_INPUT_CLASS } from "../components/PasswordInput";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../services/api";
 
 interface LocationState {
   from?: { pathname?: string };
 }
-
-const INPUT_CLASS =
-  "input input-bordered w-full rounded-xl border-[#d5cebe] bg-[#f5f1e8] text-[#241d18] placeholder:text-[#6b6257] transition-colors focus:border-[#5e642c] focus:bg-[#faf8f3] focus:outline-none";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -110,9 +108,11 @@ export default function LoginPage() {
             <input
               id="login-input"
               type="text"
-              className={INPUT_CLASS}
+              className={AUTH_INPUT_CLASS}
               value={loginInput}
               onChange={(e) => setLoginInput(e.target.value)}
+              placeholder="Digite seu login"
+              autoComplete="username"
               disabled={isSubmitting}
             />
           </div>
@@ -124,12 +124,12 @@ export default function LoginPage() {
             >
               Senha
             </label>
-            <input
+            <PasswordInput
               id="login-password"
-              type="password"
-              className={INPUT_CLASS}
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={setPassword}
+              placeholder="Digite sua senha"
+              autoComplete="current-password"
               disabled={isSubmitting}
             />
           </div>

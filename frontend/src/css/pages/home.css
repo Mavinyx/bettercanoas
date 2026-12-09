@@ -30,13 +30,28 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
-    opacity: 0.35;
+    opacity: 0.38;
+    pointer-events: none;
+}
+
+.home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        95deg,
+        rgba(250, 248, 243, 0.84) 0%,
+        rgba(237, 231, 218, 0.62) 42%,
+        rgba(223, 222, 200, 0.2) 74%,
+        rgba(250, 248, 243, 0) 100%
+    );
     pointer-events: none;
 }
 
 .home-hero__content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     max-width: 40rem;
     display: flex;
     flex-direction: column;
@@ -72,5 +87,14 @@
 @media (max-width: 640px) {
     .home-hero {
         min-height: 300px;
+    }
+
+    .home-hero::after {
+        background: linear-gradient(
+            180deg,
+            rgba(250, 248, 243, 0.86) 0%,
+            rgba(237, 231, 218, 0.68) 65%,
+            rgba(223, 222, 200, 0.32) 100%
+        );
     }
 }

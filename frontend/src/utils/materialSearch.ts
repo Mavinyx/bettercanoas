@@ -1,7 +1,7 @@
 import Fuse, { type IFuseOptions } from "fuse.js";
-import type { Material } from "../types";
+import type { Bairro, Material } from "../types";
 
-function normalizeText(value: string): string {
+export function normalizeText(value: string): string {
   return value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -59,6 +59,44 @@ export function searchSimilarMaterials(
   }
 
   const fuse = getFuseInstance(materiais);
+  return fuse
+    .search(normalizedQuery, { limit })
+    .map((result) => result.item);
+}
+
+const BAIRRO_FUSE_OPTIONS: IFuseOptions<Bairro> = {
+  includeScore: true,
+  ignoreLocation: true,
+  threshold: 0.35,
+  minMatchCharLength: 1,
+  getFn: (obj, path) => {
+    const raw = Fuse.config.getFn(obj, path);
+    return typeof raw === "string" ? normalizeText(raw) : raw;
+  },
+  keys: [
+    { name: "nome", weight: 0.8 },
+    { name: "regiao.nome", weight: 0.2 },
+  ],
+};
+
+const bairroFuseCache = new WeakMap<Bairro[], Fuse<Bairro>>();
+
+export function searchBairros(
+  bairros: Bairro[],
+  query: string,
+  limit = bairros.length
+): Bairro[] {
+  const normalizedQuery = normalizeText(query);
+  if (!normalizedQuery) {
+    return bairros;
+  }
+
+  let fuse = bairroFuseCache.get(bairros);
+  if (!fuse) {
+    fuse = new Fuse(bairros, BAIRRO_FUSE_OPTIONS);
+    bairroFuseCache.set(bairros, fuse);
+  }
+
   return fuse
     .search(normalizedQuery, { limit })
     .map((result) => result.item);

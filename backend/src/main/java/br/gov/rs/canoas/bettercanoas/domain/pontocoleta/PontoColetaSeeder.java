@@ -18,7 +18,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.JsonNode;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 @Component
 @Order(4)
@@ -39,9 +41,11 @@ public class PontoColetaSeeder implements CommandLineRunner {
 
         GeometryFactory geometryFactory = new GeometryFactory(new PrecisionModel(), 4326);
         JsonNode pontosJson = SeederUtils.readJsonTree("data/pontos-coleta.json");
+        Set<String> slugsNoJson = new HashSet<>();
 
         for (JsonNode node : pontosJson) {
             String slug = node.path("id").asString();
+            slugsNoJson.add(slug);
             PontoColeta ponto = pontosPorSlug.get(slug);
             boolean novo = ponto == null;
             boolean alterado = novo;
@@ -99,6 +103,17 @@ public class PontoColetaSeeder implements CommandLineRunner {
             if (alterado) {
                 PontoColeta salvo = pontoColetaRepository.save(ponto);
                 pontosPorSlug.put(slug, salvo);
+            }
+        }
+
+        for (PontoColeta existente : pontosPorSlug.values()) {
+            if (!slugsNoJson.contains(existente.getSlug())) {
+                Contato contato = existente.getContato();
+                pontoColetaRepository.delete(existente);
+                pontoColetaRepository.flush();
+                if (contato != null) {
+                    contatoRepository.delete(contato);
+                }
             }
         }
     }

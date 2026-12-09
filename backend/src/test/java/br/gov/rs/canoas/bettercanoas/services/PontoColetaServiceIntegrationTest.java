@@ -21,15 +21,15 @@ class PontoColetaServiceIntegrationTest {
         List<PontoColetaDTO> semFiltros = pontoColetaService.findAll(null, null);
         List<PontoColetaDTO> filtrosEmBranco = pontoColetaService.findAll("   ", "");
 
-        assertEquals(7, semFiltros.size());
-        assertEquals(7, filtrosEmBranco.size());
+        assertEquals(17, semFiltros.size());
+        assertEquals(17, filtrosEmBranco.size());
     }
 
     @Test
     void shouldFilterByBairroAndMaterialWithAndSemantics() {
         List<PontoColetaDTO> porBairro = pontoColetaService.findAll("mathias-velho", null);
         assertFalse(porBairro.isEmpty());
-        assertTrue(porBairro.size() < 7);
+        assertTrue(porBairro.size() < 17);
         assertTrue(porBairro.stream().allMatch(p ->
                 "mathias-velho".equals(p.bairro().slug()) || p.bairrosProximos().contains("mathias-velho")
         ));
