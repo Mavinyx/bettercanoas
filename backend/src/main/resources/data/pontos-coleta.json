@@ -137,30 +137,6 @@
     "urlImg": "../assets/ecopontos/ifrs.png"
   },
   {
-    "id": "ponto-reciclus-centro",
-    "nome": "Ponto de Coleta Reciclus",
-    "endereco": "Avenida Victor Barreto, 2110",
-    "bairro": "Centro",
-    "bairrosProximos": [
-      "centro",
-      "marechal-rondon",
-      "mathias-velho",
-      "harmonia",
-      "mato-grande",
-      "nossa-senhora-das-gracas",
-      "fatima",
-      "igara",
-      "sao-luis"
-    ],
-    "materiaisAceitos": [
-      "lampadas"
-    ],
-    "horario": "Horário comercial do estabelecimento parceiro",
-    "latitude": -29.91484141077883,
-    "longitude": -51.181968534375244,
-    "urlImg": "../assets/ecopontos/coleta-reciclus.png"
-  },
-  {
     "id": "coopertec",
     "nome": "Coopertec",
     "endereco": "Rua Primavera, 198",
@@ -178,5 +154,261 @@
     "latitude": -29.960926558376443,
     "longitude": -51.17857393180554,
     "urlImg": "../assets/ecopontos/coopertec.png"
+  },
+  {
+    "id": "pev-parque-getulio-vargas",
+    "nome": "PEV Parque Getúlio Vargas (Capão do Corvo)",
+    "endereco": "Parque Getúlio Vargas - Bairro Marechal Rondon",
+    "bairro": "Marechal Rondon",
+    "bairrosProximos": [
+      "marechal-rondon",
+      "centro",
+      "nossa-senhora-das-gracas",
+      "igara",
+      "estancia-velha"
+    ],
+    "materiaisAceitos": [
+      "papel-papelao",
+      "plastico",
+      "vidro",
+      "metal"
+    ],
+    "horario": "Acesso diário durante o funcionamento do parque",
+    "observacoes": "PEV com contêineres de coleta seletiva para recicláveis limpos, operado com apoio da cooperativa Cooarlas.",
+    "latitude": -29.9146389,
+    "longitude": -51.1681662,
+    "urlImg": "../assets/ecopontos/pev-coleta.jpg"
+  },
+  {
+    "id": "pev-praca-dona-mocinha",
+    "nome": "PEV Praça Dona Mocinha",
+    "endereco": "Praça Dona Mocinha - Bairro Niterói",
+    "bairro": "Niterói",
+    "bairrosProximos": [
+      "niteroi",
+      "nossa-senhora-das-gracas",
+      "fatima",
+      "rio-branco"
+    ],
+    "materiaisAceitos": [
+      "papel-papelao",
+      "plastico",
+      "vidro",
+      "metal"
+    ],
+    "horario": "Acesso livre (contêineres públicos de entrega voluntária)",
+    "observacoes": "PEV de coleta seletiva em praça pública operado em parceria com a cooperativa Coopersol.",
+    "latitude": -29.9551774,
+    "longitude": -51.1725347,
+    "urlImg": "../assets/ecopontos/pev-coleta.jpg"
+  },
+  {
+    "id": "pev-praca-da-bandeira",
+    "nome": "PEV Praça da Bandeira",
+    "endereco": "Praça da Bandeira - Centro",
+    "bairro": "Centro",
+    "bairrosProximos": [
+      "centro",
+      "marechal-rondon",
+      "mathias-velho",
+      "harmonia",
+      "nossa-senhora-das-gracas"
+    ],
+    "materiaisAceitos": [
+      "papel-papelao",
+      "plastico",
+      "vidro",
+      "metal"
+    ],
+    "horario": "Acesso livre (contêineres públicos de entrega voluntária)",
+    "observacoes": "PEV central com contêineres separados para plástico, metal, papel e vidro limpos.",
+    "latitude": -29.9184119,
+    "longitude": -51.1830332,
+    "urlImg": "../assets/ecopontos/pev-coleta.jpg"
+  },
+  {
+    "id": "pev-praca-conego-lotario",
+    "nome": "PEV Praça Cônego Lotário Steffens",
+    "endereco": "Praça Cônego Lotário Steffens (Rua José de Alencar, s/n) - Rio Branco",
+    "bairro": "Rio Branco",
+    "bairrosProximos": [
+      "rio-branco",
+      "fatima",
+      "niteroi",
+      "mato-grande"
+    ],
+    "materiaisAceitos": [
+      "papel-papelao",
+      "plastico",
+      "vidro",
+      "metal"
+    ],
+    "horario": "Acesso livre (contêineres públicos de entrega voluntária)",
+    "observacoes": "PEV em praça pública com contêineres para recicláveis secos em parceria com cooperativas locais.",
+    "latitude": -29.9634066,
+    "longitude": -51.189766,
+    "urlImg": "../assets/ecopontos/pev-coleta.jpg"
+  },
+  {
+    "id": "pev-carlos-drummond",
+    "nome": "PEV EMEF Carlos Drummond de Andrade",
+    "endereco": "Rua 6, nº 400, Setor 5 - Guajuviras",
+    "bairro": "Guajuviras",
+    "bairrosProximos": [
+      "guajuviras",
+      "estancia-velha",
+      "olaria",
+      "igara",
+      "sao-jose"
+    ],
+    "materiaisAceitos": [
+      "papel-papelao",
+      "plastico",
+      "vidro",
+      "metal"
+    ],
+    "horario": "Horário escolar e entregas comunitárias autorizadas",
+    "observacoes": "PEV escolar de coleta seletiva operado em parceria com a cooperativa Renascer.",
+    "latitude": -29.8849166,
+    "longitude": -51.1338117,
+    "urlImg": "../assets/ecopontos/pev-coleta.jpg"
+  },
+  {
+    "id": "pev-hangar-cultural",
+    "nome": "PEV Hangar Cultural (Nazário)",
+    "endereco": "Estrada do Nazário, 3150 (em frente ao Hangar Cultural) - Guajuviras",
+    "bairro": "Guajuviras",
+    "bairrosProximos": [
+      "guajuviras",
+      "estancia-velha",
+      "olaria",
+      "igara"
+    ],
+    "materiaisAceitos": [
+      "entulho-obra",
+      "madeira",
+      "poda-jardinagem",
+      "moveis-volumosos"
+    ],
+    "horario": "Acesso contínuo para pequenos volumes (caixas estacionárias SMSU)",
+    "observacoes": "PEV da Prefeitura para pequenos volumes de entulho limpo (caliça), madeiras, podas e móveis.",
+    "latitude": -29.9047503,
+    "longitude": -51.1296956,
+    "urlImg": "../assets/ecopontos/secret-meio-amb.png"
+  },
+  {
+    "id": "pev-irmao-tiago",
+    "nome": "PEV Rua Irmão Tiago",
+    "endereco": "Rua Irmão Tiago com Rua Barbosa Sobrinho Lima - Guajuviras",
+    "bairro": "Guajuviras",
+    "bairrosProximos": [
+      "guajuviras",
+      "olaria",
+      "sao-jose"
+    ],
+    "materiaisAceitos": [
+      "entulho-obra",
+      "madeira",
+      "poda-jardinagem",
+      "moveis-volumosos"
+    ],
+    "horario": "Acesso contínuo para pequenos volumes (caixas estacionárias SMSU)",
+    "observacoes": "PEV da Prefeitura com caixas estacionárias para caliça limpa, madeiras, galhos e volumosos.",
+    "latitude": -29.885485,
+    "longitude": -51.1305541,
+    "urlImg": "../assets/ecopontos/secret-meio-amb.png"
+  },
+  {
+    "id": "pev-boqueirao-castorina",
+    "nome": "PEV Boqueirão / Castorina",
+    "endereco": "Rua Dona Castorina Lima da Silveira com Av. Boqueirão - Estância Velha",
+    "bairro": "Estância Velha",
+    "bairrosProximos": [
+      "estancia-velha",
+      "guajuviras",
+      "marechal-rondon",
+      "igara"
+    ],
+    "materiaisAceitos": [
+      "entulho-obra",
+      "madeira",
+      "poda-jardinagem",
+      "moveis-volumosos"
+    ],
+    "horario": "Acesso contínuo para pequenos volumes (caixas estacionárias SMSU)",
+    "observacoes": "PEV da Prefeitura com caixas estacionárias para entulhos limpos de pequenas reformas, madeiras e galhos.",
+    "latitude": -29.9113606,
+    "longitude": -51.1360728,
+    "urlImg": "../assets/ecopontos/secret-meio-amb.png"
+  },
+  {
+    "id": "pev-lampadas-redemac-niteroi",
+    "nome": "PEV de Lâmpadas - Redemac Niterói",
+    "endereco": "Rua Primeiro de Maio, 1250 - Bairro Niterói",
+    "bairro": "Niterói",
+    "bairrosProximos": [
+      "niteroi",
+      "nossa-senhora-das-gracas",
+      "fatima",
+      "rio-branco"
+    ],
+    "materiaisAceitos": [
+      "lampadas"
+    ],
+    "horario": "Horário comercial da loja",
+    "observacoes": "Ponto de entrega voluntária para pessoas físicas (lâmpadas fluorescentes, vapor de sódio, mercúrio e luz mista inteiras).",
+    "contato": {
+      "telefone": "(51) 4020-4021"
+    },
+    "latitude": -29.9515191,
+    "longitude": -51.1637646,
+    "urlImg": "../assets/ecopontos/coleta-reciclus.png"
+  },
+  {
+    "id": "pev-lampadas-redemac-simionato",
+    "nome": "PEV de Lâmpadas - Redemac Simionato",
+    "endereco": "Av. Boqueirão, 1813 - Bairro Estância Velha",
+    "bairro": "Estância Velha",
+    "bairrosProximos": [
+      "estancia-velha",
+      "guajuviras",
+      "igara",
+      "marechal-rondon"
+    ],
+    "materiaisAceitos": [
+      "lampadas"
+    ],
+    "horario": "Horário comercial da loja",
+    "observacoes": "Ponto de entrega voluntária para pessoas físicas (lâmpadas fluorescentes, vapor de sódio, mercúrio e luz mista inteiras).",
+    "contato": {
+      "telefone": "(51) 3477-4188"
+    },
+    "latitude": -29.9062032,
+    "longitude": -51.1347501,
+    "urlImg": "../assets/ecopontos/coleta-reciclus.png"
+  },
+  {
+    "id": "pev-lampadas-stok-center",
+    "nome": "PEV de Lâmpadas - Stok Center Canoas",
+    "endereco": "Av. Boqueirão, 2450 - Bairro Igara",
+    "bairro": "Igara",
+    "bairrosProximos": [
+      "igara",
+      "estancia-velha",
+      "guajuviras",
+      "sao-jose",
+      "marechal-rondon"
+    ],
+    "materiaisAceitos": [
+      "lampadas"
+    ],
+    "horario": "Horário de funcionamento do supermercado",
+    "observacoes": "Ponto de entrega voluntária para pessoas físicas (lâmpadas fluorescentes, vapor de sódio, mercúrio e luz mista inteiras).",
+    "contato": {
+      "telefone": "(51) 3032-2992"
+    },
+    "latitude": -29.9053711,
+    "longitude": -51.148917,
+    "urlImg": "../assets/ecopontos/coleta-reciclus.png"
   }
 ]

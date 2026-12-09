@@ -31,12 +31,12 @@ Modalidade de **Coleta Domiciliar** voltada ao recolhimento de materiais recicl�
 **Coleta Orgânica**:
 Modalidade de **Coleta Domiciliar** voltada ao recolhimento de resíduos orgânicos e rejeitos comuns.
 
-**Denúncia**:
-Registro feito por usuário autenticado no **BetterCanoas** sobre foco irregular de lixo em Canoas, validado por análise automatizada e exibido no mapa gamificado do município.
-_Avoid_: Reclamação, chamado 156
+**Bairro**:
+Subdivisão territorial de Canoas utilizada para organizar os turnos da **Coleta Domiciliar**, a cobertura de **Pontos de Coleta** e o acompanhamento de **Inimigos** no mapa.
 
 **Denúncia**:
-Registro georreferenciado feito por um usuário de um foco de descarte irregular de lixo, analisado por IA para determinar severidade, categoria e dano aplicado ao **Inimigo** do **Bairro** correspondente.
+Registro georreferenciado feito por usuário autenticado no **BetterCanoas** de um foco de descarte irregular em Canoas, validado por IA para definir severidade, categoria e dano aplicado ao **Inimigo** do **Bairro** correspondente.
+_Avoid_: Reclamação, chamado 156
 
 **Inimigo**:
 Entidade gamificada associada a um **Bairro** que representa o acúmulo de descarte irregular naquela localidade, possuindo pontos de vida (HP) reduzidos pelas **Denúncias** válidas.

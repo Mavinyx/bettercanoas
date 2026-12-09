@@ -116,6 +116,18 @@ export default function PontoColetaModal({
                 {ponto.horarioFuncionamento}
               </span>
             </p>
+            {ponto.observacoes && (
+              <p className="flex items-start gap-2.5">
+                <i
+                  className="fa-solid fa-circle-info text-[#5e642c] mt-1 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong className="font-semibold">Detalhes: </strong>
+                  {ponto.observacoes}
+                </span>
+              </p>
+            )}
           </div>
 
           {ponto.bairrosProximos.length > 0 && (

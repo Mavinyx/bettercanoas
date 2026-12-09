@@ -1,10 +1,18 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useCallback, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import type { Bairro, Material } from "../types/index.ts";
 import { ApiError } from "../services/api.ts";
 import {
   materialIdentificationService,
   type MaterialIdentificacaoDTO,
 } from "../services/materialIdentificationService.ts";
+import AutocompleteField, {
+  type AutocompleteOption,
+} from "./AutocompleteField.tsx";
+import {
+  searchBairros,
+  searchSimilarMaterials,
+} from "../utils/materialSearch.ts";
 
 const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
 
@@ -17,9 +25,6 @@ interface IBarraBuscaProps {
   onSelectMaterial: (materialId: string) => void;
 }
 
-const EDITORIAL_SELECT_CLASS =
-  "select w-full rounded-xl border-[#d5cebe] bg-[#f5f1e8] text-sm sm:text-base font-medium text-[#241d18] transition-colors hover:bg-[#ede7da] focus:border-[#5e642c] focus:bg-[#faf8f3] focus:outline-none";
-
 function BarraBusca({
   bairros,
   materiais,
@@ -28,12 +33,57 @@ function BarraBusca({
   onSelectBairro,
   onSelectMaterial,
 }: IBarraBuscaProps) {
+  const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [analisandoFoto, setAnalisandoFoto] = useState(false);
   const [erroFoto, setErroFoto] = useState<string | null>(null);
   const [resultadoIa, setResultadoIa] =
     useState<MaterialIdentificacaoDTO | null>(null);
+
+  const bairroOptions = useMemo<AutocompleteOption[]>(
+    () =>
+      bairros.map((bairro) => ({
+        value: bairro.slug,
+        label: bairro.nome,
+        hint: bairro.regiao?.nome,
+      })),
+    [bairros]
+  );
+
+  const materialOptionsMap = useMemo(() => {
+    const map = new Map<string, AutocompleteOption>();
+    for (const material of materiais) {
+      map.set(material.id, {
+        value: material.id,
+        label: material.titulo,
+      });
+    }
+    return map;
+  }, [materiais]);
+
+  const materialOptions = useMemo(
+    () => Array.from(materialOptionsMap.values()),
+    [materialOptionsMap]
+  );
+
+  const filterBairros = useCallback(
+    (query: string): AutocompleteOption[] =>
+      searchBairros(bairros, query, bairros.length).map((bairro) => ({
+        value: bairro.slug,
+        label: bairro.nome,
+        hint: bairro.regiao?.nome,
+      })),
+    [bairros]
+  );
+
+  const filterMateriais = useCallback(
+    (query: string): AutocompleteOption[] =>
+      searchSimilarMaterials(materiais, query, materiais.length)
+        .map((m) => materialOptionsMap.get(m.id))
+        .filter((opt): opt is AutocompleteOption => Boolean(opt)),
+    [materiais, materialOptionsMap]
+  );
 
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -88,53 +138,47 @@ function BarraBusca({
 
   return (
     <div className="flex w-full flex-col gap-3.5">
-      <div className="w-full min-w-0">
-        <label
-          htmlFor="select-bairro"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#6b6257]"
-        >
-          Bairro
-        </label>
-        <select
-          id="select-bairro"
-          className={EDITORIAL_SELECT_CLASS}
-          value={bairroSelecionado}
-          onChange={(e) => onSelectBairro(e.target.value)}
-        >
-          <option value="">Todos os bairros</option>
-          {bairros.map((bairro) => (
-            <option key={bairro.slug} value={bairro.slug}>
-              {bairro.nome}
-            </option>
-          ))}
-        </select>
-      </div>
+      <AutocompleteField
+        id="select-bairro"
+        label="Bairro"
+        placeholder="Todos os bairros (digite para buscar)"
+        allLabel="Todos os bairros"
+        value={bairroSelecionado}
+        options={bairroOptions}
+        filterOptions={filterBairros}
+        onChange={onSelectBairro}
+      />
 
-      <div className="w-full min-w-0">
-        <label
-          htmlFor="select-material"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#6b6257]"
-        >
-          Tipo de material
-        </label>
-        <select
-          id="select-material"
-          className={EDITORIAL_SELECT_CLASS}
-          value={materialSelecionado}
-          onChange={(e) => {
-            setResultadoIa(null);
-            setErroFoto(null);
-            onSelectMaterial(e.target.value);
-          }}
-        >
-          <option value="">Todos os materiais</option>
-          {materiais.map((material) => (
-            <option key={material.id} value={material.id}>
-              {material.titulo}
-            </option>
-          ))}
-        </select>
-      </div>
+      <AutocompleteField
+        id="select-material"
+        label="Tipo de material"
+        placeholder="Todos os materiais (ex.: pilha, óleo, sofá)"
+        allLabel="Todos os materiais"
+        value={materialSelecionado}
+        options={materialOptions}
+        filterOptions={filterMateriais}
+        onChange={(nextValue) => {
+          setResultadoIa(null);
+          setErroFoto(null);
+          onSelectMaterial(nextValue);
+        }}
+        renderEmpty={(query) => (
+          <button
+            type="button"
+            onMouseDown={(e) => {
+              e.preventDefault();
+              navigate(`/guias?duvida=${encodeURIComponent(query)}`);
+            }}
+            className="inline-flex items-center gap-1.5 font-semibold text-[#5e642c] hover:underline cursor-pointer"
+          >
+            <span>Consultar &ldquo;{query}&rdquo; nos Guias</span>
+            <i
+              className="fa-solid fa-arrow-right text-[10px]"
+              aria-hidden="true"
+            />
+          </button>
+        )}
+      />
 
       <div className="pt-1 border-t border-[#e2dcce] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">

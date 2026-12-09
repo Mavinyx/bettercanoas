@@ -67,12 +67,12 @@ class ReferenceDataSeedersTest {
         assertEquals(113, coletaRepository.count());
         assertEquals(20, materialRepository.count());
         assertEquals(133, palavraChaveRepository.count());
-        assertEquals(7, contatoRepository.count());
-        assertEquals(7, pontoColetaRepository.count());
+        assertEquals(17, contatoRepository.count());
+        assertEquals(17, pontoColetaRepository.count());
 
         assertEquals(133, countRows("material_palavra"));
-        assertEquals(35, countRows("bairros_proximos"));
-        assertEquals(47, countRows("material_ponto"));
+        assertEquals(73, countRows("bairros_proximos"));
+        assertEquals(81, countRows("material_ponto"));
 
         Bairro nsg = bairroRepository.findBySlug("nossa-senhora-das-gracas").orElseThrow();
         assertEquals("Nossa Senhora das Graças", nsg.getNome());
@@ -116,11 +116,11 @@ class ReferenceDataSeedersTest {
         assertEquals(113, coletaRepository.count());
         assertEquals(20, materialRepository.count());
         assertEquals(133, palavraChaveRepository.count());
-        assertEquals(7, contatoRepository.count());
-        assertEquals(7, pontoColetaRepository.count());
+        assertEquals(17, contatoRepository.count());
+        assertEquals(17, pontoColetaRepository.count());
         assertEquals(133, countRows("material_palavra"));
-        assertEquals(35, countRows("bairros_proximos"));
-        assertEquals(47, countRows("material_ponto"));
+        assertEquals(73, countRows("bairros_proximos"));
+        assertEquals(81, countRows("material_ponto"));
     }
 
     @Test

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { materialService } from "../services/materialService";
 import type { Material } from "../types";
 import CardMaterial from "../components/CardMaterial";
@@ -18,9 +19,17 @@ const SUGESTOES_DUVIDA = [
 ];
 
 export default function Guias() {
+  const [searchParams] = useSearchParams();
+  const initialDuvida = searchParams.get("duvida") ?? "";
+  const materialSlugParam = searchParams.get("material") ?? "";
+
   const [materiais, setMateriais] = useState<Material[]>([]);
   const [carregandoMateriais, setCarregandoMateriais] = useState(true);
   const [erroMateriais, setErroMateriais] = useState<string | null>(null);
+  const [duvida, setDuvida] = useState(initialDuvida);
+  const [corSelecionada, setCorSelecionada] = useState<string>("TODAS");
+  const [materialSelecionado, setMaterialSelecionado] =
+    useState<Material | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -31,6 +40,13 @@ export default function Guias() {
         if (!cancelled) {
           setMateriais(data);
           setErroMateriais(null);
+          if (materialSlugParam) {
+            const encontrado = data.find((m) => m.id === materialSlugParam);
+            if (encontrado) {
+              setDuvida((prev) => prev || encontrado.titulo);
+              setMaterialSelecionado(encontrado);
+            }
+          }
         }
       })
       .catch(() => {
@@ -48,12 +64,7 @@ export default function Guias() {
     return () => {
       cancelled = true;
     };
-  }, []);
-
-  const [duvida, setDuvida] = useState("");
-  const [corSelecionada, setCorSelecionada] = useState<string>("TODAS");
-  const [materialSelecionado, setMaterialSelecionado] =
-    useState<Material | null>(null);
+  }, [materialSlugParam]);
 
   const coresDisponiveis = useMemo(
     () => getCoresDisponiveis(materiais),
