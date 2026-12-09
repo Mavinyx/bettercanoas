@@ -8,115 +8,97 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
 import org.springframework.ai.model.tool.DefaultToolCallingManager;
-import org.springframework.ai.model.tool.ToolCallingManager;
+import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.retry.RetryPolicy;
 import org.springframework.core.retry.RetryTemplate;
 import org.springframework.util.StringUtils;
 
+import java.time.Duration;
 import java.util.logging.Logger;
 
 @Configuration
 public class AiClientConfig {
 
     private static final Logger LOGGER = Logger.getLogger(AiClientConfig.class.getName());
-
-    @Bean
-    public Client aiProviderClient(@Value("${ai.provider.api-key:}") String apiKeyProperty) {
-        String key = apiKeyProperty;
-        String origem = "application.properties";
-
-        if (!StringUtils.hasText(key) || key.startsWith("${")) {
-            key = System.getenv("AI_API_KEY");
-            origem = "System.getenv(AI_API_KEY)";
-        }
-
-        if (!StringUtils.hasText(key) || key.startsWith("${")) {
-            throw new IllegalStateException("Nenhuma chave de API válida foi encontrada em ai.provider.api-key ou AI_API_KEY!");
-        }
-
-        LOGGER.info("=== [BETTERCANOAS AI] Inicializando cliente do provedor configurado ===");
-        LOGGER.info("=== Origem da Chave: " + origem);
-
-        return Client.builder()
-                .apiKey(key)
-                .httpOptions(HttpOptions.builder()
-                        .timeout(30_000)
-                        .retryOptions(HttpRetryOptions.builder().attempts(1).build())
-                        .build())
-                .build();
-    }
-
-    @Bean
-    @Primary
-    public GoogleGenAiChatModel aiChatModel(
-            Client aiProviderClient,
-            @Value("${ai.provider.model:gemini-flash-latest}") String defaultModel
-    ) {
-        LOGGER.info("=== [BETTERCANOAS AI] Configurando o modelo de IA ===");
-        LOGGER.info("=== Modelo Primário Alvo: " + defaultModel);
-        return buildChatModel(aiProviderClient, defaultModel);
-    }
-
-    @Bean
-    public ChatClient.Builder chatClientBuilder(GoogleGenAiChatModel chatModel) {
-        return ChatClient.builder(chatModel);
-    }
+    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(30);
 
     @Bean
     @Order(0)
-    public AiProvider primaryAiProvider(
-            GoogleGenAiChatModel primaryChatModel,
-            @Value("${ai.provider.name:default}") String providerName,
-            @Value("${ai.provider.model:gemini-flash-latest}") String primaryModel
+    @ConditionalOnExpression("!'${ai.groq.api-key:}'.trim().isEmpty()")
+    public AiProvider groqPrimaryAiProvider(
+            @Value("${ai.groq.api-key:}") String apiKeyProperty,
+            @Value("${ai.groq.base-url:https://api.groq.com/openai/v1}") String baseUrl,
+            @Value("${ai.groq.model:qwen/qwen3.8-27b}") String modelName
     ) {
-        return new SpringAiProvider(ChatClient.builder(primaryChatModel).build(), providerName + "-primary(" + primaryModel + ")");
+        String apiKey = resolveApiKey(apiKeyProperty, "GROQ_API_KEY");
+        LOGGER.info("=== [BETTERCANOAS AI] Provedor primário Groq (" + modelName + ") ===");
+
+        OpenAiChatOptions options = OpenAiChatOptions.builder()
+                .baseUrl(baseUrl)
+                .apiKey(apiKey)
+                .model(modelName)
+                .temperature(0.0)
+                .timeout(REQUEST_TIMEOUT)
+                .maxRetries(0)
+                .build();
+
+        OpenAiChatModel chatModel = OpenAiChatModel.builder()
+                .options(options)
+                .observationRegistry(ObservationRegistry.NOOP)
+                .build();
+
+        return new SpringAiProvider(ChatClient.builder(chatModel).build(), "groq-primary(" + modelName + ")");
     }
 
     @Bean
     @Order(1)
-    public AiProvider fallbackAiProvider(
-            Client aiProviderClient,
+    @ConditionalOnExpression("!'${ai.provider.api-key:}'.trim().isEmpty()")
+    public AiProvider googleFallbackAiProvider(
+            @Value("${ai.provider.api-key:}") String apiKeyProperty,
             @Value("${ai.provider.name:default}") String providerName,
-            @Value("${ai.provider.model:gemini-flash-latest}") String primaryModel,
             @Value("${ai.provider.fallback-model:gemini-flash-lite-latest}") String fallbackModel
     ) {
-        String resolvedFallback = resolveDistinctFallbackModel(primaryModel, fallbackModel);
-        LOGGER.info("=== [BETTERCANOAS AI] Configurando modelo de fallback de IA: " + resolvedFallback + " ===");
-        GoogleGenAiChatModel fallbackChatModel = buildChatModel(aiProviderClient, resolvedFallback);
-        return new SpringAiProvider(ChatClient.builder(fallbackChatModel).build(), providerName + "-fallback(" + resolvedFallback + ")");
-    }
+        String apiKey = resolveApiKey(apiKeyProperty, "AI_API_KEY");
+        LOGGER.info("=== [BETTERCANOAS AI] Provedor de fallback Google GenAI (" + fallbackModel + ") ===");
 
-    private GoogleGenAiChatModel buildChatModel(Client aiProviderClient, String modelName) {
+        Client client = Client.builder()
+                .apiKey(apiKey)
+                .httpOptions(HttpOptions.builder()
+                        .timeout((int) REQUEST_TIMEOUT.toMillis())
+                        .retryOptions(HttpRetryOptions.builder().attempts(1).build())
+                        .build())
+                .build();
+
         GoogleGenAiChatOptions options = GoogleGenAiChatOptions.builder()
-                .model(modelName)
+                .model(fallbackModel)
                 .temperature(0.0)
                 .build();
 
-        ToolCallingManager toolCallingManager = DefaultToolCallingManager.builder().build();
-        ObservationRegistry observationRegistry = ObservationRegistry.NOOP;
-        RetryTemplate retryTemplate = new RetryTemplate(RetryPolicy.withMaxRetries(0));
-
-        return new GoogleGenAiChatModel(
-                aiProviderClient,
+        GoogleGenAiChatModel chatModel = new GoogleGenAiChatModel(
+                client,
                 options,
-                toolCallingManager,
-                retryTemplate,
-                observationRegistry
+                DefaultToolCallingManager.builder().build(),
+                new RetryTemplate(RetryPolicy.withMaxRetries(0)),
+                ObservationRegistry.NOOP
         );
+
+        return new SpringAiProvider(ChatClient.builder(chatModel).build(), providerName + "-fallback(" + fallbackModel + ")");
     }
 
-    private String resolveDistinctFallbackModel(String primaryModel, String configuredFallback) {
-        if (StringUtils.hasText(configuredFallback)
-                && !configuredFallback.trim().equalsIgnoreCase(primaryModel.trim())) {
-            return configuredFallback.trim();
+    private String resolveApiKey(String propertyValue, String envVarName) {
+        if (StringUtils.hasText(propertyValue) && !propertyValue.startsWith("${")) {
+            return propertyValue.trim();
         }
-        return "gemini-flash-lite-latest".equalsIgnoreCase(primaryModel.trim())
-                ? "gemini-flash-latest"
-                : "gemini-flash-lite-latest";
+        String envValue = System.getenv(envVarName);
+        if (StringUtils.hasText(envValue)) {
+            return envValue.trim();
+        }
+        throw new IllegalStateException("Chave de API não encontrada para " + envVarName);
     }
 }
