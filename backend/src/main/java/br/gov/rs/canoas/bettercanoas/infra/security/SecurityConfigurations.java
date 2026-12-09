@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -27,6 +28,7 @@ import java.util.List;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfigurations {
 
@@ -57,14 +59,27 @@ public class SecurityConfigurations {
                         .requestMatchers(HttpMethod.GET, "/api/v1/materiais/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/pontos-coleta/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/pontos-coleta/identificar-material").permitAll()
+                        .requestMatchers("/api/v1/inspector/**").hasAnyRole("INSPECTOR", "ADMIN")
+                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                        .authenticationEntryPoint((request, response, authException) ->
+                                response.setStatus(isAdminRoute(request.getRequestURI())
+                                        ? HttpStatus.NOT_FOUND.value()
+                                        : HttpStatus.UNAUTHORIZED.value()))
+                        .accessDeniedHandler((request, response, accessDeniedException) ->
+                                response.setStatus(isAdminRoute(request.getRequestURI())
+                                        ? HttpStatus.NOT_FOUND.value()
+                                        : HttpStatus.FORBIDDEN.value()))
                 )
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
+    }
+
+    private static boolean isAdminRoute(String uri) {
+        return uri != null && (uri.equals("/api/v1/admin") || uri.startsWith("/api/v1/admin/"));
     }
 
     @Value("${cors.allowed-origins}")

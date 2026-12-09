@@ -62,6 +62,10 @@ public class User implements UserDetails {
             }
         }
         if (authorities.contains(Role.ADMIN.getAuthority())) {
+            authorities.add(Role.INSPECTOR.getAuthority());
+            authorities.add(Role.PLAYER.getAuthority());
+        }
+        if (authorities.contains(Role.INSPECTOR.getAuthority())) {
             authorities.add(Role.PLAYER.getAuthority());
         }
         if (authorities.isEmpty()) {
@@ -84,5 +88,15 @@ public class User implements UserDetails {
 
     public void receberXp(Integer xp){
         this.xp = this.getXp() + xp;
+    }
+
+    public void alterarPapeis(Set<Papel> novosPapeis) {
+        Set<Papel> copia = novosPapeis != null ? new LinkedHashSet<>(novosPapeis) : new LinkedHashSet<>();
+        try {
+            this.papeis.clear();
+            this.papeis.addAll(copia);
+        } catch (UnsupportedOperationException ex) {
+            this.papeis = copia;
+        }
     }
 }

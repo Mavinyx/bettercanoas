@@ -1,14 +1,39 @@
 package br.gov.rs.canoas.bettercanoas.domain.report;
 
+import br.gov.rs.canoas.bettercanoas.domain.status.StatusDenuncia;
 import br.gov.rs.canoas.bettercanoas.domain.user.User;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-public interface DenunciaLixoRepository extends JpaRepository<DenunciaLixo, Long> {
+public interface DenunciaLixoRepository extends JpaRepository<DenunciaLixo, Long>, JpaSpecificationExecutor<DenunciaLixo> {
     List<DenunciaLixo> findByUsuario(User usuario);
+
+    long countByStatus(StatusDenuncia status);
+
+    @Query("""
+        SELECT d.categoria, COUNT(d)
+        FROM DenunciaLixo d
+        WHERE d.categoria IS NOT NULL
+        GROUP BY d.categoria
+        ORDER BY COUNT(d) DESC
+        """)
+    List<Object[]> countByCategoria();
+
+    @Query("""
+        SELECT b.id, b.nome, COUNT(d)
+        FROM DenunciaLixo d
+        JOIN d.inimigo i
+        JOIN i.bairro b
+        WHERE d.status = :status
+        GROUP BY b.id, b.nome
+        ORDER BY COUNT(d) DESC
+        """)
+    List<Object[]> countByBairroAndStatus(@Param("status") StatusDenuncia status, Pageable pageable);
 
     @Query(value = """
         SELECT * FROM denuncia_lixo
