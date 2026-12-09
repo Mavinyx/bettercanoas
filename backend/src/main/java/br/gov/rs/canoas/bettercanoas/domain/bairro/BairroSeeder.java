@@ -39,14 +39,26 @@ public class BairroSeeder implements CommandLineRunner {
 
         bairroRepository.flush();
 
-        // Insere os bosses com nomes próprios dos bairros principais
+        // Insere os bosses com nomes próprios apenas nos bairros principais que ainda não possuem um
         jdbcTemplate.execute("""
-            INSERT INTO inimigo (nome, hp_max, hp_atual, bairro_id, status_id) VALUES
-               ('EntulhoSauro', 1500, 1500, (SELECT id FROM bairro WHERE nome = 'Mathias Velho'), (SELECT id FROM status WHERE nome = 'ATIVO')),
-               ('Monstro do Plástico', 2000, 2000, (SELECT id FROM bairro WHERE nome = 'Guajuviras'), (SELECT id FROM status WHERE nome = 'ATIVO')),
-               ('Kraken dos Entulhos', 1200, 1200, (SELECT id FROM bairro WHERE nome = 'Niterói'), (SELECT id FROM status WHERE nome = 'ATIVO')),
-               ('Lord Pneu', 1000, 1000, (SELECT id FROM bairro WHERE nome = 'Centro'), (SELECT id FROM status WHERE nome = 'ATIVO')),
-               ('Fumaça Negra', 1300, 1300, (SELECT id FROM bairro WHERE nome = 'Harmonia'), (SELECT id FROM status WHERE nome = 'ATIVO'))
+            INSERT INTO inimigo (nome, hp_max, hp_atual, bairro_id, status_id)
+            SELECT v.nome, v.hp, v.hp, b.id, s.id
+            FROM (VALUES
+               ('EntulhoSauro', 1500, 'Mathias Velho'),
+               ('Monstro do Plástico', 2000, 'Guajuviras'),
+               ('Kraken dos Entulhos', 1200, 'Niterói'),
+               ('Lord Pneu', 1000, 'Centro'),
+               ('Fumaça Negra', 1300, 'Harmonia')
+            ) AS v(nome, hp, bairro_nome)
+            JOIN bairro b ON b.nome = v.bairro_nome
+            CROSS JOIN (
+                SELECT id FROM status WHERE nome = 'ATIVO'
+            ) s
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM inimigo i
+                WHERE i.bairro_id = b.id
+            )
             ON CONFLICT (nome) DO NOTHING;
         """);
 
