@@ -60,14 +60,26 @@ public class SecurityConfigurations {
                         .requestMatchers(HttpMethod.GET, "/api/v1/pontos-coleta/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/pontos-coleta/identificar-material").permitAll()
                         .requestMatchers("/api/v1/inspector/**").hasAnyRole("INSPECTOR", "ADMIN")
+                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+                        .authenticationEntryPoint((request, response, authException) ->
+                                response.setStatus(isAdminRoute(request.getRequestURI())
+                                        ? HttpStatus.NOT_FOUND.value()
+                                        : HttpStatus.UNAUTHORIZED.value()))
+                        .accessDeniedHandler((request, response, accessDeniedException) ->
+                                response.setStatus(isAdminRoute(request.getRequestURI())
+                                        ? HttpStatus.NOT_FOUND.value()
+                                        : HttpStatus.FORBIDDEN.value()))
                 )
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
+    }
+
+    private static boolean isAdminRoute(String uri) {
+        return uri != null && (uri.equals("/api/v1/admin") || uri.startsWith("/api/v1/admin/"));
     }
 
     @Value("${cors.allowed-origins}")

@@ -1,4 +1,4 @@
-export type CorLixeira = "verde" | "azul" | "marrom" | "amarelo" | "roxo";
+export type CorLixeira = "verde" | "azul" | "marrom" | "amarelo" | "roxo" | "cinza";
 
 interface LixeiraPalette {
   corpo: string;
@@ -31,6 +31,11 @@ const PALETTES: Record<CorLixeira, LixeiraPalette> = {
     corpo: "#8756A8",
     sombra: "#694087",
     detalhe: "#D2B5E8",
+  },
+  cinza: {
+    corpo: "#4B5563",
+    sombra: "#374151",
+    detalhe: "#D1D5DB",
   },
 };
 
