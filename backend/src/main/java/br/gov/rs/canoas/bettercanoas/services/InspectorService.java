@@ -14,29 +14,38 @@ import br.gov.rs.canoas.bettercanoas.infra.exception.DenunciaNotFoundException;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
-import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class InspectorService {
 
     private final DenunciaLixoRepository denunciaRepository;
     private final BairroRepository bairroRepository;
+    private final FileStorageService fileStorageService;
+
+    public InspectorService(DenunciaLixoRepository denunciaRepository, BairroRepository bairroRepository) {
+        this(denunciaRepository, bairroRepository, new FileStorageService());
+    }
+
+    @Autowired
+    public InspectorService(
+            DenunciaLixoRepository denunciaRepository,
+            BairroRepository bairroRepository,
+            FileStorageService fileStorageService
+    ) {
+        this.denunciaRepository = denunciaRepository;
+        this.bairroRepository = bairroRepository;
+        this.fileStorageService = fileStorageService;
+    }
 
     @Transactional(readOnly = true)
     public List<InspectorMapItemDTO> getMapReports(InspectorReportFilterDTO filter) {
@@ -68,27 +77,7 @@ public class InspectorService {
     public InspectorImagePayload getReportImage(Long id) {
         DenunciaLixo denuncia = denunciaRepository.findById(id)
                 .orElseThrow(() -> new DenunciaNotFoundException(id));
-        String caminhoImagem = denuncia.getCaminhoImagem();
-        if (caminhoImagem == null || caminhoImagem.isBlank()) {
-            throw new DenunciaNotFoundException(id);
-        }
-
-        Path path = Paths.get(caminhoImagem).normalize();
-        if (!Files.exists(path) || !Files.isRegularFile(path) || !Files.isReadable(path)) {
-            throw new DenunciaNotFoundException(id);
-        }
-
-        MediaType mediaType = MediaType.IMAGE_JPEG;
-        try {
-            String probed = Files.probeContentType(path);
-            if (probed != null && !probed.isBlank()) {
-                mediaType = MediaType.parseMediaType(probed);
-            }
-        } catch (IOException ignored) {
-            // Mantém IMAGE_JPEG como fallback
-        }
-
-        return new InspectorImagePayload(new FileSystemResource(path), mediaType);
+        return fileStorageService.loadImage(id, denuncia.getCaminhoImagem());
     }
 
     @Transactional
