@@ -151,6 +151,17 @@ function Home() {
   }, [bairroSelecionado, materialSelecionado]);
 
   const list = pontosColeta;
+  const bairroAtivo = bairros.find((b) => b.slug === bairroSelecionado) ?? null;
+  const materialAtivo =
+    materiais.find((m) => m.id === materialSelecionado) ?? null;
+  const guiasHref = materialAtivo
+    ? `/guias?duvida=${encodeURIComponent(materialAtivo.titulo)}&material=${encodeURIComponent(materialAtivo.id)}`
+    : "/guias";
+
+  function limparFiltros() {
+    setCarregandoPontos(true);
+    setFilters({ bairro: "", material: "" });
+  }
 
   return (
     <main className="home-editorial">
@@ -235,9 +246,103 @@ function Home() {
                 {erroPontos}
               </p>
             ) : list.length === 0 ? (
-              <p className="ui-card rounded-2xl px-5 py-4 text-sm text-[#6b6257]">
-                Nenhum ponto encontrado para os filtros selecionados.
-              </p>
+              <div className="ui-card rounded-2xl p-5 sm:p-6 space-y-4">
+                <div className="space-y-1">
+                  <h4 className="font-editorial text-xl font-medium text-[#241d18] flex items-center gap-2">
+                    <i
+                      className="fa-solid fa-circle-info text-base text-[#5e642c]"
+                      aria-hidden="true"
+                    />
+                    Nenhum ponto encontrado
+                  </h4>
+                  <p className="text-sm text-[#6b6257]">
+                    {materialAtivo && bairroAtivo
+                      ? `Não há pontos cadastrados em ${bairroAtivo.nome} para "${materialAtivo.titulo}".`
+                      : materialAtivo
+                        ? `Não encontramos ponto de coleta para "${materialAtivo.titulo}".`
+                        : bairroAtivo
+                          ? `Não há pontos de coleta cadastrados diretamente no bairro ${bairroAtivo.nome}.`
+                          : "Nenhum ponto encontrado para os filtros selecionados."}
+                  </p>
+                </div>
+
+                {materialAtivo ? (
+                  <div className="rounded-xl border border-[#e2dcce] bg-[#f5f1e8] p-4 space-y-2.5 text-sm text-[#241d18]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-[#241d18]">
+                        Resumo do descarte
+                      </span>
+                    </div>
+                    <p className="leading-relaxed text-[#241d18]">
+                      {materialAtivo.orientacao}
+                    </p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#6b6257]">
+                      <span>
+                        <strong className="text-[#241d18]">Origem:</strong>{" "}
+                        {materialAtivo.origem}
+                      </span>
+                      <span>
+                        <strong className="text-[#241d18]">Composição:</strong>{" "}
+                        {materialAtivo.composicao}
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-[#e2dcce] bg-[#f5f1e8] p-4 space-y-2 text-sm text-[#241d18]">
+                    <p className="font-bold text-[#5e642c]">
+                      Resumo de descarte em Canoas
+                    </p>
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-[#241d18] leading-relaxed">
+                      <li>
+                        <strong>Ecopontos:</strong> recebem entulho limpo, poda,
+                        madeira, móveis, eletrônicos, óleo de cozinha e
+                        recicláveis.
+                      </li>
+                      <li>
+                        <strong>Coleta domiciliar:</strong> resíduos orgânicos
+                        e recicláveis limpos seguem os dias da coleta no bairro.
+                      </li>
+                      <li>
+                        <strong>Resíduos especiais:</strong> pilhas, lâmpadas,
+                        medicamentos, tintas e animais mortos exigem logística
+                        reversa ou recolhimento específico.
+                      </li>
+                    </ul>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <Link
+                    to={guiasHref}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#5e642c] px-4 py-2 text-xs sm:text-sm font-semibold text-[#faf8f3] transition-colors hover:bg-[#4c5123]"
+                  >
+                    <span>
+                      {materialAtivo
+                        ? "Ver guia completo do material"
+                        : "Ir para os Guias de Descarte"}
+                    </span>
+                    <i
+                      className="fa-solid fa-arrow-right text-xs"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                  {!materialAtivo && (
+                    <Link
+                      to="/coleta"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#d5cebe] bg-[#faf8f3] px-4 py-2 text-xs sm:text-sm font-semibold text-[#241d18] transition-colors hover:bg-[#ede7da]"
+                    >
+                      Ver Coleta Domiciliar
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={limparFiltros}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#e2dcce] bg-transparent px-3.5 py-2 text-xs font-semibold text-[#6b6257] transition-colors hover:bg-[#ede7da] hover:text-[#241d18]"
+                  >
+                    Limpar filtros
+                  </button>
+                </div>
+              </div>
             ) : (
               <div className="flex w-full overflow-x-auto snap-x snap-mandatory gap-4 pb-2 scrollbar scrollbar-thumb-custom-quaternary">
                 {list.map((ponto) => (

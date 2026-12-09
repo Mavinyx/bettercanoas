@@ -171,6 +171,19 @@ export default function ColetaDomiciliar() {
               Consulte os horários oficiais do recolhimento domiciliar e seletivo
               no seu bairro!
             </p>
+            {tipoColeta === "seletiva" && (
+              <a
+                href="#cooperativas-responsaveis"
+                className="mt-1 inline-flex items-center gap-2 rounded-full border border-[#d5cebe] bg-[#f5f1e8] px-4 py-1.5 text-xs font-semibold text-[#241d18] transition-colors hover:bg-[#ede7da]"
+              >
+                <i
+                  className="fa-solid fa-people-carry-box text-[#5e642c]"
+                  aria-hidden="true"
+                />
+                <span>Ver cooperativas responsáveis</span>
+                <i className="fa-solid fa-arrow-down text-[10px]" aria-hidden="true" />
+              </a>
+            )}
           </div>
 
           <label
@@ -288,11 +301,14 @@ export default function ColetaDomiciliar() {
         </div>
       </div>
 
-      {/* Mapa das Cooperativas Parceiras da Coleta Seletiva */}
-      <section
-        aria-labelledby="coleta-mapa-titulo"
-        className="ui-panel rounded-3xl p-5 sm:p-7 space-y-4"
-      >
+      {tipoColeta === "seletiva" && (
+        <>
+          {/* Mapa das Cooperativas Parceiras da Coleta Seletiva */}
+          <section
+            id="cooperativas-responsaveis"
+            aria-labelledby="coleta-mapa-titulo"
+            className="ui-panel rounded-3xl p-5 sm:p-7 space-y-4 scroll-mt-24"
+          >
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#e2dcce] pb-3">
           <div>
             <h2
@@ -396,6 +412,8 @@ export default function ColetaDomiciliar() {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       <dialog open={Boolean(bairroSelecionado)} className="modal">
         <div className="modal-box relative border border-[#c5cec7] bg-white text-custom-quinary shadow-xl">
